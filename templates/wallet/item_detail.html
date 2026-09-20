@@ -1,0 +1,122 @@
+{% extends "dashboard/_base.html" %}
+{% load i18n static %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block dashboard_content %}
+<div class="mx-auto max-w-2xl">
+    <a href="{% url 'wallet:home' %}" class="inline-flex items-center gap-1 rounded-sm text-sm text-primary hover:underline focus-visible:focus-ring">
+        &larr; {% translate "Wallet" %}
+    </a>
+
+    <div class="relative mt-4 overflow-hidden rounded-3xl p-6 text-white shadow-lg shadow-ink/10 sm:p-8 {{ item.style.card }}">
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent"></div>
+        <div class="relative">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur-sm">
+                {% include "components/icons/"|add:item.style.icon|add:".html" with extra_class="h-4 w-4" only %}
+                {{ item.get_category_display }}
+            </span>
+            <h1 class="mt-4 text-2xl font-bold text-balance break-words sm:text-3xl">{{ item.title }}</h1>
+            {% if item.issuer %}<p class="mt-1 text-white/85">{{ item.issuer }}</p>{% endif %}
+            {% if item.holder_name %}<p class="mt-4 text-sm text-white/75">{% translate "Name on item" %}</p><p class="text-lg font-semibold">{{ item.holder_name }}</p>{% endif %}
+        </div>
+    </div>
+
+    <div class="mt-4 flex flex-wrap items-center gap-2">
+        {% include "components/wallet/pin_button.html" with labeled=True %}
+        <a href="{% url 'wallet:item_edit' pk=item.id %}"
+           class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm font-semibold text-ink transition hover:border-primary hover:text-primary focus-visible:focus-ring">
+            {% include "components/icons/pencil-simple.html" with extra_class="h-4 w-4" only %}
+            {% translate "Edit" %}
+        </a>
+        {% translate "Remove this item from your wallet?" as delete_confirm %}
+        <form method="post" action="{% url 'wallet:item_delete' pk=item.id %}" data-confirm="{{ delete_confirm }}">
+            {% csrf_token %}
+            <button type="submit"
+                    class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm font-semibold text-danger transition hover:border-danger focus-visible:focus-ring">
+                {% include "components/icons/trash.html" with extra_class="h-4 w-4" only %}
+                {% translate "Delete" %}
+            </button>
+        </form>
+    </div>
+
+    <div class="mt-6 space-y-4">
+        {% if item.qr_svg %}
+        <section class="rounded-3xl border border-border bg-surface p-6 text-center">
+            <div class="mx-auto w-full max-w-[280px] rounded-2xl bg-white p-3 shadow-sm ring-1 ring-border [&>svg]:block [&>svg]:h-auto [&>svg]:w-full" role="img" aria-label="{% translate 'QR code' %}">{{ item.qr_svg }}</div>
+            <p class="mt-3 text-xs text-ink-muted">{% translate "Hold your screen steady and let the scanner read this code." %}</p>
+        </section>
+        {% endif %}
+
+        {% if item.reference_number %}
+            {% translate "Reference number" as reference_label %}
+            {% include "components/wallet/secret_value.html" with label=reference_label value=item.reference_number masked=item.masked_reference only %}
+        {% endif %}
+
+        {% if item.has_image_file %}
+        <section class="rounded-3xl border border-border bg-surface p-4">
+            <a href="{% url 'wallet:item_file' pk=item.id %}" target="_blank" rel="noopener" class="block overflow-hidden rounded-2xl focus-visible:focus-ring">
+                <img src="{% url 'wallet:item_file' pk=item.id %}" alt="{{ item.title }}" class="h-auto max-h-[28rem] w-full bg-canvas object-contain">
+            </a>
+            <div class="mt-3 flex flex-wrap gap-4 text-sm">
+                <a href="{% url 'wallet:item_file' pk=item.id %}" target="_blank" rel="noopener" class="rounded-sm font-medium text-primary hover:underline focus-visible:focus-ring">{% translate "Open full size" %}</a>
+                <a href="{% url 'wallet:item_file' pk=item.id %}?download=1" class="inline-flex items-center gap-1 rounded-sm font-medium text-primary hover:underline focus-visible:focus-ring">
+                    {% include "components/icons/download-simple.html" with extra_class="h-4 w-4" only %}
+                    {% translate "Download" %}
+                </a>
+            </div>
+        </section>
+        {% elif item.has_pdf_file %}
+        <section class="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-border bg-surface p-5">
+            <div class="flex items-center gap-3">
+                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">{% include "components/icons/file-text.html" with extra_class="h-5 w-5" only %}</span>
+                <span class="text-sm font-medium text-ink">{% translate "PDF document" %}</span>
+            </div>
+            <div class="flex flex-wrap gap-4 text-sm">
+                <a href="{% url 'wallet:item_file' pk=item.id %}" target="_blank" rel="noopener" class="rounded-sm font-medium text-primary hover:underline focus-visible:focus-ring">{% translate "Open PDF" %}</a>
+                <a href="{% url 'wallet:item_file' pk=item.id %}?download=1" class="inline-flex items-center gap-1 rounded-sm font-medium text-primary hover:underline focus-visible:focus-ring">
+                    {% include "components/icons/download-simple.html" with extra_class="h-4 w-4" only %}
+                    {% translate "Download" %}
+                </a>
+            </div>
+        </section>
+        {% endif %}
+
+        {% if item.notes %}
+        <section class="rounded-3xl border border-border bg-surface p-5">
+            <h2 class="text-xs font-semibold uppercase tracking-wide text-ink-muted">{% translate "Notes" %}</h2>
+            <p class="mt-2 whitespace-pre-line break-words text-sm text-ink">{{ item.notes }}</p>
+        </section>
+        {% endif %}
+
+        <section class="rounded-3xl border border-border bg-surface p-5">
+            <h2 class="text-xs font-semibold uppercase tracking-wide text-ink-muted">{% translate "Details" %}</h2>
+            <dl class="mt-3 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
+                {% if item.issued_date %}
+                <div><dt class="text-ink-muted">{% translate "Issued" %}</dt><dd class="font-medium text-ink">{{ item.issued_date|date:"M j, Y" }}</dd></div>
+                {% endif %}
+                {% if item.expiry_date %}
+                <div>
+                    <dt class="text-ink-muted">{% translate "Expires" %}</dt>
+                    <dd class="mt-0.5 flex flex-wrap items-center gap-2 font-medium text-ink">{{ item.expiry_date|date:"M j, Y" }} {% include "components/wallet/expiry_badge.html" %}</dd>
+                </div>
+                {% endif %}
+                <div><dt class="text-ink-muted">{% translate "Added" %}</dt><dd class="font-medium text-ink">{{ item.created_at|date:"M j, Y" }}</dd></div>
+                {% if item.process %}
+                <div>
+                    <dt class="text-ink-muted">{% translate "Related process" %}</dt>
+                    <dd class="font-medium"><a href="{% url 'processes:process_detail' slug=item.process.slug %}" class="text-primary hover:underline focus-visible:focus-ring">{{ item.process.title }}</a></dd>
+                </div>
+                {% endif %}
+            </dl>
+            {% if not item.expiry_date %}
+            <p class="mt-4 text-xs text-ink-muted">{% translate "Add an expiry date and we'll remind you before it runs out." %}</p>
+            {% endif %}
+        </section>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/wallet.js' %}" defer></script>
+{% endblock %}

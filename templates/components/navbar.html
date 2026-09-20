@@ -10,6 +10,11 @@
 
         <div class="flex items-center gap-2 sm:gap-4">
         {% if request.user.is_authenticated %}
+            <a href="{% url 'wallet:quick_access' %}"
+               class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink-muted transition hover:bg-primary/5 hover:text-ink focus-visible:focus-ring">
+                {% include "components/icons/lightning.html" with extra_class="h-5 w-5" only %}
+                <span class="sr-only">{% translate "Quick Access" %}</span>
+            </a>
             <a href="{% url 'dashboard:notifications' %}"
                class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink-muted transition hover:bg-primary/5 hover:text-ink focus-visible:focus-ring">
                 {% include "components/icons/bell.html" with extra_class="h-5 w-5" only %}
@@ -28,6 +33,9 @@
             {% if request.user.is_authenticated %}
                 <a href="{% url 'core:dashboard' %}" class="rounded-sm text-ink hover:text-primary focus-visible:focus-ring">
                     {% translate "Dashboard" %}
+                </a>
+                <a href="{% url 'wallet:home' %}" class="rounded-sm text-ink hover:text-primary focus-visible:focus-ring">
+                    {% translate "Wallet" %}
                 </a>
                 <a href="{% url 'accounts:profile' %}" class="rounded-sm text-ink hover:text-primary focus-visible:focus-ring">
                     {% translate "Profile" %}
@@ -94,8 +102,15 @@
                 {% translate "Explore Nepal" %}
             </a>
             {% if request.user.is_authenticated %}
+                <a href="{% url 'wallet:quick_access' %}" class="flex items-center gap-2 rounded-xl bg-accent/10 px-3 py-2.5 font-medium text-accent focus-visible:focus-ring">
+                    {% include "components/icons/lightning.html" with extra_class="h-4 w-4" only %}
+                    {% translate "Quick Access" %}
+                </a>
                 <a href="{% url 'core:dashboard' %}" class="block rounded-xl px-3 py-2.5 text-ink hover:bg-primary/5 focus-visible:focus-ring">
                     {% translate "Dashboard" %}
+                </a>
+                <a href="{% url 'wallet:home' %}" class="block rounded-xl px-3 py-2.5 text-ink hover:bg-primary/5 focus-visible:focus-ring">
+                    {% translate "Wallet" %}
                 </a>
                 <a href="{% url 'accounts:profile' %}" class="block rounded-xl px-3 py-2.5 text-ink hover:bg-primary/5 focus-visible:focus-ring">
                     {% translate "Profile" %}

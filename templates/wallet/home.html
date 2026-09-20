@@ -1,0 +1,123 @@
+{% extends "dashboard/_base.html" %}
+{% load i18n static %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block dashboard_content %}
+<div class="flex flex-wrap items-start justify-between gap-4">
+    <div>
+        <h1 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Wallet" %}</h1>
+        <p class="mt-1 max-w-xl text-sm text-ink-muted">
+            {% translate "Your IDs, tickets, memberships, and reference numbers in one private place. Pin what you need most and it's one tap away." %}
+        </p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+        <a href="{% url 'wallet:quick_access' %}"
+           class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary-solid to-primary-solid-hover px-4 py-2 text-sm font-semibold text-white shadow-md shadow-primary/20 transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            {% include "components/icons/lightning.html" with extra_class="h-4 w-4" only %}
+            {% translate "Quick Access" %}
+        </a>
+        <a href="{% url 'wallet:item_create' %}"
+           class="inline-flex items-center gap-2 rounded-full border-2 border-border bg-surface px-4 py-2 text-sm font-semibold text-ink shadow-sm transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            {% include "components/icons/plus.html" with extra_class="h-4 w-4" only %}
+            {% translate "Add item" %}
+        </a>
+    </div>
+</div>
+
+{% if total_count %}
+<p class="mt-4 text-sm text-ink-muted">
+    {% blocktranslate count counter=total_count %}{{ counter }} item{% plural %}{{ counter }} items{% endblocktranslate %}
+    {% if expiring_count %}
+    &middot;
+    <span class="font-medium text-warning">
+        {% blocktranslate count counter=expiring_count %}{{ counter }} expiring soon{% plural %}{{ counter }} expiring soon{% endblocktranslate %}
+    </span>
+    {% endif %}
+</p>
+
+<form method="get" action="{% url 'wallet:home' %}" role="search" class="mt-4 flex gap-2">
+    {% if category %}<input type="hidden" name="category" value="{{ category }}">{% endif %}
+    <label for="wallet-search" class="sr-only">{% translate "Search your wallet" %}</label>
+    <div class="relative flex-1">
+        <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-ink-muted">
+            {% include "components/icons/magnifying-glass.html" with extra_class="h-4 w-4" only %}
+        </span>
+        <input id="wallet-search" type="search" name="q" value="{{ query }}" placeholder="{% translate 'Search by title or issuer' %}" autocomplete="off"
+               class="block w-full rounded-full border border-outline bg-surface py-2 pl-9 pr-4 text-sm text-ink shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+    </div>
+    {% translate "Search" as search_label %}
+    {% include "components/ui/button.html" with type="submit" label=search_label size="sm" tone="outline" only %}
+</form>
+
+<nav aria-label="{% translate 'Filter by type' %}" class="-mx-4 mt-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+    <ul class="flex gap-2">
+        {% for filter in filters %}
+        <li class="shrink-0">
+            <a href="{{ filter.url }}" {% if filter.active %}aria-current="true"{% endif %}
+               class="inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-medium transition focus-visible:focus-ring
+                   {% if filter.active %}border-primary bg-primary text-white{% else %}border-border bg-surface text-ink hover:border-primary hover:text-primary{% endif %}">
+                {{ filter.label }}
+                <span class="text-xs {% if filter.active %}text-white/80{% else %}text-ink-muted{% endif %}">{{ filter.count }}</span>
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+</nav>
+
+{% if items %}
+<div class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    {% for item in items %}
+        {% include "components/wallet/item_card.html" %}
+    {% endfor %}
+</div>
+{% else %}
+<div class="mt-8 rounded-3xl border border-dashed border-border bg-surface p-8 text-center">
+    <p class="text-sm text-ink-muted">{% translate "Nothing matches that." %}</p>
+    <a href="{% url 'wallet:home' %}" class="mt-3 inline-block rounded-sm text-sm font-medium text-primary hover:underline focus-visible:focus-ring">{% translate "Clear filters" %}</a>
+</div>
+{% endif %}
+
+{% else %}
+<div class="mt-8 rounded-3xl border border-border bg-surface p-6 sm:p-10">
+    <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+        {% include "components/icons/wallet.html" with extra_class="h-7 w-7" only %}
+    </div>
+    <h2 class="mt-5 text-xl font-semibold text-balance text-ink">{% translate "Nothing in your wallet yet" %}</h2>
+    <p class="mt-2 max-w-lg text-sm text-ink-muted">
+        {% translate "Start with the things you're always digging for. Everything you add stays private to you, and sensitive details are encrypted." %}
+    </p>
+
+    <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+        <li>
+            <a href="{% url 'wallet:item_create' %}?category=id_document" class="flex items-center gap-3 rounded-2xl border border-border p-4 transition hover:border-primary focus-visible:focus-ring">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">{% include "components/icons/identification-card.html" with extra_class="h-5 w-5" only %}</span>
+                <span><span class="block text-sm font-semibold text-ink">{% translate "A copy of your ID" %}</span><span class="block text-xs text-ink-muted">{% translate "Citizenship, passport, or voter card" %}</span></span>
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'wallet:item_create' %}?category=license" class="flex items-center gap-3 rounded-2xl border border-border p-4 transition hover:border-primary focus-visible:focus-ring">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-success/10 text-success">{% include "components/icons/steering-wheel.html" with extra_class="h-5 w-5" only %}</span>
+                <span><span class="block text-sm font-semibold text-ink">{% translate "A license" %}</span><span class="block text-xs text-ink-muted">{% translate "Driving license, with an expiry reminder" %}</span></span>
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'wallet:item_create' %}?category=ticket" class="flex items-center gap-3 rounded-2xl border border-border p-4 transition hover:border-primary focus-visible:focus-ring">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">{% include "components/icons/ticket.html" with extra_class="h-5 w-5" only %}</span>
+                <span><span class="block text-sm font-semibold text-ink">{% translate "A ticket or QR code" %}</span><span class="block text-xs text-ink-muted">{% translate "Paste its content and we'll draw the code" %}</span></span>
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'wallet:item_create' %}?category=insurance" class="flex items-center gap-3 rounded-2xl border border-border p-4 transition hover:border-primary focus-visible:focus-ring">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-success/10 text-success">{% include "components/icons/shield-check.html" with extra_class="h-5 w-5" only %}</span>
+                <span><span class="block text-sm font-semibold text-ink">{% translate "An insurance policy" %}</span><span class="block text-xs text-ink-muted">{% translate "Policy number and renewal date" %}</span></span>
+            </a>
+        </li>
+    </ul>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/wallet.js' %}" defer></script>
+{% endblock %}

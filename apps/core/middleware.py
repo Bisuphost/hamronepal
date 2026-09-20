@@ -4,6 +4,7 @@ NOINDEX_PATH_PREFIXES = (
     "/accounts/",
     "/dashboard/",
     "/tasks/",
+    "/wallet/",
     "/tourism/trips/",
     "/tourism/saved/",
 )

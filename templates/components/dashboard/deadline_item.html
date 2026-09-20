@@ -6,6 +6,8 @@
                 {% include "components/icons/check-circle.html" with extra_class="h-4.5 w-4.5" only %}
             {% elif deadline.kind == "document" %}
                 {% include "components/icons/file-text.html" with extra_class="h-4.5 w-4.5" only %}
+            {% elif deadline.kind == "wallet" %}
+                {% include "components/icons/wallet.html" with extra_class="h-4.5 w-4.5" only %}
             {% else %}
                 {% include "components/icons/clipboard-text.html" with extra_class="h-4.5 w-4.5" only %}
             {% endif %}

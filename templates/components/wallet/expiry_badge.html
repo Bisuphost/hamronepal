@@ -1,0 +1,13 @@
+{% load i18n %}
+{% if item.expiry_date %}
+    {% if item.is_expired %}
+        {% translate "Expired" as expiry_label %}
+        {% include "components/ui/badge.html" with label=expiry_label tone="danger" only %}
+    {% elif item.is_expiring_soon %}
+        {% blocktranslate count counter=item.days_until_expiry asvar expiry_label %}Expires in {{ counter }} day{% plural %}Expires in {{ counter }} days{% endblocktranslate %}
+        {% include "components/ui/badge.html" with label=expiry_label tone="warning" only %}
+    {% else %}
+        {% blocktranslate with date=item.expiry_date|date:"M j, Y" asvar expiry_label %}Expires {{ date }}{% endblocktranslate %}
+        {% include "components/ui/badge.html" with label=expiry_label tone="neutral" only %}
+    {% endif %}
+{% endif %}

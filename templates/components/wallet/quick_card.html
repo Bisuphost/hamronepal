@@ -1,0 +1,58 @@
+{% load i18n %}
+<details data-wallet-quick-card class="group overflow-hidden rounded-3xl border border-border/60 bg-surface shadow-sm transition open:shadow-lg open:shadow-ink/10">
+    <summary class="relative flex cursor-pointer list-none items-center gap-4 p-5 text-white focus-visible:focus-ring [&::-webkit-details-marker]:hidden {{ item.style.card }}">
+        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/15">
+            {% include "components/icons/"|add:item.style.icon|add:".html" with extra_class="h-6 w-6" only %}
+        </span>
+        <span class="min-w-0 flex-1">
+            <span class="block text-xs font-semibold uppercase tracking-wide text-white/80">{{ item.get_category_display }}</span>
+            <span class="block truncate text-lg font-semibold">{{ item.title }}</span>
+            {% if item.issuer %}<span class="block truncate text-sm text-white/80">{{ item.issuer }}</span>{% endif %}
+        </span>
+        <span class="shrink-0 -rotate-90 text-white/80 transition group-open:rotate-90">
+            {% include "components/icons/caret-left.html" with extra_class="h-5 w-5" only %}
+        </span>
+    </summary>
+    <div class="space-y-4 p-5">
+        {% if item.qr_svg %}
+        <div class="mx-auto w-full max-w-[280px] rounded-2xl bg-white p-3 shadow-sm ring-1 ring-border [&>svg]:block [&>svg]:h-auto [&>svg]:w-full" role="img" aria-label="{% translate 'QR code' %}">{{ item.qr_svg }}</div>
+        {% endif %}
+
+        {% if item.reference_number %}
+            {% translate "Reference number" as reference_label %}
+            {% include "components/wallet/secret_value.html" with label=reference_label value=item.reference_number masked=item.masked_reference only %}
+        {% endif %}
+
+        {% if item.holder_name %}
+        <p class="text-sm text-ink-muted">{% translate "Name on item" %}: <span class="font-medium text-ink">{{ item.holder_name }}</span></p>
+        {% endif %}
+
+        {% if item.has_image_file %}
+        <a href="{% url 'wallet:item_file' pk=item.id %}" target="_blank" rel="noopener" class="block overflow-hidden rounded-2xl border border-border focus-visible:focus-ring">
+            <img src="{% url 'wallet:item_file' pk=item.id %}" alt="{{ item.title }}" loading="lazy" class="h-auto max-h-80 w-full bg-canvas object-contain">
+        </a>
+        {% elif item.has_pdf_file %}
+        <a href="{% url 'wallet:item_file' pk=item.id %}" target="_blank" rel="noopener"
+           class="flex items-center justify-center gap-2 rounded-2xl border border-border bg-canvas px-4 py-3 text-sm font-semibold text-primary hover:border-primary focus-visible:focus-ring">
+            {% include "components/icons/file-text.html" with extra_class="h-5 w-5" only %}
+            {% translate "Open PDF" %}
+        </a>
+        {% endif %}
+
+        {% if item.expiry_date %}
+        <div class="flex items-center justify-between gap-3 text-sm text-ink-muted">
+            <span>{% translate "Expires" %} {{ item.expiry_date|date:"M j, Y" }}</span>
+            {% include "components/wallet/expiry_badge.html" %}
+        </div>
+        {% endif %}
+
+        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-4">
+            <a href="{% url 'wallet:item_detail' pk=item.id %}" class="rounded-sm text-sm font-medium text-primary hover:underline focus-visible:focus-ring">{% translate "Full details" %}</a>
+            <form method="post" action="{% url 'wallet:toggle_pin' pk=item.id %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{% url 'wallet:quick_access' %}">
+                <button type="submit" class="rounded-sm text-sm font-medium text-ink-muted hover:text-danger hover:underline focus-visible:focus-ring">{% translate "Remove from Quick Access" %}</button>
+            </form>
+        </div>
+    </div>
+</details>

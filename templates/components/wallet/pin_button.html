@@ -1,0 +1,20 @@
+{% load i18n %}
+{% if item.is_pinned %}{% translate "Remove from Quick Access" as pin_label %}{% else %}{% translate "Add to Quick Access" as pin_label %}{% endif %}
+<form id="pin-item-{{ item.id }}" method="post" action="{% url 'wallet:toggle_pin' pk=item.id %}"
+      {% if not next_url %}hx-post="{% url 'wallet:toggle_pin' pk=item.id %}" hx-target="#pin-item-{{ item.id }}" hx-swap="outerHTML"{% endif %}
+      class="relative z-10">
+    {% csrf_token %}
+    {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}">{% endif %}
+    <button type="submit" hx-disabled-elt="this" aria-pressed="{{ item.is_pinned|yesno:'true,false' }}"
+            {% if not labeled %}aria-label="{{ pin_label }}" title="{{ pin_label }}"{% endif %}
+            class="flex items-center justify-center gap-2 rounded-full border transition disabled:cursor-wait disabled:opacity-50 focus-visible:focus-ring
+                {% if labeled %}px-4 py-2 text-sm font-semibold{% else %}h-9 w-9{% endif %}
+                {% if item.is_pinned %}border-primary bg-primary/10 text-primary{% else %}border-border bg-surface text-ink-muted hover:border-primary hover:text-primary{% endif %}">
+        {% if item.is_pinned %}
+            {% include "components/icons/push-pin-fill.html" with extra_class="h-4.5 w-4.5" only %}
+        {% else %}
+            {% include "components/icons/push-pin.html" with extra_class="h-4.5 w-4.5" only %}
+        {% endif %}
+        {% if labeled %}<span>{{ pin_label }}</span>{% endif %}
+    </button>
+</form>

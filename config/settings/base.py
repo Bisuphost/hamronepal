@@ -35,6 +35,7 @@ INSTALLED_APPS = [
     "apps.processes",
     "apps.tourism",
     "apps.tasks",
+    "apps.wallet",
     "apps.dashboard",
     "tailwind",
     "theme",
@@ -163,6 +164,8 @@ MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 PRIVATE_MEDIA_ROOT = BASE_DIR / "private_media"
+
+FIELD_ENCRYPTION_KEYS = env.list("FIELD_ENCRYPTION_KEYS", default=[])
 
 
 CACHES = {

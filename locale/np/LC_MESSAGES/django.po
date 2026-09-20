@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HamroNepal 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-12 10:38+0545\n"
+"POT-Creation-Date: 2026-09-20 20:01+0545\n"
 "PO-Revision-Date: 2026-09-01 21:00+0545\n"
 "Last-Translator: HamroNepal\n"
 "Language-Team: Nepali\n"
@@ -48,12 +48,12 @@ msgstr "प्रमाणीकरण इमेल पठाइयो। आफ
 msgid "Profile updated."
 msgstr "प्रोफाइल अपडेट भयो।"
 
-#: apps/core/tests/test_seo.py:130 apps/processes/views.py:107
+#: apps/core/tests/test_seo.py:143 apps/processes/views.py:107
 #: apps/tourism/views.py:80
 msgid "Home"
 msgstr "गृहपृष्ठ"
 
-#: apps/core/validators.py:11
+#: apps/core/validators.py:11 apps/wallet/validators.py:38
 #, python-format
 msgid ""
 "This file is too large (%(size)s). The maximum allowed size is %(max_size)s."
@@ -61,8 +61,8 @@ msgstr ""
 "यो फाइल धेरै ठूलो छ (%(size)s)। अधिकतम अनुमति दिइएको आकार %(max_size)s हो।"
 
 #: apps/core/views.py:38
-msgid "HamroNepal: Nepal's government processes, explained"
-msgstr "HamroNepal: नेपालका सरकारी प्रक्रियाहरू, सजिलो भाषामा"
+msgid "HamroNepal: Nepal's Digital Life & Services Platform"
+msgstr "HamroNepal: नेपालको डिजिटल जीवन र सेवा प्लेटफर्म"
 
 #: apps/core/views.py:40
 msgid ""
@@ -106,6 +106,7 @@ msgid "PAN card"
 msgstr "PAN कार्ड"
 
 #: apps/dashboard/models.py:48 apps/organizations/models.py:13
+#: apps/wallet/models.py:35
 msgid "Other"
 msgstr "अन्य"
 
@@ -126,18 +127,22 @@ msgid "Document expiry"
 msgstr "कागजातको म्याद सकिने"
 
 #: apps/dashboard/models.py:81
+msgid "Wallet expiry"
+msgstr "वालेट वस्तुको म्याद"
+
+#: apps/dashboard/models.py:82
 msgid "Task due"
 msgstr "कार्यको म्याद"
 
-#: apps/dashboard/models.py:82
+#: apps/dashboard/models.py:83
 msgid "Process progress"
 msgstr "प्रक्रिया प्रगति"
 
-#: apps/dashboard/models.py:83
+#: apps/dashboard/models.py:84
 msgid "Process stalled"
 msgstr "प्रक्रिया रोकिएको"
 
-#: apps/dashboard/models.py:84
+#: apps/dashboard/models.py:85
 msgid "Process update"
 msgstr "प्रक्रिया अपडेट"
 
@@ -166,17 +171,17 @@ msgid "Later"
 msgstr "पछि"
 
 #: apps/dashboard/views.py:66
-#: templates/components/dashboard/deadline_item.html:23
-#: templates/components/dashboard/deadline_item.html:34
+#: templates/components/dashboard/deadline_item.html:25
+#: templates/components/dashboard/deadline_item.html:36
 msgid "Overdue"
 msgstr "म्याद नाघेको"
 
 #: apps/dashboard/views.py:67 apps/processes/models.py:201
-#: templates/components/dashboard/deadline_item.html:21
-#: templates/components/dashboard/deadline_item.html:31
-#: templates/components/dashboard/sidebar.html:62
-#: templates/core/dashboard.html:23 templates/core/dashboard.html:194
-#: templates/core/dashboard.html:207
+#: templates/components/dashboard/deadline_item.html:23
+#: templates/components/dashboard/deadline_item.html:33
+#: templates/components/dashboard/sidebar.html:65
+#: templates/core/dashboard.html:23 templates/core/dashboard.html:220
+#: templates/core/dashboard.html:233
 msgid "Completed"
 msgstr "सम्पन्न"
 
@@ -212,7 +217,8 @@ msgstr "संवैधानिक निकाय"
 msgid "Local Government"
 msgstr "स्थानीय सरकार"
 
-#: apps/processes/models.py:11 templates/processes/process_list.html:14
+#: apps/processes/models.py:11 apps/wallet/services.py:144
+#: templates/processes/process_list.html:14
 #: templates/tourism/destination_list.html:25
 msgid "All"
 msgstr "सबै"
@@ -297,7 +303,7 @@ msgstr ""
 "HamroNepal मा हरेक सरकारी प्रक्रिया, वास्तविक चरण, शुल्क, र प्रत्येकको लागि "
 "उल्लेखित आधिकारिक स्रोतसहित।"
 
-#: apps/processes/views.py:108 templates/core/dashboard.html:50
+#: apps/processes/views.py:108 templates/core/dashboard.html:76
 #: templates/processes/process_list.html:8
 msgid "Browse processes"
 msgstr "प्रक्रियाहरू ब्राउज गर्नुहोस्"
@@ -351,7 +357,7 @@ msgid "Getting around"
 msgstr "यातायात"
 
 #: apps/tourism/views.py:25 apps/tourism/views.py:81
-#: templates/components/navbar.html:26 templates/components/navbar.html:94
+#: templates/components/navbar.html:31 templates/components/navbar.html:102
 msgid "Explore Nepal"
 msgstr "नेपाल अन्वेषण गर्नुहोस्"
 
@@ -386,6 +392,175 @@ msgstr "यात्रा सिर्जना गर्न सकिएन।
 #: apps/tourism/views.py:172
 msgid "Trip deleted."
 msgstr "यात्रा मेटाइयो।"
+
+#: apps/wallet/forms.py:15 apps/wallet/models.py:32
+#: templates/components/wallet/quick_card.html:22
+#: templates/wallet/item_detail.html:52
+msgid "Reference number"
+msgstr "सन्दर्भ नम्बर"
+
+#: apps/wallet/forms.py:16
+msgid "Kept encrypted. Shown masked until you tap Show."
+msgstr "एन्क्रिप्ट गरेर राखिएको। \"देखाउनुहोस्\" थिच्नेसम्म लुकाइएको हुन्छ।"
+
+#: apps/wallet/forms.py:22
+msgid "QR code content"
+msgstr "QR कोडको सामग्री"
+
+#: apps/wallet/forms.py:23
+msgid ""
+"Paste the text or link your QR code contains and we'll draw it for you."
+msgstr ""
+"तपाईंको QR कोडमा भएको पाठ वा लिंक टाँस्नुहोस्, हामी त्यसलाई कोरिदिन्छौं।"
+
+#: apps/wallet/forms.py:29 templates/wallet/item_detail.html:87
+msgid "Notes"
+msgstr "टिपोट"
+
+#: apps/wallet/forms.py:56
+msgid "Issued by"
+msgstr "जारी गर्ने निकाय"
+
+#: apps/wallet/forms.py:57 templates/components/wallet/quick_card.html:27
+#: templates/wallet/item_detail.html:21
+msgid "Name on item"
+msgstr "वस्तुमा भएको नाम"
+
+#: apps/wallet/forms.py:58 templates/wallet/item_form.html:109
+msgid "Show in Quick Access"
+msgstr "छिटो पहुँचमा देखाउनुहोस्"
+
+#: apps/wallet/forms.py:78 apps/wallet/views.py:178
+msgid "Your wallet is full. Delete an item before adding another."
+msgstr "तपाईंको वालेट भरिएको छ। अर्को थप्नुअघि कुनै वस्तु मेटाउनुहोस्।"
+
+#: apps/wallet/forms.py:82
+msgid "Add the QR code's content, or upload a picture of it."
+msgstr "QR कोडको सामग्री थप्नुहोस्, वा त्यसको तस्बिर अपलोड गर्नुहोस्।"
+
+#: apps/wallet/forms.py:84
+msgid "Enter the reference number you want to keep."
+msgstr "राख्न चाहनुभएको सन्दर्भ नम्बर लेख्नुहोस्।"
+
+#: apps/wallet/forms.py:86
+msgid "This is too long to fit in a QR code. Try something shorter."
+msgstr "यो QR कोडमा अट्नका लागि धेरै लामो छ। छोटो केही प्रयोग गर्नुहोस्।"
+
+#: apps/wallet/forms.py:90
+msgid "The expiry date can't be before the issue date."
+msgstr "म्याद सकिने मिति जारी मिति भन्दा अघि हुन सक्दैन।"
+
+#: apps/wallet/models.py:25
+msgid "ID & documents"
+msgstr "परिचयपत्र र कागजात"
+
+#: apps/wallet/models.py:26
+msgid "Membership"
+msgstr "सदस्यता"
+
+#: apps/wallet/models.py:27
+msgid "License"
+msgstr "इजाजतपत्र"
+
+#: apps/wallet/models.py:28
+msgid "Ticket"
+msgstr "टिकट"
+
+#: apps/wallet/models.py:29
+msgid "Certificate"
+msgstr "प्रमाणपत्र"
+
+#: apps/wallet/models.py:30
+msgid "Insurance"
+msgstr "बिमा"
+
+#: apps/wallet/models.py:31 templates/components/wallet/quick_card.html:18
+#: templates/wallet/item_detail.html:46
+msgid "QR code"
+msgstr "QR कोड"
+
+#: apps/wallet/models.py:33
+msgid "Receipt"
+msgstr "रसिद"
+
+#: apps/wallet/models.py:34
+msgid "Generated document"
+msgstr "तयार पारिएको कागजात"
+
+#: apps/wallet/services.py:207
+#, python-format
+msgid "Status: %(status)s"
+msgstr "स्थिति: %(status)s"
+
+#: apps/wallet/services.py:211 templates/core/home.html:225
+#: templates/processes/process_detail.html:57
+#: templates/processes/track_progress.html:41
+msgid "Steps"
+msgstr "चरणहरू"
+
+#: apps/wallet/services.py:218 templates/processes/process_detail.html:76
+#: templates/processes/track_progress.html:50
+msgid "Documents & requirements"
+msgstr "कागजातहरू र आवश्यकताहरू"
+
+#: apps/wallet/services.py:231
+#, python-format
+msgid "%(process)s checklist"
+msgstr "%(process)s को जाँचसूची"
+
+#: apps/wallet/validators.py:34
+msgid "Upload a PNG, JPG, WebP, or PDF file."
+msgstr "PNG, JPG, WebP, वा PDF फाइल अपलोड गर्नुहोस्।"
+
+#: apps/wallet/validators.py:45
+msgid "This file is not a valid PDF."
+msgstr "यो फाइल मान्य PDF होइन।"
+
+#: apps/wallet/validators.py:54
+msgid "This file is not a valid image."
+msgstr "यो फाइल मान्य तस्बिर होइन।"
+
+#: apps/wallet/validators.py:59
+msgid "This file's contents don't match its extension."
+msgstr "यो फाइलको सामग्री यसको एक्सटेन्सनसँग मेल खाँदैन।"
+
+#: apps/wallet/views.py:49 templates/components/dashboard/sidebar.html:44
+#: templates/components/navbar.html:38 templates/components/navbar.html:113
+#: templates/core/dashboard.html:33 templates/wallet/home.html:9
+#: templates/wallet/item_detail.html:9 templates/wallet/item_form.html:10
+#: templates/wallet/quick_access.html:18
+msgid "Wallet"
+msgstr "वालेट"
+
+#: apps/wallet/views.py:61 templates/components/navbar.html:16
+#: templates/components/navbar.html:107 templates/core/dashboard.html:45
+#: templates/wallet/home.html:18 templates/wallet/quick_access.html:12
+msgid "Quick Access"
+msgstr "छिटो पहुँच"
+
+#: apps/wallet/views.py:91
+msgid "Added to your wallet."
+msgstr "तपाईंको वालेटमा थपियो।"
+
+#: apps/wallet/views.py:103
+msgid "Add to wallet"
+msgstr "वालेटमा थप्नुहोस्"
+
+#: apps/wallet/views.py:119
+msgid "Wallet item updated."
+msgstr "वालेट वस्तु अपडेट भयो।"
+
+#: apps/wallet/views.py:128 templates/wallet/item_form.html:12
+msgid "Edit item"
+msgstr "वस्तु सम्पादन गर्नुहोस्"
+
+#: apps/wallet/views.py:140
+msgid "Removed from your wallet."
+msgstr "तपाईंको वालेटबाट हटाइयो।"
+
+#: apps/wallet/views.py:181
+msgid "Checklist saved to your wallet."
+msgstr "जाँचसूची तपाईंको वालेटमा सुरक्षित गरियो।"
 
 #: templates/404.html:4 templates/404.html:8
 msgid "Page not found"
@@ -438,8 +613,8 @@ msgstr ""
 "सक्नुहुन्छ।"
 
 #: templates/accounts/login.html:4 templates/accounts/login.html:14
-#: templates/accounts/login.html:28 templates/components/navbar.html:43
-#: templates/components/navbar.html:111
+#: templates/accounts/login.html:28 templates/components/navbar.html:51
+#: templates/components/navbar.html:126
 #: templates/processes/process_detail.html:147
 msgid "Log in"
 msgstr "लग इन गर्नुहोस्"
@@ -507,7 +682,7 @@ msgid "Send reset link"
 msgstr "रिसेट लिङ्क पठाउनुहोस्"
 
 #: templates/accounts/profile.html:4 templates/accounts/profile.html:10
-#: templates/components/dashboard/sidebar.html:71
+#: templates/components/dashboard/sidebar.html:74
 msgid "Settings"
 msgstr "सेटिङ"
 
@@ -515,8 +690,8 @@ msgstr "सेटिङ"
 msgid "Manage your profile, preferences, and account."
 msgstr "आफ्नो प्रोफाइल, प्राथमिकता, र खाता व्यवस्थापन गर्नुहोस्।"
 
-#: templates/accounts/profile.html:15 templates/components/navbar.html:38
-#: templates/components/navbar.html:106
+#: templates/accounts/profile.html:15 templates/components/navbar.html:46
+#: templates/components/navbar.html:121
 msgid "Log out"
 msgstr "लग आउट गर्नुहोस्"
 
@@ -571,7 +746,7 @@ msgid "Save changes"
 msgstr "परिवर्तनहरू सुरक्षित गर्नुहोस्"
 
 #: templates/accounts/register.html:4 templates/accounts/register.html:51
-#: templates/components/navbar.html:46 templates/components/navbar.html:114
+#: templates/components/navbar.html:54 templates/components/navbar.html:129
 msgid "Register"
 msgstr "दर्ता गर्नुहोस्"
 
@@ -607,7 +782,7 @@ msgstr "पहिले नै खाता छ? लग इन गर्नु�
 msgid "HamroNepal"
 msgstr "हाम्रोनेपाल"
 
-#: templates/base.html:20
+#: templates/base.html:25
 msgid "Skip to content"
 msgstr "सामग्रीमा जानुहोस्"
 
@@ -619,13 +794,13 @@ msgstr "सबै सुविधाहरू निःशुल्क प्र
 msgid "Get started"
 msgstr "सुरु गर्नुहोस्"
 
-#: templates/components/dashboard/deadline_item.html:21
-#: templates/core/dashboard.html:203
+#: templates/components/dashboard/deadline_item.html:23
+#: templates/core/dashboard.html:229
 #, python-format
 msgid "Completed %(date)s"
 msgstr "%(date)s मा सम्पन्न"
 
-#: templates/components/dashboard/deadline_item.html:37
+#: templates/components/dashboard/deadline_item.html:39
 #, python-format
 msgid "%(counter)s day left"
 msgid_plural "%(counter)s days left"
@@ -633,11 +808,13 @@ msgstr[0] "%(counter)s दिन बाँकी"
 msgstr[1] "%(counter)s दिन बाँकी"
 
 #: templates/components/dashboard/document_item.html:19
+#: templates/components/wallet/expiry_badge.html:10
 #, python-format
 msgid "Expires %(date)s"
 msgstr "%(date)s मा म्याद सकिन्छ"
 
 #: templates/components/dashboard/document_item.html:26
+#: templates/components/wallet/expiry_badge.html:4
 msgid "Expired"
 msgstr "म्याद सकिएको"
 
@@ -695,7 +872,7 @@ msgstr "समग्र प्रगति"
 msgid "Across %(counter)s active journey"
 msgid_plural "Across %(counter)s active journeys"
 msgstr[0] "%(counter)s सक्रिय यात्रामा"
-msgstr[1] "%(counter)s सक्रिय यात्रामा"
+msgstr[1] "%(counter)s सक्रिय यात्राहरूमा"
 
 #: templates/components/dashboard/progress_ring_card.html:30
 msgid "Start your first journey"
@@ -715,7 +892,7 @@ msgid "My Dashboard"
 msgstr "मेरो ड्यासबोर्ड"
 
 #: templates/components/dashboard/sidebar.html:15
-#: templates/components/navbar.html:85
+#: templates/components/navbar.html:93
 msgid "Close menu"
 msgstr "मेनु बन्द गर्नुहोस्"
 
@@ -733,46 +910,46 @@ msgid "My life"
 msgstr "मेरो जीवन"
 
 #: templates/components/dashboard/sidebar.html:38
-#: templates/core/dashboard.html:97
+#: templates/core/dashboard.html:123
 msgid "Actions"
 msgstr "कार्यहरू"
 
 #: templates/components/dashboard/sidebar.html:40
-#: templates/core/dashboard.html:125
+#: templates/core/dashboard.html:151
 msgid "Journeys"
 msgstr "यात्राहरू"
 
 #: templates/components/dashboard/sidebar.html:42
-#: templates/core/dashboard.html:141
+#: templates/core/dashboard.html:167
 msgid "Documents"
 msgstr "कागजातहरू"
 
-#: templates/components/dashboard/sidebar.html:44
+#: templates/components/dashboard/sidebar.html:47
 #: templates/dashboard/deadlines.html:4 templates/dashboard/deadlines.html:7
 msgid "Deadlines"
 msgstr "म्यादहरू"
 
-#: templates/components/dashboard/sidebar.html:51
+#: templates/components/dashboard/sidebar.html:54
 msgid "Activity"
 msgstr "गतिविधि"
 
-#: templates/components/dashboard/sidebar.html:55
-#: templates/components/navbar.html:17
+#: templates/components/dashboard/sidebar.html:58
+#: templates/components/navbar.html:22
 #: templates/dashboard/notifications.html:4
 #: templates/dashboard/notifications.html:9
 msgid "Notifications"
 msgstr "सूचनाहरू"
 
-#: templates/components/dashboard/sidebar.html:60
-#: templates/core/dashboard.html:177 templates/tourism/_subnav.html:8
+#: templates/components/dashboard/sidebar.html:63
+#: templates/core/dashboard.html:203 templates/tourism/_subnav.html:8
 msgid "Saved"
 msgstr "सुरक्षित गरिएका"
 
-#: templates/components/dashboard/sidebar.html:68
+#: templates/components/dashboard/sidebar.html:71
 msgid "Account"
 msgstr "खाता"
 
-#: templates/components/dashboard/sidebar.html:79
+#: templates/components/dashboard/sidebar.html:82
 msgid "Profile settings"
 msgstr "प्रोफाइल सेटिङहरू"
 
@@ -803,20 +980,20 @@ msgstr "फिर्ता नीति"
 msgid "HamroNepal. Not an official government service."
 msgstr "हाम्रोनेपाल। यो आधिकारिक सरकारी सेवा होइन।"
 
-#: templates/components/navbar.html:23 templates/components/navbar.html:91
+#: templates/components/navbar.html:28 templates/components/navbar.html:99
 msgid "Browse"
 msgstr "ब्राउज गर्नुहोस्"
 
-#: templates/components/navbar.html:30 templates/components/navbar.html:98
+#: templates/components/navbar.html:35 templates/components/navbar.html:110
 #: templates/core/dashboard.html:4
 msgid "Dashboard"
 msgstr "ड्यासबोर्ड"
 
-#: templates/components/navbar.html:33 templates/components/navbar.html:101
+#: templates/components/navbar.html:41 templates/components/navbar.html:116
 msgid "Profile"
 msgstr "प्रोफाइल"
 
-#: templates/components/navbar.html:69
+#: templates/components/navbar.html:77
 msgid "Menu"
 msgstr "मेनु"
 
@@ -868,6 +1045,7 @@ msgstr "जस्तै: मेरो अनुमतिपत्र नवी�
 #: templates/components/search_box.html:12
 #: templates/processes/search_results.html:5
 #: templates/tourism/destination_list.html:17 templates/tourism/home.html:35
+#: templates/wallet/home.html:49
 msgid "Search"
 msgstr "खोज"
 
@@ -910,6 +1088,57 @@ msgid "No stops yet. Add a destination below to start your itinerary."
 msgstr ""
 "अहिलेसम्म कुनै पडाव छैन। आफ्नो यात्रा तालिका सुरु गर्न तल गन्तव्य थप्नुहोस्।"
 
+#: templates/components/wallet/expiry_badge.html:7
+#, python-format
+msgid "Expires in %(counter)s day"
+msgid_plural "Expires in %(counter)s days"
+msgstr[0] "%(counter)s दिनमा म्याद सकिन्छ"
+msgstr[1] "%(counter)s दिनमा म्याद सकिन्छ"
+
+#: templates/components/wallet/item_card.html:11
+#: templates/components/wallet/item_card.html:13
+msgid "In Quick Access"
+msgstr "छिटो पहुँचमा"
+
+#: templates/components/wallet/pin_button.html:2
+#: templates/components/wallet/quick_card.html:54
+msgid "Remove from Quick Access"
+msgstr "छिटो पहुँचबाट हटाउनुहोस्"
+
+#: templates/components/wallet/pin_button.html:2
+msgid "Add to Quick Access"
+msgstr "छिटो पहुँचमा थप्नुहोस्"
+
+#: templates/components/wallet/quick_card.html:38
+#: templates/wallet/item_detail.html:76
+msgid "Open PDF"
+msgstr "PDF खोल्नुहोस्"
+
+#: templates/components/wallet/quick_card.html:44
+#: templates/wallet/item_detail.html:100
+msgid "Expires"
+msgstr "म्याद सकिन्छ"
+
+#: templates/components/wallet/quick_card.html:50
+msgid "Full details"
+msgstr "पूर्ण विवरण"
+
+#: templates/components/wallet/secret_value.html:10
+msgid "Show"
+msgstr "देखाउनुहोस्"
+
+#: templates/components/wallet/secret_value.html:11
+msgid "Hide"
+msgstr "लुकाउनुहोस्"
+
+#: templates/components/wallet/secret_value.html:18
+msgid "Copy"
+msgstr "प्रतिलिपि"
+
+#: templates/components/wallet/secret_value.html:19
+msgid "Copied"
+msgstr "प्रतिलिपि भयो"
+
 #: templates/core/dashboard.html:9
 #, python-format
 msgid "Welcome back, %(name)s"
@@ -933,89 +1162,104 @@ msgstr[1] "%(counter)s कार्यमा ध्यान चाहिन्�
 msgid "Pending tasks"
 msgstr "बाँकी कार्यहरू"
 
-#: templates/core/dashboard.html:30
+#: templates/core/dashboard.html:36
+#, python-format
+msgid "%(counter)s item, kept private"
+msgid_plural "%(counter)s items, kept private"
+msgstr[0] "%(counter)s वस्तु, निजी रूपमा राखिएको"
+msgstr[1] "%(counter)s वस्तु, निजी रूपमा राखिएका"
+
+#: templates/core/dashboard.html:38
+msgid "Keep your IDs, tickets, and reference numbers in one place."
+msgstr "आफ्ना परिचयपत्र, टिकट, र सन्दर्भ नम्बर एकै ठाउँमा राख्नुहोस्।"
+
+#: templates/core/dashboard.html:48
+msgid "Open wallet"
+msgstr "वालेट खोल्नुहोस्"
+
+#: templates/core/dashboard.html:56
 msgid "Upcoming deadlines"
 msgstr "आगामी म्यादहरू"
 
-#: templates/core/dashboard.html:32 templates/core/dashboard.html:59
+#: templates/core/dashboard.html:58 templates/core/dashboard.html:85
 msgid "View all"
 msgstr "सबै हेर्नुहोस्"
 
-#: templates/core/dashboard.html:45
+#: templates/core/dashboard.html:71
 msgid "Search a process"
 msgstr "प्रक्रिया खोज्नुहोस्"
 
-#: templates/core/dashboard.html:47
+#: templates/core/dashboard.html:73
 msgid "Add a task"
 msgstr "कार्य थप्नुहोस्"
 
-#: templates/core/dashboard.html:57
+#: templates/core/dashboard.html:83
 msgid "Recent notifications"
 msgstr "हालैका सूचनाहरू"
 
-#: templates/core/dashboard.html:72
+#: templates/core/dashboard.html:98
 msgid "Recommended next"
 msgstr "अर्को सिफारिस"
 
-#: templates/core/dashboard.html:83
+#: templates/core/dashboard.html:109
 msgid "Recently viewed"
 msgstr "भर्खरै हेरिएका"
 
-#: templates/core/dashboard.html:102
+#: templates/core/dashboard.html:128
 msgid "Task title"
 msgstr "कार्यको शीर्षक"
 
-#: templates/core/dashboard.html:106
+#: templates/core/dashboard.html:132
 msgid "Due date"
 msgstr "म्याद मिति"
 
-#: templates/core/dashboard.html:109
+#: templates/core/dashboard.html:135
 msgid "Add task"
 msgstr "कार्य थप्नुहोस्"
 
-#: templates/core/dashboard.html:120
+#: templates/core/dashboard.html:146
 msgid "Nothing needs your attention right now."
 msgstr "अहिले तपाईंको ध्यान चाहिने केही छैन।"
 
-#: templates/core/dashboard.html:134
+#: templates/core/dashboard.html:160
 msgid "You're not tracking any processes yet."
 msgstr "तपाईंले अहिलेसम्म कुनै प्रक्रिया ट्र्याक गरिरहनुभएको छैन।"
 
-#: templates/core/dashboard.html:135
+#: templates/core/dashboard.html:161
 msgid "Find one to get started."
 msgstr "सुरु गर्न एउटा खोज्नुहोस्।"
 
-#: templates/core/dashboard.html:146
+#: templates/core/dashboard.html:172
 msgid "Document title"
 msgstr "कागजातको शीर्षक"
 
-#: templates/core/dashboard.html:150
+#: templates/core/dashboard.html:176
 msgid "Document type"
 msgstr "कागजातको प्रकार"
 
-#: templates/core/dashboard.html:154
+#: templates/core/dashboard.html:180
 msgid "Document image"
 msgstr "कागजातको तस्बिर"
 
-#: templates/core/dashboard.html:158
+#: templates/core/dashboard.html:184
 msgid "Expiry date"
 msgstr "म्याद सकिने मिति"
 
-#: templates/core/dashboard.html:161
+#: templates/core/dashboard.html:187
 msgid "Add document"
 msgstr "कागजात थप्नुहोस्"
 
-#: templates/core/dashboard.html:172
+#: templates/core/dashboard.html:198
 msgid "No documents tracked yet. Add one above to get expiry reminders."
 msgstr ""
 "हालसम्म कुनै कागजात ट्र्याक गरिएको छैन। म्याद सम्झना पाउन माथि एउटा "
 "थप्नुहोस्।"
 
-#: templates/core/dashboard.html:188
+#: templates/core/dashboard.html:214
 msgid "Save a process from its page to find it here later."
 msgstr "यहाँ पछि फेला पार्न कुनै प्रक्रिया यसको पृष्ठबाट सुरक्षित गर्नुहोस्।"
 
-#: templates/core/dashboard.html:213 templates/dashboard/deadlines.html:27
+#: templates/core/dashboard.html:239 templates/dashboard/deadlines.html:27
 msgid "Nothing completed yet."
 msgstr "हालसम्म केही सम्पन्न भएको छैन।"
 
@@ -1056,11 +1300,9 @@ msgid_plural ""
 "%(counter)s processes today, each checked against an official government "
 "source."
 msgstr[0] ""
-"आज %(counter)s प्रक्रिया उपलब्ध छ, प्रत्येक आधिकारिक सरकारी स्रोतमा "
-"जाँचिएको।"
+"आज %(counter)s प्रक्रिया, प्रत्येक आधिकारिक सरकारी स्रोतसँग जाँचिएको।"
 msgstr[1] ""
-"आज %(counter)s प्रक्रियाहरू उपलब्ध छन्, प्रत्येक आधिकारिक सरकारी स्रोतमा "
-"जाँचिएको।"
+"आज %(counter)s प्रक्रिया, प्रत्येक आधिकारिक सरकारी स्रोतसँग जाँचिएका।"
 
 #: templates/core/home.html:66
 #, python-format
@@ -1074,7 +1316,7 @@ msgstr[1] "%(counter)s दिन अघि जाँचिएको"
 msgid "%(counter)s process tracked live"
 msgid_plural "%(counter)s processes tracked live"
 msgstr[0] "%(counter)s प्रक्रिया प्रत्यक्ष ट्र्याक भइरहेको"
-msgstr[1] "%(counter)s प्रक्रियाहरू प्रत्यक्ष ट्र्याक भइरहेका"
+msgstr[1] "%(counter)s प्रक्रिया प्रत्यक्ष ट्र्याक भइरहेका"
 
 #: templates/core/home.html:83
 msgid "Live from HamroNepal"
@@ -1173,11 +1415,6 @@ msgstr ""
 #: templates/core/home.html:212
 msgid "Requirements"
 msgstr "आवश्यकताहरू"
-
-#: templates/core/home.html:225 templates/processes/process_detail.html:57
-#: templates/processes/track_progress.html:33
-msgid "Steps"
-msgstr "चरणहरू"
 
 #: templates/core/home.html:244
 msgid "What's next:"
@@ -1395,7 +1632,7 @@ msgstr ""
 " भाषा रोजाइ सम्झिने छैन, तर साइटका सार्वजनिक भागहरू भने चलिरहनेछन्।"
 
 #: templates/core/legal/cookie_policy.html:56
-#: templates/core/legal/privacy_policy.html:95
+#: templates/core/legal/privacy_policy.html:97
 #: templates/core/legal/refund_policy.html:24
 #: templates/core/legal/terms.html:74
 msgid "Contact us"
@@ -1474,13 +1711,27 @@ msgstr ""
 
 #: templates/core/legal/privacy_policy.html:28
 msgid ""
+"Items you choose to keep in your Wallet: a title, who issued it, optional "
+"reference numbers, QR code content, notes, dates, and an optional photo, "
+"scan, or PDF. Reference numbers, QR content, and notes are encrypted before "
+"they are saved, and files are stored privately. None of it is ever made "
+"public or shared."
+msgstr ""
+"तपाईंले आफ्नो वालेटमा राख्न रोज्ने वस्तुहरू: शीर्षक, जारी गर्ने निकाय, "
+"ऐच्छिक सन्दर्भ नम्बर, QR कोडको सामग्री, टिपोट, मितिहरू, र ऐच्छिक फोटो, "
+"स्क्यान, वा PDF। सन्दर्भ नम्बर, QR सामग्री, र टिपोट सुरक्षित गर्नुअघि "
+"एन्क्रिप्ट गरिन्छ, र फाइलहरू निजी रूपमा भण्डारण गरिन्छ। यी कुनै पनि कहिल्यै "
+"सार्वजनिक वा साझा गरिँदैनन्।"
+
+#: templates/core/legal/privacy_policy.html:29
+msgid ""
 "Your own activity on the site: tasks and deadlines you create, processes and"
 " destinations you save, and trips you plan."
 msgstr ""
 "साइटमा तपाईंको आफ्नै गतिविधि: तपाईंले सिर्जना गर्ने कार्य र समयसीमा, तपाईंले"
 " सुरक्षित गर्ने प्रक्रिया र गन्तव्यहरू, र तपाईंले योजना बनाउने यात्राहरू।"
 
-#: templates/core/legal/privacy_policy.html:29
+#: templates/core/legal/privacy_policy.html:30
 msgid ""
 "Basic technical data every web server logs, such as your IP address and "
 "browser type, kept only in standard server logs."
@@ -1488,19 +1739,24 @@ msgstr ""
 "हरेक वेब सर्भरले लग गर्ने आधारभूत प्राविधिक डेटा, जस्तै तपाईंको IP ठेगाना र "
 "ब्राउजर प्रकार, केवल मानक सर्भर लगमा राखिन्छ।"
 
-#: templates/core/legal/privacy_policy.html:31
+#: templates/core/legal/privacy_policy.html:32
 msgid ""
-"We do not ask for, and you should never need to give us, your citizenship "
-"number, passport number, or any government login credentials."
+"You never need to give us your citizenship number, passport number, or any "
+"government login credentials to use HamroNepal. Everything in your Wallet is"
+" optional. If you choose to keep an ID reference number there, it is "
+"encrypted, but please do not store passwords or government portal logins."
 msgstr ""
-"हामी तपाईंको नागरिकता नम्बर, राहदानी नम्बर, वा कुनै सरकारी लगइन प्रमाणहरू "
-"माग्दैनौं, र तपाईंले हामीलाई ती दिनुपर्ने कहिल्यै हुँदैन।"
+"HamroNepal प्रयोग गर्न तपाईंले हामीलाई आफ्नो नागरिकता नम्बर, राहदानी नम्बर, "
+"वा कुनै सरकारी लगइन विवरण दिनु पर्दैन। वालेटमा राख्ने सबै कुरा ऐच्छिक हो। "
+"यदि तपाईंले त्यहाँ परिचयपत्रको सन्दर्भ नम्बर राख्न रोज्नुभयो भने त्यो "
+"एन्क्रिप्ट गरिन्छ, तर कृपया पासवर्ड वा सरकारी पोर्टलको लगइन विवरण "
+"नराख्नुहोस्।"
 
-#: templates/core/legal/privacy_policy.html:35
+#: templates/core/legal/privacy_policy.html:36
 msgid "Cookies"
 msgstr "कुकीहरू"
 
-#: templates/core/legal/privacy_policy.html:38
+#: templates/core/legal/privacy_policy.html:39
 #, python-format
 msgid ""
 "We use a small number of strictly necessary cookies to keep you signed in, "
@@ -1515,23 +1771,24 @@ msgstr ""
 "पूरा सूचीका लागि हाम्रो <a href=\"%(cookie_policy_url)s\">कुकी नीति</a> "
 "हेर्नुहोस्।"
 
-#: templates/core/legal/privacy_policy.html:43
+#: templates/core/legal/privacy_policy.html:44
 msgid "How we use your information"
 msgstr "हामी तपाईंको जानकारी कसरी प्रयोग गर्छौं"
 
-#: templates/core/legal/privacy_policy.html:45
+#: templates/core/legal/privacy_policy.html:46
 msgid "To create and secure your account, and to sign you in."
 msgstr "तपाईंको खाता सिर्जना र सुरक्षित गर्न, र तपाईंलाई साइन इन गराउन।"
 
-#: templates/core/legal/privacy_policy.html:46
+#: templates/core/legal/privacy_policy.html:47
 msgid ""
-"To operate the features you use: tracking processes, storing your documents,"
-" reminding you before deadlines, and planning trips."
+"To operate the features you use: tracking processes, storing your documents "
+"and wallet items, reminding you before deadlines, and planning trips."
 msgstr ""
 "तपाईंले प्रयोग गर्ने सुविधाहरू सञ्चालन गर्न: प्रक्रिया ट्र्याक गर्ने, "
-"तपाईंको कागजात भण्डारण गर्ने, समयसीमा अघि सम्झाउने, र यात्रा योजना बनाउने।"
+"तपाईंका कागजात र वालेट वस्तुहरू भण्डारण गर्ने, समयसीमा अघि सम्झाउने, र "
+"यात्रा योजना बनाउने।"
 
-#: templates/core/legal/privacy_policy.html:47
+#: templates/core/legal/privacy_policy.html:48
 msgid ""
 "To send account-related emails: verifying your address, password resets, and"
 " deadline reminders you can control from your dashboard."
@@ -1539,11 +1796,11 @@ msgstr ""
 "खातासँग सम्बन्धित इमेलहरू पठाउन: तपाईंको ठेगाना प्रमाणीकरण, पासवर्ड रिसेट, र"
 " तपाईंले आफ्नो ड्यासबोर्डबाट नियन्त्रण गर्न सक्ने समयसीमा सम्झना।"
 
-#: templates/core/legal/privacy_policy.html:48
+#: templates/core/legal/privacy_policy.html:49
 msgid "To keep the site secure and prevent abuse."
 msgstr "साइटलाई सुरक्षित राख्न र दुरुपयोग रोक्न।"
 
-#: templates/core/legal/privacy_policy.html:50
+#: templates/core/legal/privacy_policy.html:51
 msgid ""
 "We do not use your information for advertising, and we do not build "
 "behavioral profiles about you."
@@ -1551,11 +1808,11 @@ msgstr ""
 "हामी तपाईंको जानकारी विज्ञापनका लागि प्रयोग गर्दैनौं, र तपाईंको बारेमा "
 "व्यवहारगत प्रोफाइल पनि बनाउँदैनौं।"
 
-#: templates/core/legal/privacy_policy.html:54
+#: templates/core/legal/privacy_policy.html:55
 msgid "How we share your information"
 msgstr "हामी तपाईंको जानकारी कसरी साझा गर्छौं"
 
-#: templates/core/legal/privacy_policy.html:56
+#: templates/core/legal/privacy_policy.html:57
 msgid ""
 "We do not sell your information, and we do not share it with advertisers or "
 "data brokers. We share information only with the service providers strictly "
@@ -1570,22 +1827,22 @@ msgstr ""
 "मात्र प्रयोग हुने), र हाम्रो होस्टिङ प्रदायक। कानूनद्वारा आवश्यक भएमा वा "
 "साइट र प्रयोगकर्ताहरूको सुरक्षाका लागि हामीले जानकारी खुलासा गर्न सक्छौं।"
 
-#: templates/core/legal/privacy_policy.html:61
+#: templates/core/legal/privacy_policy.html:62
 msgid "Data security"
 msgstr "डेटा सुरक्षा"
 
-#: templates/core/legal/privacy_policy.html:63
+#: templates/core/legal/privacy_policy.html:64
 msgid "Passwords are never stored in plain text."
 msgstr "पासवर्डहरू कहिल्यै सादा पाठमा भण्डारण गरिँदैनन्।"
 
-#: templates/core/legal/privacy_policy.html:64
+#: templates/core/legal/privacy_policy.html:65
 msgid ""
 "The site is served over HTTPS, and session and login cookies are marked "
 "secure."
 msgstr ""
 "साइट HTTPS मार्फत सेवा गरिन्छ, र सत्र र लगइन कुकीहरू सुरक्षित चिन्हित छन्।"
 
-#: templates/core/legal/privacy_policy.html:65
+#: templates/core/legal/privacy_policy.html:66
 msgid ""
 "Documents you upload are stored in private storage that only your own "
 "account can access, not a public folder."
@@ -1595,6 +1852,16 @@ msgstr ""
 
 #: templates/core/legal/privacy_policy.html:67
 msgid ""
+"Wallet reference numbers, QR code content, and notes are encrypted before "
+"they are written to our database, and Wallet pages are never cached by your "
+"browser."
+msgstr ""
+"वालेटका सन्दर्भ नम्बर, QR कोडको सामग्री, र टिपोट हाम्रो डाटाबेसमा लेखिनुअघि "
+"एन्क्रिप्ट गरिन्छ, र वालेटका पृष्ठहरू तपाईंको ब्राउजरले कहिल्यै क्यास "
+"गर्दैन।"
+
+#: templates/core/legal/privacy_policy.html:69
+msgid ""
 "No system is perfectly secure, and we cannot guarantee absolute security, "
 "but we take reasonable, real technical steps to protect your information."
 msgstr ""
@@ -1602,11 +1869,11 @@ msgstr ""
 " दिन सक्दैनौं, तर तपाईंको जानकारी सुरक्षित गर्न हामी उचित, वास्तविक "
 "प्राविधिक कदमहरू चाल्छौं।"
 
-#: templates/core/legal/privacy_policy.html:71
+#: templates/core/legal/privacy_policy.html:73
 msgid "How long we keep your information"
 msgstr "हामी तपाईंको जानकारी कति समय राख्छौं"
 
-#: templates/core/legal/privacy_policy.html:72
+#: templates/core/legal/privacy_policy.html:74
 msgid ""
 "We keep your account information for as long as your account is active. If "
 "you ask us to delete your account, we will delete your personal information "
@@ -1617,11 +1884,11 @@ msgstr ""
 "हामीलाई आफ्नो खाता मेटाउन भन्नुभयो भने, कानूनले केही अभिलेख राख्न आवश्यक "
 "पारेको अवस्था बाहेक, हामी तपाईंको व्यक्तिगत जानकारी उचित समयभित्र मेटाउँछौं।"
 
-#: templates/core/legal/privacy_policy.html:76
+#: templates/core/legal/privacy_policy.html:78
 msgid "Your rights and choices"
 msgstr "तपाईंका अधिकार र विकल्पहरू"
 
-#: templates/core/legal/privacy_policy.html:78
+#: templates/core/legal/privacy_policy.html:80
 msgid ""
 "You can view and update your profile information at any time from your "
 "account settings."
@@ -1629,15 +1896,15 @@ msgstr ""
 "तपाईं जुनसुकै बेला आफ्नो खाता सेटिङबाट प्रोफाइल जानकारी हेर्न र अद्यावधिक "
 "गर्न सक्नुहुन्छ।"
 
-#: templates/core/legal/privacy_policy.html:79
+#: templates/core/legal/privacy_policy.html:81
 msgid ""
-"You can delete individual documents, tasks, saved places, and trips yourself"
-" from your dashboard."
+"You can delete individual documents, wallet items, tasks, saved places, and "
+"trips yourself from your dashboard."
 msgstr ""
-"तपाईं आफ्नो ड्यासबोर्डबाट व्यक्तिगत कागजात, कार्य, सुरक्षित ठाउँ, र "
-"यात्राहरू आफैं मेटाउन सक्नुहुन्छ।"
+"तपाईं आफ्नो ड्यासबोर्डबाट व्यक्तिगत कागजात, वालेट वस्तु, कार्य, सुरक्षित "
+"ठाउँ, र यात्राहरू आफैं मेटाउन सक्नुहुन्छ।"
 
-#: templates/core/legal/privacy_policy.html:80
+#: templates/core/legal/privacy_policy.html:82
 msgid ""
 "To request a copy of your data, or to delete your account entirely, email us"
 " at"
@@ -1645,15 +1912,15 @@ msgstr ""
 "आफ्नो डेटाको प्रतिलिपि माग्न, वा आफ्नो खाता पूर्ण रूपमा मेटाउन, हामीलाई यहाँ"
 " इमेल गर्नुहोस्"
 
-#: templates/core/legal/privacy_policy.html:80
+#: templates/core/legal/privacy_policy.html:82
 msgid "and we will handle your request promptly."
 msgstr "र हामी तपाईंको अनुरोध चाँडै सम्बोधन गर्नेछौं।"
 
-#: templates/core/legal/privacy_policy.html:85
+#: templates/core/legal/privacy_policy.html:87
 msgid "Children's privacy"
 msgstr "बालबालिकाको गोपनीयता"
 
-#: templates/core/legal/privacy_policy.html:86
+#: templates/core/legal/privacy_policy.html:88
 msgid ""
 "HamroNepal is not directed at children, and you must be at least 16 years "
 "old to create an account. We do not knowingly collect information from "
@@ -1663,11 +1930,11 @@ msgstr ""
 " वर्ष उमेरको हुनुपर्छ। हामी जानीजानी १६ वर्षभन्दा कम उमेरका बालबालिकाबाट "
 "जानकारी सङ्कलन गर्दैनौं।"
 
-#: templates/core/legal/privacy_policy.html:90
+#: templates/core/legal/privacy_policy.html:92
 msgid "Changes to this policy"
 msgstr "यस नीतिमा परिवर्तन"
 
-#: templates/core/legal/privacy_policy.html:91
+#: templates/core/legal/privacy_policy.html:93
 msgid ""
 "If we make a meaningful change to this policy, we will update the date at "
 "the top of this page."
@@ -1675,7 +1942,7 @@ msgstr ""
 "यदि हामीले यस नीतिमा महत्त्वपूर्ण परिवर्तन गर्यौं भने, हामी यस पृष्ठको "
 "माथिको मिति अद्यावधिक गर्नेछौं।"
 
-#: templates/core/legal/privacy_policy.html:96
+#: templates/core/legal/privacy_policy.html:98
 msgid ""
 "Questions about this policy, or requests about your data, can be sent to"
 msgstr ""
@@ -1839,18 +2106,18 @@ msgstr "तपाईंले पेस गर्ने सामग्री"
 
 #: templates/core/legal/terms.html:45
 msgid ""
-"Documents you upload to your own dashboard remain yours; they are private to"
-" your account and are never published. If you submit a public experience or "
-"comment about a process, you are responsible for what you write, and we may "
-"remove content that is false, abusive, or unlawful. Published experiences "
-"require our review before they appear publicly."
+"Documents and Wallet items you add to your own account remain yours; they "
+"are private to your account and are never published. If you submit a public "
+"experience or comment about a process, you are responsible for what you "
+"write, and we may remove content that is false, abusive, or unlawful. "
+"Published experiences require our review before they appear publicly."
 msgstr ""
-"तपाईंले आफ्नो ड्यासबोर्डमा अपलोड गर्ने कागजातहरू तपाईंकै रहन्छन्; ती तपाईंको"
-" खातामा निजी हुन्छन् र कहिल्यै प्रकाशित गरिँदैनन्। यदि तपाईंले कुनै "
-"प्रक्रियाका बारेमा सार्वजनिक अनुभव वा टिप्पणी पेस गर्नुभयो भने, तपाईंले "
-"लेख्नुभएको कुराको जिम्मेवारी तपाईंकै हो, र हामीले झुटो, अपमानजनक, वा "
-"गैरकानूनी सामग्री हटाउन सक्छौं। प्रकाशित अनुभवहरू सार्वजनिक रूपमा देखिनुअघि "
-"हाम्रो समीक्षा आवश्यक पर्छ।"
+"तपाईंले आफ्नो खातामा थप्ने कागजात र वालेट वस्तुहरू तपाईंकै रहन्छन्; ती "
+"तपाईंको खातामा निजी हुन्छन् र कहिल्यै प्रकाशित गरिँदैनन्। यदि तपाईंले कुनै "
+"प्रक्रियाबारे सार्वजनिक अनुभव वा टिप्पणी पेश गर्नुभयो भने, तपाईंले लेखेको "
+"कुराको जिम्मेवारी तपाईंकै हुन्छ, र हामी गलत, अपमानजनक, वा गैरकानुनी सामग्री "
+"हटाउन सक्छौं। प्रकाशित अनुभवहरू सार्वजनिक रूपमा देखिनुअघि हाम्रो समीक्षा "
+"आवश्यक पर्छ।"
 
 #: templates/core/legal/terms.html:49
 msgid "No warranty"
@@ -2009,11 +2276,6 @@ msgstr "शुल्कहरू"
 msgid "Eligibility"
 msgstr "योग्यता"
 
-#: templates/processes/process_detail.html:76
-#: templates/processes/track_progress.html:42
-msgid "Documents & requirements"
-msgstr "कागजातहरू र आवश्यकताहरू"
-
 #: templates/processes/process_detail.html:91
 msgid "Frequently asked questions"
 msgstr "बारम्बार सोधिने प्रश्नहरू"
@@ -2076,6 +2338,10 @@ msgstr "स्थिति"
 #: templates/processes/track_progress.html:27
 msgid "Update status"
 msgstr "स्थिति अपडेट गर्नुहोस्"
+
+#: templates/processes/track_progress.html:36
+msgid "Save checklist to Wallet"
+msgstr "जाँचसूची वालेटमा सुरक्षित गर्नुहोस्"
 
 #: templates/tasks/partials/_task_item.html:20
 msgid "Due"
@@ -2273,10 +2539,248 @@ msgstr "यात्रा सिर्जना गर्नुहोस्"
 #, python-format
 msgid "%(counter)s stop"
 msgid_plural "%(counter)s stops"
-msgstr[0] "%(counter)s पडाव"
-msgstr[1] "%(counter)s पडाव"
+msgstr[0] "%(counter)s गन्तव्य"
+msgstr[1] "%(counter)s गन्तव्य"
 
 #: templates/tourism/trip_list.html:36
 msgid "No trips yet. Create one above to start planning."
 msgstr ""
 "अहिलेसम्म कुनै यात्रा छैन। योजना सुरु गर्न माथि एउटा सिर्जना गर्नुहोस्।"
+
+#: templates/wallet/home.html:11
+msgid ""
+"Your IDs, tickets, memberships, and reference numbers in one private place. "
+"Pin what you need most and it's one tap away."
+msgstr ""
+"तपाईंका परिचयपत्र, टिकट, सदस्यता, र सन्दर्भ नम्बर एकै निजी ठाउँमा। सबैभन्दा "
+"धेरै चाहिने कुरा पिन गर्नुहोस्, त्यो एक ट्यापमै भेटिन्छ।"
+
+#: templates/wallet/home.html:23
+msgid "Add item"
+msgstr "वस्तु थप्नुहोस्"
+
+#: templates/wallet/home.html:30
+#, python-format
+msgid "%(counter)s item"
+msgid_plural "%(counter)s items"
+msgstr[0] "%(counter)s वस्तु"
+msgstr[1] "%(counter)s वस्तु"
+
+#: templates/wallet/home.html:34
+#, python-format
+msgid "%(counter)s expiring soon"
+msgid_plural "%(counter)s expiring soon"
+msgstr[0] "%(counter)s को म्याद चाँडै सकिँदै"
+msgstr[1] "%(counter)s को म्याद चाँडै सकिँदै"
+
+#: templates/wallet/home.html:41
+msgid "Search your wallet"
+msgstr "आफ्नो वालेटमा खोज्नुहोस्"
+
+#: templates/wallet/home.html:46
+msgid "Search by title or issuer"
+msgstr "शीर्षक वा जारी गर्ने निकायबाट खोज्नुहोस्"
+
+#: templates/wallet/home.html:53
+msgid "Filter by type"
+msgstr "प्रकार अनुसार छान्नुहोस्"
+
+#: templates/wallet/home.html:76
+msgid "Nothing matches that."
+msgstr "त्यससँग मिल्ने केही भेटिएन।"
+
+#: templates/wallet/home.html:77
+msgid "Clear filters"
+msgstr "फिल्टर हटाउनुहोस्"
+
+#: templates/wallet/home.html:86
+msgid "Nothing in your wallet yet"
+msgstr "तपाईंको वालेटमा अहिलेसम्म केही छैन"
+
+#: templates/wallet/home.html:88
+msgid ""
+"Start with the things you're always digging for. Everything you add stays "
+"private to you, and sensitive details are encrypted."
+msgstr ""
+"बारम्बार खोज्नुपर्ने कुराहरूबाट सुरु गर्नुहोस्। तपाईंले थप्ने सबै कुरा "
+"तपाईंका लागि मात्र निजी रहन्छ, र संवेदनशील विवरण एन्क्रिप्ट गरिन्छ।"
+
+#: templates/wallet/home.html:95
+msgid "A copy of your ID"
+msgstr "तपाईंको परिचयपत्रको प्रति"
+
+#: templates/wallet/home.html:95
+msgid "Citizenship, passport, or voter card"
+msgstr "नागरिकता, राहदानी, वा मतदाता परिचयपत्र"
+
+#: templates/wallet/home.html:101
+msgid "A license"
+msgstr "इजाजतपत्र"
+
+#: templates/wallet/home.html:101
+msgid "Driving license, with an expiry reminder"
+msgstr "सवारी चालक अनुमतिपत्र, म्याद सकिने सम्झनासहित"
+
+#: templates/wallet/home.html:107
+msgid "A ticket or QR code"
+msgstr "टिकट वा QR कोड"
+
+#: templates/wallet/home.html:107
+msgid "Paste its content and we'll draw the code"
+msgstr "यसको सामग्री टाँस्नुहोस्, हामी कोड कोरिदिन्छौं"
+
+#: templates/wallet/home.html:113
+msgid "An insurance policy"
+msgstr "बिमा पोलिसी"
+
+#: templates/wallet/home.html:113
+msgid "Policy number and renewal date"
+msgstr "पोलिसी नम्बर र नवीकरण मिति"
+
+#: templates/wallet/item_detail.html:30
+msgid "Edit"
+msgstr "सम्पादन गर्नुहोस्"
+
+#: templates/wallet/item_detail.html:32
+msgid "Remove this item from your wallet?"
+msgstr "यो वस्तु तपाईंको वालेटबाट हटाउने हो?"
+
+#: templates/wallet/item_detail.html:38
+msgid "Delete"
+msgstr "मेटाउनुहोस्"
+
+#: templates/wallet/item_detail.html:47
+msgid "Hold your screen steady and let the scanner read this code."
+msgstr "आफ्नो स्क्रिन स्थिर राख्नुहोस् र स्क्यानरलाई यो कोड पढ्न दिनुहोस्।"
+
+#: templates/wallet/item_detail.html:62
+msgid "Open full size"
+msgstr "पूरा आकारमा खोल्नुहोस्"
+
+#: templates/wallet/item_detail.html:65 templates/wallet/item_detail.html:79
+msgid "Download"
+msgstr "डाउनलोड"
+
+#: templates/wallet/item_detail.html:73
+msgid "PDF document"
+msgstr "PDF कागजात"
+
+#: templates/wallet/item_detail.html:93 templates/wallet/item_form.html:43
+msgid "Details"
+msgstr "विवरण"
+
+#: templates/wallet/item_detail.html:96
+msgid "Issued"
+msgstr "जारी भएको"
+
+#: templates/wallet/item_detail.html:104
+msgid "Added"
+msgstr "थपिएको"
+
+#: templates/wallet/item_detail.html:107
+msgid "Related process"
+msgstr "सम्बन्धित प्रक्रिया"
+
+#: templates/wallet/item_detail.html:113
+msgid "Add an expiry date and we'll remind you before it runs out."
+msgstr "म्याद सकिने मिति थप्नुहोस्, म्याद सकिनुअघि हामी तपाईंलाई सम्झाउँछौं।"
+
+#: templates/wallet/item_form.html:12
+msgid "Add to your wallet"
+msgstr "आफ्नो वालेटमा थप्नुहोस्"
+
+#: templates/wallet/item_form.html:13
+msgid ""
+"Only the title is required. Reference numbers, QR content, and notes are "
+"encrypted before they're saved."
+msgstr ""
+"शीर्षक मात्र अनिवार्य छ। सन्दर्भ नम्बर, QR सामग्री, र टिपोट सुरक्षित "
+"गर्नुअघि एन्क्रिप्ट गरिन्छ।"
+
+#: templates/wallet/item_form.html:24
+msgid "What is it?"
+msgstr "यो के हो?"
+
+#: templates/wallet/item_form.html:56
+msgid "Numbers & codes"
+msgstr "नम्बर र कोड"
+
+#: templates/wallet/item_form.html:65
+msgid "A copy of it"
+msgstr "यसको प्रति"
+
+#: templates/wallet/item_form.html:66
+msgid "A photo, scan, or PDF. Stored privately, up to 10MB."
+msgstr "फोटो, स्क्यान, वा PDF। निजी रूपमा भण्डारण गरिन्छ, १०MB सम्म।"
+
+#: templates/wallet/item_form.html:71
+msgid "Replace file"
+msgstr "फाइल बदल्नुहोस्"
+
+#: templates/wallet/item_form.html:71
+msgid "Choose file"
+msgstr "फाइल छान्नुहोस्"
+
+#: templates/wallet/item_form.html:77
+msgid "Remove current file"
+msgstr "हालको फाइल हटाउनुहोस्"
+
+#: templates/wallet/item_form.html:82
+msgid "A file is attached."
+msgstr "एउटा फाइल जोडिएको छ।"
+
+#: templates/wallet/item_form.html:82
+msgid "No file chosen."
+msgstr "कुनै फाइल छानिएको छैन।"
+
+#: templates/wallet/item_form.html:90
+msgid "Dates"
+msgstr "मितिहरू"
+
+#: templates/wallet/item_form.html:91
+msgid "Set an expiry date and we'll remind you before it runs out."
+msgstr "म्याद सकिने मिति राख्नुहोस्, म्याद सकिनुअघि हामी तपाईंलाई सम्झाउँछौं।"
+
+#: templates/wallet/item_form.html:99
+msgid "Anything else worth remembering?"
+msgstr "सम्झन लायक अरू केही?"
+
+#: templates/wallet/item_form.html:110
+msgid "Pinned items open in one tap from the lightning icon in the header."
+msgstr "पिन गरिएका वस्तुहरू हेडरको बिजुली चिह्नबाट एक ट्यापमै खुल्छन्।"
+
+#: templates/wallet/item_form.html:116
+msgid "Cancel"
+msgstr "रद्द गर्नुहोस्"
+
+#: templates/wallet/item_form.html:117
+msgid "Save"
+msgstr "सुरक्षित गर्नुहोस्"
+
+#: templates/wallet/quick_access.html:14
+msgid "Everything you need, one tap away"
+msgstr "तपाईंलाई चाहिने सबै कुरा, एक ट्यापमै"
+
+#: templates/wallet/quick_access.html:15
+msgid "Tap a card to open it. Codes and numbers appear right away."
+msgstr "खोल्न कार्डमा ट्याप गर्नुहोस्। कोड र नम्बर तुरुन्तै देखिन्छन्।"
+
+#: templates/wallet/quick_access.html:33
+msgid "Pin the things you reach for most"
+msgstr "सबैभन्दा धेरै चाहिने कुरा पिन गर्नुहोस्"
+
+#: templates/wallet/quick_access.html:34
+msgid ""
+"Pinned wallet items live here, so you can pull up a ticket, ID, or reference"
+" number in seconds."
+msgstr ""
+"पिन गरिएका वालेट वस्तुहरू यहाँ रहन्छन्, ताकि तपाईं टिकट, परिचयपत्र, वा "
+"सन्दर्भ नम्बर सेकेन्डमै निकाल्न सक्नुहुन्छ।"
+
+#: templates/wallet/quick_access.html:54
+msgid "Add your first item"
+msgstr "आफ्नो पहिलो वस्तु थप्नुहोस्"
+
+#: templates/wallet/quick_access.html:62
+msgid "Recently added"
+msgstr "भर्खरै थपिएका"

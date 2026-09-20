@@ -78,6 +78,7 @@ class Notification(TimeStampedModel):
 
     class Category(models.TextChoices):
         DOCUMENT_EXPIRY = "document_expiry", _("Document expiry")
+        WALLET_EXPIRY = "wallet_expiry", _("Wallet expiry")
         TASK_DUE = "task_due", _("Task due")
         PROCESS_PROGRESS = "process_progress", _("Process progress")
         PROCESS_STALLED = "process_stalled", _("Process stalled")
@@ -95,6 +96,9 @@ class Notification(TimeStampedModel):
     )
     related_document = models.ForeignKey(
         UserDocument, null=True, blank=True, on_delete=models.SET_NULL, related_name="notifications"
+    )
+    related_wallet_item = models.ForeignKey(
+        "wallet.WalletItem", null=True, blank=True, on_delete=models.SET_NULL, related_name="notifications"
     )
     dedupe_key = models.CharField(max_length=100)
     is_read = models.BooleanField(default=False)

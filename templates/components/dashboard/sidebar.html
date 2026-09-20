@@ -41,6 +41,9 @@
                 {% include "components/dashboard/nav_item.html" with target_id="journeys" icon="compass" label=journeys_label active_class="[.dashboard-shell:has(#journeys:target)_&]:nav-active" only %}
                 {% translate "Documents" as documents_label %}
                 {% include "components/dashboard/nav_item.html" with target_id="documents" icon="file-text" label=documents_label active_class="[.dashboard-shell:has(#documents:target)_&]:nav-active" only %}
+                {% translate "Wallet" as wallet_label %}
+                {% url 'wallet:home' as wallet_url %}
+                {% include "components/dashboard/nav_item.html" with url=wallet_url icon="wallet" label=wallet_label path_prefix="/wallet/" request=request only %}
                 {% translate "Deadlines" as deadlines_label %}
                 {% url 'dashboard:deadlines' as deadlines_url %}
                 {% include "components/dashboard/nav_item.html" with url=deadlines_url icon="calendar-dot" label=deadlines_label request=request only %}

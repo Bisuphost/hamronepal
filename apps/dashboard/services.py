@@ -8,6 +8,8 @@ from apps.accounts.models import Profile
 from apps.processes import services as process_services
 from apps.processes.models import UserProcessProgress
 from apps.tasks.models import Task
+from apps.wallet import services as wallet_services
+from apps.wallet.models import WalletItem
 
 from .models import Notification, RecentlyViewedProcess, SavedProcess, UserDocument
 
@@ -127,6 +129,25 @@ def get_deadlines(user, within_days=None, include_completed=False):
             }
         )
 
+    wallet_qs = WalletItem.objects.filter(user=user, expiry_date__isnull=False)
+    if within_days is not None:
+        wallet_qs = wallet_qs.filter(expiry_date__lte=today + timedelta(days=within_days))
+    for wallet_item in wallet_qs.order_by("expiry_date"):
+        days_until = (wallet_item.expiry_date - today).days
+        deadlines.append(
+            {
+                "kind": "wallet",
+                "title": wallet_item.title,
+                "date": wallet_item.expiry_date,
+                "url": wallet_services.item_detail_url(wallet_item),
+                "days_until": days_until,
+                "is_overdue": days_until < 0,
+                "is_completed": False,
+                "completed_at": None,
+                "urgency": classify_urgency(days_until),
+            }
+        )
+
     deadlines.sort(key=lambda item: item["date"])
     return deadlines
 
@@ -185,6 +206,26 @@ def sync_notifications(user):
                 "message": f"Your {document.title} {describe_expiry(days_until)}.",
                 "related_process": document.process,
                 "related_document": document,
+            },
+        )
+
+    wallet_items = WalletItem.objects.filter(user=user, expiry_date__isnull=False)
+    for wallet_item in wallet_items:
+        days_until = (wallet_item.expiry_date - today).days
+        threshold = _reminder_threshold_for(days_until)
+        if threshold is None:
+            continue
+        level = Notification.Level.DANGER if days_until < 0 else (
+            Notification.Level.WARNING if days_until <= 7 else Notification.Level.INFO
+        )
+        Notification.objects.get_or_create(
+            user=user,
+            dedupe_key=f"wallet_expiry_{wallet_item.id}_{threshold}",
+            defaults={
+                "category": Notification.Category.WALLET_EXPIRY,
+                "level": level,
+                "message": f"Your {wallet_item.title} {describe_expiry(days_until)}.",
+                "related_wallet_item": wallet_item,
             },
         )
 
@@ -304,6 +345,10 @@ def get_notification_action_url(notification):
         if notification.related_process:
             return reverse("processes:track_progress", kwargs={"slug": notification.related_process.slug})
         return None
+    if category == Notification.Category.WALLET_EXPIRY:
+        if notification.related_wallet_item:
+            return wallet_services.item_detail_url(notification.related_wallet_item)
+        return reverse("wallet:home")
     if category in (Notification.Category.DOCUMENT_EXPIRY, Notification.Category.PROCESS_UPDATE):
         if notification.related_process:
             return reverse("processes:process_detail", kwargs={"slug": notification.related_process.slug})
@@ -369,7 +414,7 @@ def get_dashboard_context(user):
 
     notifications_preview = list(
         Notification.objects.filter(user=user, is_dismissed=False)
-        .select_related("related_process", "related_task", "related_document")[:3]
+        .select_related("related_process", "related_task", "related_document", "related_wallet_item")[:3]
     )
     annotate_action_urls(notifications_preview)
 
@@ -379,6 +424,7 @@ def get_dashboard_context(user):
         average_progress_percent = round(sum(p.percent for p in active_progress) / active_journey_count)
 
     expiring_soon_count = sum(1 for d in documents if d.is_expiring_soon or d.is_expired)
+    expiring_soon_count += wallet_services.get_expiring_items(user).count()
 
     stats = {
         "active_journey_count": active_journey_count,
@@ -401,5 +447,6 @@ def get_dashboard_context(user):
         "recommended_processes": get_recommended_processes(user),
         "deadlines_preview": deadlines_preview,
         "notifications_preview": notifications_preview,
+        "wallet_summary": wallet_services.get_wallet_summary(user),
         "stats": stats,
     }

@@ -1,0 +1,29 @@
+{% load i18n %}
+<article class="group relative flex flex-col overflow-hidden rounded-3xl border border-border/60 bg-surface shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-ink/10">
+    <div class="relative flex h-32 flex-col justify-between overflow-hidden p-4 text-white {{ item.style.card }}">
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent"></div>
+        <div class="relative flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-xs font-semibold backdrop-blur-sm">
+                {% include "components/icons/"|add:item.style.icon|add:".html" with extra_class="h-3.5 w-3.5" only %}
+                {{ item.get_category_display }}
+            </span>
+            {% if item.is_pinned %}
+            <span class="text-white/90" title="{% translate 'In Quick Access' %}">
+                {% include "components/icons/push-pin-fill.html" with extra_class="h-4 w-4" only %}
+                <span class="sr-only">{% translate "In Quick Access" %}</span>
+            </span>
+            {% endif %}
+        </div>
+        <h3 class="relative line-clamp-2 text-lg font-semibold leading-snug text-balance">
+            <a href="{% url 'wallet:item_detail' pk=item.id %}" class="after:absolute after:inset-0 after:z-0 focus:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-white">{{ item.title }}</a>
+        </h3>
+    </div>
+    <div class="flex flex-1 items-end justify-between gap-3 p-4">
+        <div class="min-w-0 space-y-1.5 text-sm">
+            {% if item.issuer %}<p class="truncate text-ink-muted">{{ item.issuer }}</p>{% endif %}
+            {% if item.masked_reference %}<p class="font-mono text-xs tracking-wide text-ink-muted">{{ item.masked_reference }}</p>{% endif %}
+            {% include "components/wallet/expiry_badge.html" %}
+        </div>
+        {% include "components/wallet/pin_button.html" %}
+    </div>
+</article>

@@ -94,7 +94,7 @@ def notifications_view(request):
     services.sync_notifications(request.user)
     notifications = list(
         Notification.objects.filter(user=request.user, is_dismissed=False)
-        .select_related("related_process", "related_task", "related_document")
+        .select_related("related_process", "related_task", "related_document", "related_wallet_item")
     )
     services.annotate_action_urls(notifications)
     context = {

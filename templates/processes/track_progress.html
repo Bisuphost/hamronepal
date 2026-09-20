@@ -29,6 +29,14 @@
         </form>
     </div>
 
+    <form method="post" action="{% url 'wallet:add_process_checklist' slug=process.slug %}" class="mt-4">
+        {% csrf_token %}
+        <button type="submit" class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm font-semibold text-ink transition hover:border-primary hover:text-primary focus-visible:focus-ring">
+            {% include "components/icons/wallet.html" with extra_class="h-4 w-4" only %}
+            {% translate "Save checklist to Wallet" %}
+        </button>
+    </form>
+
     {% if step_progress %}
     <h2 class="mt-8 text-lg font-semibold text-ink">{% translate "Steps" %}</h2>
     <ul class="mt-3 space-y-2">

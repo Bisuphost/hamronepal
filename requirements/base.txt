@@ -1,4 +1,6 @@
 asgiref==3.12.1
+cffi==2.1.1
+cryptography==50.0.1
 Django==5.1.15
 django-csp==4.0
 django-environ==0.14.0
@@ -11,8 +13,10 @@ packaging==26.3
 pillow==12.3.0
 psycopg==3.3.4
 psycopg-binary==3.3.4
+pycparser==3.0
 pytailwindcss==0.3.1
 redis==8.1.0
+segno==1.6.6
 sqlparse==0.6.0
 typing_extensions==4.16.0
 whitenoise==6.12.0
