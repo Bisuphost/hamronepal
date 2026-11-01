@@ -57,6 +57,7 @@ urlpatterns += i18n_patterns(
     path("", include("apps.core.urls")),
     path("", include("apps.processes.urls")),
     path("tourism/", include("apps.tourism.urls")),
+    path("license/", include("apps.licenses.urls")),
     path("accounts/", include("apps.accounts.urls")),
     path("tasks/", include("apps.tasks.urls")),
     path("wallet/", include("apps.wallet.urls")),

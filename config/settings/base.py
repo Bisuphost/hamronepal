@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     "apps.organizations",
     "apps.processes",
     "apps.tourism",
+    "apps.licenses",
     "apps.tasks",
     "apps.wallet",
     "apps.dashboard",

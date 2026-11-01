@@ -29,7 +29,7 @@ class StaticViewSitemap(Sitemap):
     x_default = True
 
     def items(self):
-        return ["core:home", "processes:process_list", "tourism:home", "tourism:destination_list"]
+        return ["core:home", "processes:process_list", "tourism:home", "tourism:destination_list", "licenses:check"]
 
     def location(self, name):
         return reverse(name)

@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Check your driving license status" %}{% endblock %}
+
+{% block meta %}
+<meta name="description" content="{{ meta_description }}">
+{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-2xl">
+    <span class="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-surface/70 px-3 py-1 text-xs font-semibold text-primary shadow-sm backdrop-blur-sm">
+        {% include "components/icons/steering-wheel.html" with extra_class="h-3.5 w-3.5" only %}
+        {% translate "Driving license" %}
+    </span>
+    <h1 class="mt-5 text-3xl font-bold text-balance text-ink sm:text-4xl">
+        {% translate "Is my smart license printed yet?" %}
+    </h1>
+    <p class="mt-3 text-pretty text-ink-muted">
+        {% translate "Check your Nepal smart driving license print status without scrolling through DOTM's published lists. If it isn't ready, we'll email you the moment it is." %}
+    </p>
+
+    <form method="get" action="{% url 'licenses:check' %}" class="mt-8 flex gap-2">
+        {{ form.number }}
+        {% translate "Check status" as check_label %}
+        {% include "components/ui/button.html" with type="submit" label=check_label size="lg" extra_class="shrink-0 cursor-pointer" only %}
+    </form>
+    {% if form.errors %}
+    <p class="mt-2 text-sm text-danger">{{ form.number.errors.0 }}</p>
+    {% endif %}
+
+    {% if result %}
+        {% if result.ok %}
+            {% if result.is_ready %}
+            <div class="mt-8 overflow-hidden rounded-2xl border border-border bg-surface">
+                <div class="flex items-start gap-3 bg-gradient-to-r from-success to-primary-solid p-5 text-white">
+                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15">
+                        {% include "components/icons/check-circle.html" with extra_class="h-5 w-5" only %}
+                    </div>
+                    <div>
+                        <p class="text-lg font-bold">{% translate "License Printed!" %}</p>
+                        <p class="mt-0.5 text-sm text-white/85">{% translate "This license is printed and ready for pickup." %}</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4 p-5">
+                    <div class="rounded-xl border border-border bg-canvas px-4 py-3">
+                        <p class="text-xs font-semibold uppercase tracking-wide text-ink-muted">{% translate "Searched license number" %}</p>
+                        <p class="mt-1 font-mono text-lg font-semibold text-ink">{{ number }}</p>
+                    </div>
+
+                    <div class="rounded-xl border border-success/20 bg-success/5 px-4 py-3">
+                        <p class="text-xs font-semibold uppercase tracking-wide text-success">{% translate "Current printing status" %}</p>
+                        <p class="mt-1 flex items-center gap-1.5 text-sm font-semibold text-success">
+                            <span class="h-1.5 w-1.5 rounded-full bg-success"></span>
+                            {% translate "Printed / ready for pickup" %}
+                        </p>
+                    </div>
+
+                    <dl class="grid gap-3 rounded-xl border border-border bg-canvas p-4 text-sm sm:grid-cols-2">
+                        {% if result.data.holder_name %}
+                        <div>
+                            <dt class="text-xs font-semibold uppercase tracking-wide text-ink-muted">{% translate "Name" %}</dt>
+                            <dd class="mt-0.5 font-medium text-ink">{{ result.data.holder_name }}</dd>
+                        </div>
+                        {% endif %}
+                        {% if result.data.office %}
+                        <div>
+                            <dt class="text-xs font-semibold uppercase tracking-wide text-ink-muted">{% translate "Collection office" %}</dt>
+                            <dd class="mt-0.5 font-medium text-ink">{{ result.data.office }}</dd>
+                        </div>
+                        {% endif %}
+                        {% if result.data.category %}
+                        <div>
+                            <dt class="text-xs font-semibold uppercase tracking-wide text-ink-muted">{% translate "Category" %}</dt>
+                            <dd class="mt-0.5 font-medium text-ink">{{ result.data.category }}</dd>
+                        </div>
+                        {% endif %}
+                    </dl>
+
+                    <p class="text-sm text-ink-muted">
+                        {% translate "This is based on records mirrored from the Department of Transport Management (DOTM) and is not an official source. Please confirm with your local transport office before visiting." %}
+                    </p>
+                </div>
+            </div>
+            {% else %}
+            <div class="mt-8 overflow-hidden rounded-2xl border border-border bg-surface">
+                <div class="flex items-start gap-3 bg-gradient-to-r from-danger to-accent-600 p-5 text-white">
+                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15">
+                        {% include "components/icons/shield-warning.html" with extra_class="h-5 w-5" only %}
+                    </div>
+                    <div>
+                        <p class="text-lg font-bold">{% translate "Not Printed Yet" %}</p>
+                        <p class="mt-0.5 text-sm text-white/85">{% translate "This license number was not found in the latest printed smart card batches." %}</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4 p-5">
+                    <div class="rounded-xl border border-border bg-canvas px-4 py-3">
+                        <p class="text-xs font-semibold uppercase tracking-wide text-ink-muted">{% translate "Searched license number" %}</p>
+                        <p class="mt-1 font-mono text-lg font-semibold text-ink">{{ number }}</p>
+                    </div>
+
+                    <div class="rounded-xl border border-danger/20 bg-danger/5 px-4 py-3">
+                        <p class="text-xs font-semibold uppercase tracking-wide text-danger">{% translate "Current printing status" %}</p>
+                        <p class="mt-1 flex items-center gap-1.5 text-sm font-semibold text-danger">
+                            <span class="h-1.5 w-1.5 rounded-full bg-danger"></span>
+                            {% translate "Not printed / in queue" %}
+                        </p>
+                    </div>
+
+                    {% if already_watching %}
+                    <div class="rounded-xl border border-primary/20 bg-primary-subtle p-4">
+                        <div class="flex items-start gap-3">
+                            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                                {% include "components/icons/bell.html" with extra_class="h-4.5 w-4.5" only %}
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-semibold text-ink">{% translate "You're on the list" %}</p>
+                                <p class="mt-1 text-sm text-ink-muted">
+                                    {% blocktranslate with email=request.user.email %}We'll email {{ email }} the moment this license is reported printed.{% endblocktranslate %}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    {% elif watch_form %}
+                    <div class="rounded-xl border border-border bg-canvas p-4">
+                        <div class="flex items-start gap-3">
+                            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                                {% include "components/icons/bell.html" with extra_class="h-4.5 w-4.5" only %}
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-semibold text-ink">{% translate "Get notified when it's printed" %}</p>
+                                <p class="mt-1 text-sm text-ink-muted">
+                                    {% blocktranslate with email=request.user.email %}Never keep checking manually. We'll notify {{ email }} automatically the moment DOTM publishes your printed license record.{% endblocktranslate %}
+                                </p>
+
+                                {% if meta.next_scheduled_run %}
+                                <div class="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs text-ink-muted">
+                                    {% include "components/icons/calendar-dot.html" with extra_class="h-3.5 w-3.5" only %}
+                                    {% translate "Next scheduled sync" %}:
+                                    <span class="font-medium text-ink">{{ meta.next_scheduled_run|date:"M j, Y, g:i A" }}</span>
+                                    <span class="rounded-full bg-primary/10 px-2 py-0.5 font-medium text-primary">{% translate "in" %} {{ meta.next_scheduled_run|timeuntil }}</span>
+                                </div>
+                                {% endif %}
+
+                                <form method="post" action="{% url 'licenses:subscribe' %}" class="mt-3">
+                                    {% csrf_token %}
+                                    {{ watch_form.number }}
+                                    {% translate "Notify me via email" as notify_label %}
+                                    {% include "components/ui/button.html" with type="submit" label=notify_label extra_class="cursor-pointer" only %}
+                                </form>
+                                <p class="mt-2 text-xs text-ink-muted">
+                                    {% translate "Zero spam. We'll only email you once, the moment your license card is printed." %}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <div class="rounded-xl border border-border bg-primary-subtle p-4">
+                        <p class="font-semibold text-ink">{% translate "Why is my license not ready yet?" %}</p>
+                        <ul class="mt-2 space-y-1.5 text-sm text-ink-muted">
+                            <li class="flex gap-2"><span class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-ink-muted"></span>{% translate "Your smart card may still be in the DOTM printing backlog." %}</li>
+                            <li class="flex gap-2"><span class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-ink-muted"></span>{% translate "The transport office may have printed the card but not yet published the list online." %}</li>
+                            <li class="flex gap-2"><span class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-ink-muted"></span>{% translate "Double-check your 12-digit number against your receipt or old license." %}</li>
+                            <li class="flex gap-2"><span class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-ink-muted"></span>{% translate "Recently passed your exam? It can take several months due to the nationwide smart card shortage." %}</li>
+                        </ul>
+                    </div>
+
+                    <p class="text-sm text-ink-muted">
+                        {% translate "Check back in a few days. You can also view published PDF lists directly at" %}
+                        <a href="https://dotm.gov.np" target="_blank" rel="noopener" class="font-medium text-primary hover:underline">dotm.gov.np</a>.
+                    </p>
+
+                    <a href="{% url 'licenses:check' %}"
+                       class="flex items-center justify-center gap-2 rounded-xl border border-border px-4 py-2.5 text-sm font-medium text-ink transition hover:border-primary/40 hover:text-primary focus-visible:focus-ring">
+                        {% include "components/icons/magnifying-glass.html" with extra_class="h-4 w-4" only %}
+                        {% translate "Check another license number" %}
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+        {% else %}
+        <div class="mt-8 rounded-2xl border border-border bg-surface p-6">
+            <p class="text-sm text-danger">{{ result.error }}</p>
+        </div>
+        {% endif %}
+    {% endif %}
+
+    <p class="mt-6 text-xs text-ink-muted">
+        {% translate "Data is mirrored from the Department of Transport Management (DOTM) and is not an official source. Always confirm with your local transport office before visiting." %}
+    </p>
+</div>
+
+<script nonce="{{ request.csp_nonce }}">
+    document.addEventListener("DOMContentLoaded", function () {
+        var numberInput = document.getElementById("license-number-input");
+        if (!numberInput) return;
+
+        numberInput.addEventListener("input", function () {
+            var digits = numberInput.value.replace(/\D/g, "").slice(0, 12);
+            var formatted = digits;
+            if (digits.length > 4) {
+                formatted = digits.slice(0, 2) + "-" + digits.slice(2, 4) + "-" + digits.slice(4);
+            } else if (digits.length > 2) {
+                formatted = digits.slice(0, 2) + "-" + digits.slice(2);
+            }
+            numberInput.value = formatted;
+        });
+    });
+</script>
+{% endblock %}

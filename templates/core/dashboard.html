@@ -50,6 +50,47 @@
         </div>
     </div>
 
+    <div class="mt-6 rounded-2xl border border-border bg-surface p-5">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                    {% include "components/icons/steering-wheel.html" with extra_class="h-5.5 w-5.5" only %}
+                </span>
+                <div>
+                    <p class="text-sm font-semibold text-ink">{% translate "Driving license" %}</p>
+                    <p class="text-xs text-ink-muted">
+                        {% if license_watches %}
+                            {% blocktranslate count counter=license_watches|length %}Watching {{ counter }} license for print status{% plural %}Watching {{ counter }} licenses for print status{% endblocktranslate %}
+                        {% else %}
+                            {% translate "Check your smart license status and get emailed the moment it's printed." %}
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+            {% url 'licenses:check' as license_check_url %}
+            {% translate "Check status" as license_check_label %}
+            {% include "components/ui/button.html" with href=license_check_url label=license_check_label tone="outline" size="sm" only %}
+        </div>
+
+        {% if license_watches %}
+        <div class="mt-4 space-y-2">
+            {% for watch in license_watches %}
+            <div class="flex items-center justify-between gap-2 rounded-xl border border-border bg-canvas px-4 py-2.5">
+                <a href="{% url 'licenses:check' %}?number={{ watch.license_number }}" class="font-mono text-sm font-medium text-ink hover:text-primary focus-visible:focus-ring">
+                    {{ watch.license_number }}
+                </a>
+                <form method="post" action="{% url 'licenses:unsubscribe' pk=watch.pk %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{% url 'core:dashboard' %}">
+                    {% translate "Cancel" as cancel_watch_label %}
+                    {% include "components/ui/button.html" with type="submit" label=cancel_watch_label tone="outline" size="sm" extra_class="cursor-pointer !border-transparent !shadow-none hover:!border-danger/40 hover:!text-danger" only %}
+                </form>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
     {% if deadlines_preview %}
     <div class="mt-6 rounded-2xl border border-border bg-surface p-5">
         <div class="flex items-center justify-between gap-2">

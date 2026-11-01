@@ -1,0 +1,6 @@
+{% load i18n %}{% blocktranslate with number=watch.license_number %}Good news — your driving license {{ number }} has been reported printed.{% endblocktranslate %}
+
+{% if license_data.office %}{% blocktranslate with office=license_data.office %}Collection office: {{ office }}{% endblocktranslate %}
+{% endif %}{% if license_data.holder_name %}{% blocktranslate with name=license_data.holder_name %}Name on record: {{ name }}{% endblocktranslate %}
+{% endif %}
+{% translate "This is based on records mirrored from the Department of Transport Management (DOTM) and is not an official source. Please confirm with your local transport office before visiting." %}

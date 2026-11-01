@@ -37,6 +37,9 @@
                 <a href="{% url 'wallet:home' %}" class="rounded-sm text-ink hover:text-primary focus-visible:focus-ring">
                     {% translate "Wallet" %}
                 </a>
+                <a href="{% url 'licenses:check' %}" class="rounded-sm text-ink hover:text-primary focus-visible:focus-ring">
+                    {% translate "License status" %}
+                </a>
                 <a href="{% url 'accounts:profile' %}" class="rounded-sm text-ink hover:text-primary focus-visible:focus-ring">
                     {% translate "Profile" %}
                 </a>
@@ -111,6 +114,9 @@
                 </a>
                 <a href="{% url 'wallet:home' %}" class="block rounded-xl px-3 py-2.5 text-ink hover:bg-primary/5 focus-visible:focus-ring">
                     {% translate "Wallet" %}
+                </a>
+                <a href="{% url 'licenses:check' %}" class="block rounded-xl px-3 py-2.5 text-ink hover:bg-primary/5 focus-visible:focus-ring">
+                    {% translate "License status" %}
                 </a>
                 <a href="{% url 'accounts:profile' %}" class="block rounded-xl px-3 py-2.5 text-ink hover:bg-primary/5 focus-visible:focus-ring">
                     {% translate "Profile" %}

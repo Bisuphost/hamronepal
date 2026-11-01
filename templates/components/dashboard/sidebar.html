@@ -44,6 +44,9 @@
                 {% translate "Wallet" as wallet_label %}
                 {% url 'wallet:home' as wallet_url %}
                 {% include "components/dashboard/nav_item.html" with url=wallet_url icon="wallet" label=wallet_label path_prefix="/wallet/" request=request only %}
+                {% translate "License status" as license_status_label %}
+                {% url 'licenses:check' as license_status_url %}
+                {% include "components/dashboard/nav_item.html" with url=license_status_url icon="steering-wheel" label=license_status_label path_prefix="/license/" request=request only %}
                 {% translate "Deadlines" as deadlines_label %}
                 {% url 'dashboard:deadlines' as deadlines_url %}
                 {% include "components/dashboard/nav_item.html" with url=deadlines_url icon="calendar-dot" label=deadlines_label request=request only %}

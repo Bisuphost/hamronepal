@@ -5,6 +5,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from apps.accounts.models import Profile
+from apps.licenses import services as license_services
 from apps.processes import services as process_services
 from apps.processes.models import UserProcessProgress
 from apps.tasks.models import Task
@@ -448,5 +449,6 @@ def get_dashboard_context(user):
         "deadlines_preview": deadlines_preview,
         "notifications_preview": notifications_preview,
         "wallet_summary": wallet_services.get_wallet_summary(user),
+        "license_watches": license_services.get_active_watches(user),
         "stats": stats,
     }
