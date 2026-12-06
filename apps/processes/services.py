@@ -6,6 +6,8 @@ from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from apps.organizations.models import GovernmentOrganization
+
 from .models import (
     Process,
     ProcessCategory,
@@ -252,6 +254,17 @@ def get_homepage_experiences(limit=6):
     )
 
 
+def get_source_organizations():
+    return list(
+        GovernmentOrganization.objects.filter(
+            process_sources__process__status=Process.Status.PUBLISHED
+        )
+        .distinct()
+        .order_by("name")
+        .values_list("name", flat=True)
+    )
+
+
 def get_oldest_verification_days():
     oldest_date = ProcessSource.objects.filter(process__status=Process.Status.PUBLISHED).aggregate(
         Min("last_verified_date")
@@ -302,10 +315,10 @@ def published_processes_for_display():
 
 
 ICON_BADGE_CLASSES = {
-    "primary": "bg-primary/10 text-primary",
-    "accent": "bg-accent/10 text-accent",
-    "success": "bg-success/10 text-success",
-    "warning": "bg-warning/10 text-warning",
+    "primary": "bg-primary text-white",
+    "accent": "bg-accent text-white",
+    "success": "bg-success text-white",
+    "warning": "bg-warning text-white",
 }
 
 HOMEPAGE_SITUATIONS = [

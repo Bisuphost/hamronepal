@@ -28,6 +28,7 @@ def home_view(request):
             "results": catalog,
             "published_count": catalog.count(),
             "oldest_verification_days": process_services.get_oldest_verification_days(),
+            "source_organizations": process_services.get_source_organizations(),
             "resume_progress": process_services.get_resume_progress(request.user),
             "website_json_ld": to_json_ld_script(website_json_ld),
             "experiences": process_services.get_homepage_experiences(),

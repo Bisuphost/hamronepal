@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n static %}
 
 {% block title %}{{ page_title }}{% endblock %}
 
@@ -22,69 +22,140 @@
 </div>
 {% endif %}
 
-<section class="relative pt-8 sm:pt-12">
-    <div class="pointer-events-none absolute inset-x-0 -top-32 -z-10 flex justify-center" aria-hidden="true">
-        <div class="h-[520px] w-[520px] rounded-full bg-primary/15 blur-3xl"></div>
-        <div class="-ml-40 mt-32 h-[420px] w-[420px] rounded-full bg-accent/15 blur-3xl"></div>
-        <div class="-ml-52 h-[360px] w-[360px] rounded-full bg-success/15 blur-3xl"></div>
-    </div>
+<section class="relative overflow-hidden pb-16 pt-6 sm:pb-20 sm:pt-10">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,36rem)_1fr] lg:items-center lg:gap-6">
+        <div>
+            <div class="inline-flex items-center gap-3 rounded-full border-2 border-dashed border-primary/30 py-1.5 pl-1.5 pr-5">
+                <span class="flex h-9 w-9 shrink-0 -rotate-6 items-center justify-center rounded-full bg-primary text-white">
+                    {% include "components/icons/shield-check.html" with extra_class="h-4 w-4" only %}
+                </span>
+                <span class="text-sm font-semibold text-primary">{% translate "Verified against official sources" %}</span>
+            </div>
 
-    <div class="mx-auto max-w-[680px] text-center">
-        <span class="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary shadow-sm">
-            {% include "components/icons/shield-check.html" with extra_class="h-3.5 w-3.5" only %}
-            {% translate "Verified against official sources" %}
-        </span>
-        <h1 class="mt-4 text-4xl font-bold text-balance text-ink sm:text-5xl lg:text-6xl">
-            {% translate "Whatever you need to get done in Nepal," %}
-            <span class="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">{% translate "start here." %}</span>
-        </h1>
-        <p class="mt-4 text-pretty text-lg text-ink-muted">
-            {% translate "Search any government process. See real steps, real fees, and an official source, every time." %}
-        </p>
-    </div>
+            <h1 class="mt-7 max-w-xl text-[2.6rem] font-extrabold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-[3.6rem]">
+                {% translate "The government process," %}<br>
+                {% translate "without the" %}
+                <span class="relative inline-block px-2 py-0.5">
+                    <span class="absolute inset-0 -z-10 -rotate-2 rounded-sm bg-accent shadow-md shadow-accent/30" aria-hidden="true"></span>
+                    <span class="text-white">{% translate "red tape." %}</span>
+                </span>
+            </h1>
+            <p class="mt-5 max-w-md text-lg text-ink-muted">
+                {% translate "Passport, PAN, driving licence, company registration. The real steps, the real fee, and the exact government office behind every one." %}
+            </p>
 
-    <div class="mx-auto mt-8 max-w-2xl">
-        {% include "components/search_box.html" with extra_class="" only %}
-        <p class="mt-3 text-center text-sm">
-            <a href="{% url 'processes:process_list' %}" class="rounded-sm font-medium text-primary hover:underline focus-visible:focus-ring">
-                {% translate "Browse all processes" %}
-            </a>
-        </p>
-    </div>
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+                {% translate "Browse Processes" as browse_label %}
+                {% url 'processes:process_list' as process_list_url %}
+                {% include "components/ui/button.html" with href=process_list_url label=browse_label size="lg" only %}
+                {% translate "How It Works" as how_it_works_label %}
+                {% include "components/ui/button.html" with href="#how-it-works" label=how_it_works_label tone="outline" size="lg" only %}
+            </div>
 
-    <p class="mt-6 text-center text-sm text-ink-muted">
-        {% blocktranslate count counter=published_count %}{{ counter }} process today, each checked against an official government source.{% plural %}{{ counter }} processes today, each checked against an official government source.{% endblocktranslate %}
-    </p>
+            <div class="mt-9 inline-flex flex-wrap items-stretch rounded-2xl border border-border bg-surface">
+                <div class="flex items-center gap-3 px-5 py-4">
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-white">
+                        {% include "components/icons/bank.html" with extra_class="h-5 w-5" only %}
+                    </span>
+                    <div class="text-sm leading-tight">
+                        <p class="font-bold text-ink">
+                            {% blocktranslate count counter=published_count %}{{ counter }}+ process{% plural %}{{ counter }}+ processes{% endblocktranslate %}
+                        </p>
+                        <p class="text-ink-muted">{% translate "tracked and verified" %}</p>
+                    </div>
+                </div>
+
+                {% if oldest_verification_days is not None %}
+                <div class="flex items-center gap-3 border-l border-dashed border-border px-5 py-4">
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-white">
+                        {% include "components/icons/receipt.html" with extra_class="h-5 w-5" only %}
+                    </span>
+                    <div class="text-sm leading-tight">
+                        <p class="font-bold text-ink">
+                            {% blocktranslate count counter=oldest_verification_days %}{{ counter }} day{% plural %}{{ counter }} days{% endblocktranslate %}
+                        </p>
+                        <p class="text-ink-muted">{% translate "since the oldest source was checked" %}</p>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="relative hidden lg:block" aria-hidden="true">
+          <div class="group relative mx-auto max-w-lg">
+            <div class="absolute -top-20 -right-20 h-[26rem] w-[26rem] rotate-12 rounded-[60%_40%_30%_70%/60%_30%_70%_40%] bg-accent/10 transition-transform duration-500 ease-out group-hover:rotate-[22deg] group-hover:scale-105"></div>
+            <div class="absolute -bottom-16 -right-20 h-96 w-96 -rotate-6 rounded-[30%_70%_70%_30%/30%_30%_70%_70%] bg-primary transition-transform duration-500 ease-out group-hover:-rotate-12 group-hover:scale-105"></div>
+            <div class="absolute -top-10 right-2 h-36 w-36 rotate-6 rounded-[42%_58%_61%_39%/45%_41%_59%_55%] bg-accent transition-transform duration-500 ease-out group-hover:rotate-[20deg] group-hover:scale-110"></div>
+
+            <div class="relative -rotate-2 rounded-3xl border border-border bg-surface shadow-2xl shadow-ink/20 transition-all duration-300 ease-out group-hover:-translate-y-1.5 group-hover:-rotate-1 group-hover:shadow-ink/30">
+                <div class="flex items-center gap-2 rounded-t-3xl border-b border-border bg-primary-subtle/60 px-5 py-4">
+                    <span class="h-3 w-3 rounded-full bg-border"></span>
+                    <span class="h-3 w-3 rounded-full bg-border"></span>
+                    <span class="h-3 w-3 rounded-full bg-border"></span>
+                    <span class="ml-3 truncate rounded-full bg-surface px-3.5 py-1.5 text-sm text-ink-muted">hamronepal.com</span>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center gap-2 rounded-full border border-border px-4 py-2.5 text-base text-ink-muted">
+                        {% include "components/icons/magnifying-glass.html" with extra_class="h-5 w-5 shrink-0" only %}
+                        <span class="truncate">{% translate "renew my driving license" %}</span>
+                    </div>
+
+                    {% if product_experience %}
+                    <div class="mt-5 rounded-2xl border border-border p-5">
+                        <div class="flex items-start justify-between gap-2">
+                            <p class="text-base font-semibold text-ink">{{ product_experience.process.title }}</p>
+                            <span class="shrink-0 rounded-full bg-success/10 px-2.5 py-1 text-xs font-semibold text-success">{% translate "Verified" %}</span>
+                        </div>
+                        <ol class="mt-4 space-y-2.5">
+                            {% for step in product_experience.steps|slice:":3" %}
+                            <li class="flex items-center gap-2.5 text-sm">
+                                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs {% if step.demo_done %}border-success bg-success/10 text-success{% else %}border-border text-ink-muted{% endif %}">
+                                    {% if step.demo_done %}{% include "components/icons/check-circle.html" with extra_class="h-3.5 w-3.5" only %}{% else %}{{ step.order }}{% endif %}
+                                </span>
+                                <span class="truncate {% if step.demo_done %}text-ink-muted line-through{% else %}text-ink{% endif %}">{{ step.title }}</span>
+                            </li>
+                            {% endfor %}
+                        </ol>
+                        <div class="mt-4">
+                            {% include "components/ui/progress_bar.html" with percent=product_experience.percent only %}
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="absolute -right-6 top-10 rotate-3 rounded-full bg-success px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-success/30 transition-transform duration-300 ease-out group-hover:translate-x-1.5 group-hover:-translate-y-1 group-hover:rotate-6">
+                {% translate "Verified live" %}
+            </div>
+
+            {% if product_experience.source %}
+            <div class="absolute -bottom-8 -left-8 max-w-[15rem] -rotate-2 rounded-2xl border border-border bg-surface p-5 shadow-xl shadow-ink/10 transition-transform duration-300 ease-out group-hover:-translate-x-1.5 group-hover:translate-y-1 group-hover:-rotate-3">
+                <p class="flex items-center gap-1.5 text-xs font-semibold text-success">
+                    <span class="h-1.5 w-1.5 rounded-full bg-success"></span>
+                    {% blocktranslate with date=product_experience.source.last_verified_date %}Checked {{ date }}{% endblocktranslate %}
+                </p>
+                <p class="mt-2 truncate text-base font-semibold text-ink">{{ product_experience.source.title }}</p>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+    </div>
 
     {% if results %}
-    <div class="relative mx-auto mt-16 max-w-4xl sm:mt-20">
-        {% if oldest_verification_days is not None %}
-        <div class="absolute -top-10 right-4 z-10 hidden items-center gap-2 rounded-2xl border border-border bg-surface/90 px-4 py-2.5 text-xs font-semibold text-ink shadow-xl backdrop-blur-sm sm:right-8 sm:flex">
-            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-success/15 text-success">
-                {% include "components/icons/shield-check.html" with extra_class="h-3.5 w-3.5" only %}
-            </span>
-            {% blocktranslate count counter=oldest_verification_days %}Checked {{ counter }} day ago{% plural %}Checked {{ counter }} days ago{% endblocktranslate %}
-        </div>
-        {% endif %}
-        <div class="absolute -bottom-6 left-4 z-10 hidden items-center gap-2 rounded-2xl border border-border bg-surface/90 px-4 py-2.5 text-xs font-semibold text-ink shadow-xl backdrop-blur-sm sm:left-8 sm:flex">
-            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-primary/15 text-primary">
-                {% include "components/icons/chart-line-up.html" with extra_class="h-3.5 w-3.5" only %}
-            </span>
-            {% blocktranslate count counter=published_count %}{{ counter }} process tracked live{% plural %}{{ counter }} processes tracked live{% endblocktranslate %}
-        </div>
-
-        <div class="rounded-2xl border border-border bg-surface/80 p-3 shadow-2xl shadow-primary/10 backdrop-blur-sm sm:p-4">
-            <div class="flex items-center justify-between px-1 pb-3">
-                <div class="flex items-center gap-1.5">
-                    <span class="h-2.5 w-2.5 rounded-full bg-danger/40"></span>
-                    <span class="h-2.5 w-2.5 rounded-full bg-warning/40"></span>
-                    <span class="h-2.5 w-2.5 rounded-full bg-success/40"></span>
-                </div>
-                <span class="text-xs font-medium text-ink-muted">{% translate "Live from HamroNepal" %}</span>
+    <div class="relative z-10 mt-12 sm:mt-16">
+        <div class="overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl shadow-ink/10">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-primary-subtle/60 px-5 py-4">
+                <span class="flex items-center gap-2 text-sm font-semibold text-ink">
+                    <img src="{% static 'img/logo-mark.png' %}" alt="" class="h-5 w-auto">
+                    {% translate "Live from HamroNepal" %}
+                </span>
+                {% include "components/search_box.html" with extra_class="w-full sm:w-auto sm:min-w-[22rem]" only %}
             </div>
-            <div class="grid gap-2 sm:grid-cols-3">
+            <div class="grid gap-px bg-border sm:grid-cols-3">
                 {% for process in results|slice:":3" %}
+                <div class="bg-surface p-4">
                     {% include "components/process_card.html" %}
+                </div>
                 {% endfor %}
             </div>
         </div>
@@ -92,107 +163,206 @@
     {% endif %}
 </section>
 
-<section class="mt-24 md:mt-28">
-    <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Start with what you're trying to do" %}</h2>
-    {% if situations %}
-    <div class="-mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0 xl:grid-cols-6">
-        {% for situation in situations %}
-        <a href="{{ situation.url }}"
-           class="w-[72%] shrink-0 snap-start rounded-2xl border border-border bg-surface p-4 text-left shadow-sm transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10 focus-visible:focus-ring sm:w-auto">
-            <span class="flex h-11 w-11 items-center justify-center rounded-2xl {{ situation.badge_class }}">
-                {% include "components/icons/"|add:situation.icon|add:".html" with extra_class="h-5 w-5" only %}
+{% if source_organizations %}
+<section class="relative left-1/2 w-screen -translate-x-1/2 border-t border-border bg-primary-subtle/40 py-8">
+    <div class="mx-auto max-w-7xl px-4 text-center sm:px-6">
+        <p class="text-xs font-semibold uppercase tracking-wide text-ink-muted">{% translate "Sourced directly from" %}</p>
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
+            {% for organization in source_organizations %}
+            <span class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm font-semibold text-ink-muted shadow-sm">
+                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-white">
+                    {% include "components/icons/bank.html" with extra_class="h-3 w-3" only %}
+                </span>
+                {{ organization }}
             </span>
-            <p class="mt-3 text-sm font-medium text-ink">{{ situation.label }}</p>
-            <p class="mt-1 text-xs text-ink-muted">
-                {% if situation.count %}
-                    {% blocktranslate count counter=situation.count %}{{ counter }} process{% plural %}{{ counter }} processes{% endblocktranslate %}
-                {% else %}
-                    {% translate "Not covered yet" %}
-                {% endif %}
-            </p>
-        </a>
-        {% endfor %}
-    </div>
-    {% endif %}
-</section>
-
-{% if categories %}
-<section class="mt-24 md:mt-28">
-    <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Browse by category" %}</h2>
-    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {% for category in categories %}
-        <a href="{{ category.url }}"
-           class="flex items-center gap-4 rounded-2xl border border-border bg-surface p-5 shadow-sm transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10 focus-visible:focus-ring">
-            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl {{ category.badge_class }}">
-                {% include "components/icons/"|add:category.icon|add:".html" with extra_class="h-6 w-6" only %}
-            </span>
-            <div>
-                <p class="font-semibold text-ink">{{ category.name }}</p>
-                <p class="mt-0.5 text-sm text-ink-muted">
-                    {% blocktranslate count counter=category.count %}{{ counter }} process{% plural %}{{ counter }} processes{% endblocktranslate %}
-                </p>
-            </div>
-        </a>
-        {% endfor %}
+            {% endfor %}
+        </div>
     </div>
 </section>
 {% endif %}
 
-<section class="mt-24 md:mt-28">
-    <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Processes" %}</h2>
-    <div id="search-results" class="mt-6" aria-live="polite">
-        {% include "processes/partials/_search_results.html" %}
+<section class="relative left-1/2 w-screen -translate-x-1/2 border-t border-border bg-canvas py-16 md:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <h2 class="max-w-md text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Start with what you're trying to do" %}</h2>
+        {% if situations %}
+        <div class="-mx-4 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0 xl:grid-cols-6">
+            {% for situation in situations %}
+            <a href="{{ situation.url }}"
+               class="w-[72%] shrink-0 snap-start rounded-xl border border-border bg-surface p-4 text-left transition hover:border-primary/40 hover:bg-primary-subtle/60 focus-visible:focus-ring sm:w-auto">
+                <span class="flex h-10 w-10 items-center justify-center rounded-full {{ situation.badge_class }}">
+                    {% include "components/icons/"|add:situation.icon|add:".html" with extra_class="h-5 w-5" only %}
+                </span>
+                <p class="mt-3 text-sm font-bold text-ink">{{ situation.label }}</p>
+                <p class="mt-1 text-xs font-medium text-ink-muted">
+                    {% if situation.count %}
+                        {% blocktranslate count counter=situation.count %}{{ counter }} process{% plural %}{{ counter }} processes{% endblocktranslate %}
+                    {% else %}
+                        {% translate "Not covered yet" %}
+                    {% endif %}
+                </p>
+            </a>
+            {% endfor %}
+        </div>
+        {% endif %}
     </div>
 </section>
 
-<section class="mt-24 md:mt-28">
-    <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "How HamroNepal works" %}</h2>
-    <div class="relative mt-10">
-        <div class="absolute left-0 right-0 top-5.5 hidden h-px bg-gradient-to-r from-primary/30 via-accent/30 to-primary/30 sm:block" aria-hidden="true"></div>
-        <div class="relative grid gap-8 sm:grid-cols-5 sm:gap-4">
-            <div class="flex items-start gap-4 sm:flex-col sm:items-center sm:text-center">
-                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary shadow-sm ring-4 ring-canvas">
-                    {% include "components/icons/magnifying-glass.html" with extra_class="h-5 w-5" only %}
+{% if categories %}
+<section class="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden border-t border-border bg-primary-subtle/40 py-16 md:py-20">
+    <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rotate-12 rounded-[55%_45%_65%_35%/45%_55%_45%_55%] bg-primary/5" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -bottom-28 -left-16 h-72 w-72 -rotate-6 rounded-[40%_60%_70%_30%/50%_60%_40%_50%] bg-accent/5" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
+        <h2 class="max-w-md text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Browse by category" %}</h2>
+        <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {% for category in categories %}
+            <a href="{{ category.url }}"
+               class="group relative overflow-hidden rounded-2xl border border-border bg-surface p-6 shadow-sm transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg focus-visible:focus-ring">
+                <span class="flex h-12 w-12 items-center justify-center rounded-full {{ category.badge_class }}">
+                    {% include "components/icons/"|add:category.icon|add:".html" with extra_class="h-6 w-6" only %}
                 </span>
-                <div>
-                    <h3 class="font-semibold text-ink">{% translate "Discover" %}</h3>
-                    <p class="mt-1 text-sm text-ink-muted">{% translate "Search in plain language and find the real process, not a list of departments." %}</p>
-                </div>
+                <p class="mt-4 text-lg font-semibold text-ink">{{ category.name }}</p>
+                <p class="mt-1 text-sm text-ink-muted">
+                    {% blocktranslate count counter=category.count %}{{ counter }} process{% plural %}{{ counter }} processes{% endblocktranslate %}
+                </p>
+                <span class="absolute right-5 top-6 text-ink-muted/30 transition group-hover:translate-x-1 group-hover:text-primary" aria-hidden="true">
+                    {% include "components/icons/arrow-right.html" with extra_class="h-4 w-4" only %}
+                </span>
+            </a>
+            {% endfor %}
+            <a href="{% url 'processes:process_list' %}"
+               class="flex flex-col items-start justify-center rounded-2xl border border-dashed border-border p-6 text-left transition hover:border-primary/40 hover:bg-surface focus-visible:focus-ring">
+                <span class="flex h-12 w-12 items-center justify-center rounded-full bg-ink/5 text-ink-muted">
+                    {% include "components/icons/squares-four.html" with extra_class="h-6 w-6" only %}
+                </span>
+                <p class="mt-4 text-lg font-semibold text-ink">{% translate "See everything" %}</p>
+                <p class="mt-1 text-sm text-ink-muted">{% translate "Browse the full catalog" %}</p>
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<section class="relative left-1/2 w-screen -translate-x-1/2 border-t border-border bg-canvas py-16 md:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Processes" %}</h2>
+        <div id="search-results" class="mt-6" aria-live="polite">
+            {% include "processes/partials/_search_results.html" %}
+        </div>
+    </div>
+</section>
+
+<div class="relative z-10 mx-auto my-6 max-w-4xl px-4 sm:-my-10 sm:px-6">
+    <div class="flex flex-col divide-y divide-dashed divide-border rounded-2xl border border-border bg-surface shadow-xl shadow-ink/10 sm:flex-row sm:divide-x sm:divide-y-0">
+        <div class="flex flex-1 items-center gap-3 p-5">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-white">
+                {% include "components/icons/bank.html" with extra_class="h-5 w-5" only %}
+            </span>
+            <div class="text-sm leading-tight">
+                <p class="font-bold text-ink">{% blocktranslate count counter=published_count %}{{ counter }}+ process{% plural %}{{ counter }}+ processes{% endblocktranslate %}</p>
+                <p class="text-ink-muted">{% translate "tracked end to end" %}</p>
             </div>
-            <div class="flex items-start gap-4 sm:flex-col sm:items-center sm:text-center">
-                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-accent/10 text-accent shadow-sm ring-4 ring-canvas">
-                    {% include "components/icons/book-open.html" with extra_class="h-5 w-5" only %}
-                </span>
-                <div>
-                    <h3 class="font-semibold text-ink">{% translate "Understand" %}</h3>
-                    <p class="mt-1 text-sm text-ink-muted">{% translate "See every step, every document, and every fee, before you begin." %}</p>
-                </div>
+        </div>
+        {% if source_organizations %}
+        {% with org_count=source_organizations|length %}
+        <div class="flex flex-1 items-center gap-3 p-5">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-white">
+                {% include "components/icons/shield-check.html" with extra_class="h-5 w-5" only %}
+            </span>
+            <div class="text-sm leading-tight">
+                <p class="font-bold text-ink">{% blocktranslate count counter=org_count %}{{ counter }} government source{% plural %}{{ counter }} government sources{% endblocktranslate %}</p>
+                <p class="text-ink-muted">{% translate "cited, step by step" %}</p>
             </div>
-            <div class="flex items-start gap-4 sm:flex-col sm:items-center sm:text-center">
-                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-warning/10 text-warning shadow-sm ring-4 ring-canvas">
-                    {% include "components/icons/clipboard-text.html" with extra_class="h-5 w-5" only %}
-                </span>
-                <div>
-                    <h3 class="font-semibold text-ink">{% translate "Prepare" %}</h3>
-                    <p class="mt-1 text-sm text-ink-muted">{% translate "Check off requirements one by one, so nothing is missing on the day." %}</p>
-                </div>
+        </div>
+        {% endwith %}
+        {% endif %}
+        <div class="flex flex-1 items-center gap-3 p-5">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-success text-white">
+                {% include "components/icons/map-pin.html" with extra_class="h-5 w-5" only %}
+            </span>
+            <div class="text-sm leading-tight">
+                <p class="font-bold text-ink">{% blocktranslate with provinces=location_sample.province_count districts=location_sample.district_count %}{{ provinces }} provinces · {{ districts }} districts{% endblocktranslate %}</p>
+                <p class="text-ink-muted">{% translate "already mapped" %}</p>
             </div>
-            <div class="flex items-start gap-4 sm:flex-col sm:items-center sm:text-center">
-                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-success/10 text-success shadow-sm ring-4 ring-canvas">
-                    {% include "components/icons/check-circle.html" with extra_class="h-5 w-5" only %}
-                </span>
-                <div>
-                    <h3 class="font-semibold text-ink">{% translate "Complete" %}</h3>
-                    <p class="mt-1 text-sm text-ink-muted">{% translate "Move through applied, processing, and done, at your own pace." %}</p>
-                </div>
+        </div>
+    </div>
+</div>
+
+<section id="how-it-works" class="relative left-1/2 w-screen -translate-x-1/2 scroll-mt-28 border-t border-border bg-primary-subtle/40 py-16 md:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <div class="grid gap-10 lg:grid-cols-[1fr_21rem] lg:gap-14">
+            <div>
+                <h2 class="max-w-md text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "How HamroNepal works" %}</h2>
+                <ol class="mt-8 divide-y divide-dashed divide-border border-y border-dashed border-border">
+                    <li class="flex gap-5 py-5 sm:gap-8">
+                        <span class="w-9 shrink-0 text-2xl font-bold tabular-nums text-primary/25 sm:text-3xl">01</span>
+                        <div>
+                            <h3 class="font-semibold text-ink">{% translate "Discover" %}</h3>
+                            <p class="mt-1 max-w-lg text-sm text-ink-muted">{% translate "Search in plain language and find the real process, not a list of departments." %}</p>
+                        </div>
+                    </li>
+                    <li class="flex gap-5 py-5 sm:gap-8">
+                        <span class="w-9 shrink-0 text-2xl font-bold tabular-nums text-primary/25 sm:text-3xl">02</span>
+                        <div>
+                            <h3 class="font-semibold text-ink">{% translate "Understand" %}</h3>
+                            <p class="mt-1 max-w-lg text-sm text-ink-muted">{% translate "See every step, every document, and every fee, before you begin." %}</p>
+                        </div>
+                    </li>
+                    <li class="flex gap-5 py-5 sm:gap-8">
+                        <span class="w-9 shrink-0 text-2xl font-bold tabular-nums text-primary/25 sm:text-3xl">03</span>
+                        <div>
+                            <h3 class="font-semibold text-ink">{% translate "Prepare" %}</h3>
+                            <p class="mt-1 max-w-lg text-sm text-ink-muted">{% translate "Check off requirements one by one, so nothing is missing on the day." %}</p>
+                        </div>
+                    </li>
+                    <li class="flex gap-5 py-5 sm:gap-8">
+                        <span class="w-9 shrink-0 text-2xl font-bold tabular-nums text-primary/25 sm:text-3xl">04</span>
+                        <div>
+                            <h3 class="font-semibold text-ink">{% translate "Complete" %}</h3>
+                            <p class="mt-1 max-w-lg text-sm text-ink-muted">{% translate "Move through applied, processing, and done, at your own pace." %}</p>
+                        </div>
+                    </li>
+                    <li class="flex gap-5 py-5 sm:gap-8">
+                        <span class="w-9 shrink-0 text-2xl font-bold tabular-nums text-primary/25 sm:text-3xl">05</span>
+                        <div>
+                            <h3 class="font-semibold text-ink">{% translate "Track" %}</h3>
+                            <p class="mt-1 max-w-lg text-sm text-ink-muted">{% translate "Come back anytime and pick up exactly where you left off." %}</p>
+                        </div>
+                    </li>
+                </ol>
             </div>
-            <div class="flex items-start gap-4 sm:flex-col sm:items-center sm:text-center">
-                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary shadow-sm ring-4 ring-canvas">
-                    {% include "components/icons/chart-line-up.html" with extra_class="h-5 w-5" only %}
-                </span>
-                <div>
-                    <h3 class="font-semibold text-ink">{% translate "Track" %}</h3>
-                    <p class="mt-1 text-sm text-ink-muted">{% translate "Come back anytime and pick up exactly where you left off." %}</p>
+
+            <div class="hidden lg:block" aria-hidden="true">
+                <div class="relative rotate-2 rounded-3xl border border-border bg-surface p-6 shadow-xl shadow-ink/10">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-ink-muted">{% translate "Your progress" %}</p>
+                    <ol class="relative mt-5 space-y-5 border-l-2 border-dashed border-border pl-6">
+                        <li class="relative">
+                            <span class="absolute -left-[1.97rem] flex h-6 w-6 items-center justify-center rounded-full bg-success text-white">
+                                {% include "components/icons/check-circle.html" with extra_class="h-3.5 w-3.5" only %}
+                            </span>
+                            <p class="text-sm font-semibold text-ink-muted line-through decoration-ink-muted/40">{% translate "Discover" %}</p>
+                        </li>
+                        <li class="relative">
+                            <span class="absolute -left-[1.97rem] flex h-6 w-6 items-center justify-center rounded-full bg-success text-white">
+                                {% include "components/icons/check-circle.html" with extra_class="h-3.5 w-3.5" only %}
+                            </span>
+                            <p class="text-sm font-semibold text-ink-muted line-through decoration-ink-muted/40">{% translate "Understand" %}</p>
+                        </li>
+                        <li class="relative">
+                            <span class="absolute -left-[1.97rem] flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">3</span>
+                            <p class="text-sm font-semibold text-ink">{% translate "Prepare" %}</p>
+                            <div class="mt-2.5">
+                                {% include "components/ui/progress_bar.html" with percent=40 only %}
+                            </div>
+                        </li>
+                        <li class="relative opacity-50">
+                            <span class="absolute -left-[1.97rem] flex h-6 w-6 items-center justify-center rounded-full border-2 border-border bg-surface text-xs font-bold text-ink-muted">4</span>
+                            <p class="text-sm font-semibold text-ink">{% translate "Complete" %}</p>
+                        </li>
+                        <li class="relative opacity-50">
+                            <span class="absolute -left-[1.97rem] flex h-6 w-6 items-center justify-center rounded-full border-2 border-border bg-surface text-xs font-bold text-ink-muted">5</span>
+                            <p class="text-sm font-semibold text-ink">{% translate "Track" %}</p>
+                        </li>
+                    </ol>
                 </div>
             </div>
         </div>
@@ -200,188 +370,219 @@
 </section>
 
 {% if product_experience %}
-<section class="mt-24 md:mt-28">
-    <p class="text-xs font-semibold uppercase tracking-wide text-primary">{% translate "See it in action" %}</p>
-    <h2 class="mt-2 text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "One process, start to finish" %}</h2>
-    <p class="mt-2 max-w-2xl text-ink-muted">
-        {% blocktranslate with title=product_experience.process.title %}A real walkthrough of {{ title }}, the way it actually looks inside HamroNepal.{% endblocktranslate %}
-    </p>
+<section class="relative left-1/2 w-screen -translate-x-1/2 border-t border-border bg-canvas py-16 md:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <p class="text-sm font-semibold text-primary">{% translate "See it in action" %}</p>
+        <h2 class="mt-2 text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "One process, start to finish" %}</h2>
+        <p class="mt-2 max-w-2xl text-ink-muted">
+            {% blocktranslate with title=product_experience.process.title %}A real walkthrough of {{ title }}, the way it actually looks inside HamroNepal.{% endblocktranslate %}
+        </p>
 
-    <div class="mt-8 grid gap-6 rounded-2xl border border-border bg-surface p-5 shadow-lg shadow-primary/5 sm:p-6 lg:grid-cols-2 lg:gap-8">
-        <div>
-            <h3 class="text-xs font-semibold uppercase tracking-wide text-ink-muted">{% translate "Requirements" %}</h3>
-            <ul class="mt-3 space-y-2.5">
-                {% for req in product_experience.requirements %}
-                <li class="flex items-center gap-3 text-sm">
-                    <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border {% if req.demo_done %}border-success bg-success/10 text-success{% else %}border-border text-ink-muted{% endif %}">
-                        {% if req.demo_done %}{% include "components/icons/check-circle.html" with extra_class="h-3.5 w-3.5" only %}{% endif %}
-                    </span>
-                    <span class="{% if req.demo_done %}text-ink-muted line-through{% else %}text-ink{% endif %}">{{ req.name }}</span>
-                </li>
-                {% endfor %}
-            </ul>
-        </div>
-        <div class="border-t border-border pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-            <h3 class="text-xs font-semibold uppercase tracking-wide text-ink-muted">{% translate "Steps" %}</h3>
-            <ol class="mt-3 space-y-2.5">
-                {% for step in product_experience.steps %}
-                <li class="flex items-center gap-3 text-sm">
-                    <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-xs {% if step.demo_done %}border-success bg-success/10 text-success{% else %}border-border text-ink-muted{% endif %}">
-                        {% if step.demo_done %}{% include "components/icons/check-circle.html" with extra_class="h-3.5 w-3.5" only %}{% else %}{{ step.order }}{% endif %}
-                    </span>
-                    <span class="{% if step.demo_done %}text-ink-muted line-through{% else %}text-ink{% endif %}">{{ step.title }}</span>
-                </li>
-                {% endfor %}
-            </ol>
-            <div class="mt-5">
-                {% include "components/ui/progress_bar.html" with percent=product_experience.percent only %}
-                <p class="mt-2 text-xs text-ink-muted">
-                    {% blocktranslate with percent=product_experience.percent %}{{ percent }}% complete{% endblocktranslate %}
-                </p>
+        <div class="mt-8 grid gap-6 rounded-2xl border border-border bg-surface p-5 shadow-lg shadow-primary/5 sm:p-6 lg:grid-cols-2 lg:gap-8">
+            <div>
+                <h3 class="text-xs font-semibold uppercase tracking-wide text-ink-muted">{% translate "Requirements" %}</h3>
+                <ul class="mt-3 space-y-2.5">
+                    {% for req in product_experience.requirements %}
+                    <li class="flex items-center gap-3 text-sm">
+                        <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border {% if req.demo_done %}border-success bg-success/10 text-success{% else %}border-border text-ink-muted{% endif %}">
+                            {% if req.demo_done %}{% include "components/icons/check-circle.html" with extra_class="h-3.5 w-3.5" only %}{% endif %}
+                        </span>
+                        <span class="{% if req.demo_done %}text-ink-muted line-through{% else %}text-ink{% endif %}">{{ req.name }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
             </div>
-            {% if product_experience.next_step %}
-            <p class="mt-4 rounded-xl bg-gradient-to-r from-primary-subtle to-primary/10 p-3 text-sm text-ink">
-                <span class="font-semibold">{% translate "What's next:" %}</span> {{ product_experience.next_step.title }}
-            </p>
-            {% endif %}
+            <div class="border-t border-border pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+                <h3 class="text-xs font-semibold uppercase tracking-wide text-ink-muted">{% translate "Steps" %}</h3>
+                <ol class="mt-3 space-y-2.5">
+                    {% for step in product_experience.steps %}
+                    <li class="flex items-center gap-3 text-sm">
+                        <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-xs {% if step.demo_done %}border-success bg-success/10 text-success{% else %}border-border text-ink-muted{% endif %}">
+                            {% if step.demo_done %}{% include "components/icons/check-circle.html" with extra_class="h-3.5 w-3.5" only %}{% else %}{{ step.order }}{% endif %}
+                        </span>
+                        <span class="{% if step.demo_done %}text-ink-muted line-through{% else %}text-ink{% endif %}">{{ step.title }}</span>
+                    </li>
+                    {% endfor %}
+                </ol>
+                <div class="mt-5">
+                    {% include "components/ui/progress_bar.html" with percent=product_experience.percent only %}
+                    <p class="mt-2 text-xs text-ink-muted">
+                        {% blocktranslate with percent=product_experience.percent %}{{ percent }}% complete{% endblocktranslate %}
+                    </p>
+                </div>
+                {% if product_experience.next_step %}
+                <p class="mt-4 rounded-xl bg-gradient-to-r from-primary-subtle to-primary/10 p-3 text-sm text-ink">
+                    <span class="font-semibold">{% translate "What's next:" %}</span> {{ product_experience.next_step.title }}
+                </p>
+                {% endif %}
+            </div>
         </div>
     </div>
 </section>
 {% endif %}
 
 {% if not resume_progress %}
-<section class="mt-24 md:mt-28">
-    <p class="text-xs font-semibold uppercase tracking-wide text-primary">{% translate "Verification" %}</p>
-    <h2 class="mt-2 text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Every process is checked against an official source" %}</h2>
+<section class="relative left-1/2 w-screen -translate-x-1/2 bg-paper bg-ledger py-16 md:py-20">
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-4 -translate-y-1/2 bg-[radial-gradient(circle,_#ffffff_44%,_transparent_45%)] bg-[length:18px_18px] bg-repeat-x" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-4 translate-y-1/2 bg-[radial-gradient(circle,_#ffffff_44%,_transparent_45%)] bg-[length:18px_18px] bg-repeat-x" aria-hidden="true"></div>
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <p class="text-sm font-semibold text-primary">{% translate "Verification" %}</p>
+        <h2 class="mt-2 max-w-xl text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Every process is checked against an official source" %}</h2>
 
-    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <div class="rounded-2xl border-t-4 border-t-primary bg-primary/5 p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10">
-            {% if oldest_verification_days is not None %}
-            <p class="text-3xl font-bold text-primary">
-                {% blocktranslate count counter=oldest_verification_days %}{{ counter }} day{% plural %}{{ counter }} days{% endblocktranslate %}
-            </p>
-            <p class="mt-1 text-sm text-ink-muted">
-                {% translate "since the oldest source on this site was last checked against the government." %}
-            </p>
-            {% else %}
-            <p class="text-sm text-ink-muted">{% translate "No sources checked yet." %}</p>
-            {% endif %}
-        </div>
-
-        <div class="rounded-2xl border-t-4 border-t-success bg-surface p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10">
-            <div class="flex items-start gap-3">
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-success/10 text-success">{% include "components/icons/shield-check.html" with extra_class="h-4.5 w-4.5" only %}</span>
-                <p class="text-sm text-ink">
-                    {% translate "A process cannot be published here without a cited government source and a verification date. That is enforced in the code, not a policy document." %}
+        <div class="mt-8 grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-stretch">
+            <div class="flex flex-col justify-center rounded-2xl border border-border bg-surface p-6 shadow-sm sm:p-8">
+                {% if oldest_verification_days is not None %}
+                <p class="text-5xl font-bold tabular-nums text-primary sm:text-6xl">
+                    {% blocktranslate count counter=oldest_verification_days %}{{ counter }} day{% plural %}{{ counter }} days{% endblocktranslate %}
                 </p>
-            </div>
-        </div>
-
-        {% if product_experience.source %}
-        <div class="rounded-2xl border-t-4 border-t-accent bg-accent/5 p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-accent/10">
-            <p class="text-xs font-semibold uppercase tracking-wide text-accent">{% translate "Source receipt" %}</p>
-            <p class="mt-2 text-sm text-ink">
-                {% blocktranslate with date=product_experience.source.last_verified_date %}Verified {{ date }}{% endblocktranslate %}
-            </p>
-            <a href="{{ product_experience.source.url }}" target="_blank" rel="noopener" class="mt-1 block truncate rounded-sm text-sm text-primary hover:underline focus-visible:focus-ring">
-                {{ product_experience.source.title }}
-            </a>
-        </div>
-        {% endif %}
-
-        <div class="rounded-2xl border-t-4 border-t-primary bg-surface p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10">
-            <div class="flex items-start gap-3">
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">{% include "components/icons/bank.html" with extra_class="h-4.5 w-4.5" only %}</span>
-                <p class="text-sm text-ink">
-                    {% translate "HamroNepal is not a government office. The government's own site is always the final authority, and we link to it on every step." %}
+                <p class="mt-2 text-sm text-ink-muted">
+                    {% translate "since the oldest source on this site was last checked against the government." %}
                 </p>
+                {% else %}
+                <p class="text-sm text-ink-muted">{% translate "No sources checked yet." %}</p>
+                {% endif %}
             </div>
-        </div>
 
-        <div class="rounded-2xl border-t-4 border-t-warning bg-surface p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10">
-            <div class="flex items-start gap-3">
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-warning/10 text-warning">{% include "components/icons/shield-warning.html" with extra_class="h-4.5 w-4.5" only %}</span>
-                <p class="text-sm text-ink">
-                    {% translate "We will never ask for your OTP or citizenship number, and we never charge for a government service." %}
-                </p>
+            <div class="divide-y divide-dashed divide-border rounded-2xl border border-border bg-surface shadow-sm">
+                <div class="flex items-start gap-3 p-5">
+                    <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-success text-white">
+                        {% include "components/icons/shield-check.html" with extra_class="h-4 w-4" only %}
+                    </span>
+                    <p class="text-sm text-ink">
+                        {% translate "A process cannot be published here without a cited government source and a verification date. That is enforced in the code, not a policy document." %}
+                    </p>
+                </div>
+
+                <div class="flex items-start gap-3 p-5">
+                    <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-white">
+                        {% include "components/icons/bank.html" with extra_class="h-4 w-4" only %}
+                    </span>
+                    <p class="text-sm text-ink">
+                        {% translate "HamroNepal is not a government office. The government's own site is always the final authority, and we link to it on every step." %}
+                    </p>
+                </div>
+
+                {% if product_experience.source %}
+                <div class="flex items-start gap-3 p-5">
+                    <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-white">
+                        {% include "components/icons/receipt.html" with extra_class="h-4 w-4" only %}
+                    </span>
+                    <div class="min-w-0 text-sm">
+                        <p class="text-ink">{% blocktranslate with date=product_experience.source.last_verified_date %}Verified {{ date }}{% endblocktranslate %}</p>
+                        <a href="{{ product_experience.source.url }}" target="_blank" rel="noopener" class="block truncate text-primary hover:underline focus-visible:focus-ring">
+                            {{ product_experience.source.title }}
+                        </a>
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="flex items-start gap-3 p-5">
+                    <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-warning text-white">
+                        {% include "components/icons/shield-warning.html" with extra_class="h-4 w-4" only %}
+                    </span>
+                    <p class="text-sm text-ink">
+                        {% translate "We will never ask for your OTP or citizenship number, and we never charge for a government service." %}
+                    </p>
+                </div>
+
+                <div class="p-5">
+                    <p class="text-sm text-ink">
+                        {% translate "No ads, no lead generation, no consultancy referrals. Nothing on this page is trying to sell you anything." %}
+                    </p>
+                </div>
             </div>
-        </div>
-
-        <div class="rounded-2xl border-t-4 border-t-border bg-surface p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10">
-            <p class="text-sm text-ink">
-                {% translate "No ads, no lead generation, no consultancy referrals. Nothing on this page is trying to sell you anything." %}
-            </p>
         </div>
     </div>
 </section>
 {% endif %}
 
-<section class="mt-24 md:mt-28">
-    <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "What it's actually like" %}</h2>
-    {% if experiences %}
-    <div class="mt-6 space-y-4">
-        {% for experience in experiences %}
-        <blockquote class="rounded-2xl border-t-4 border-t-primary bg-surface p-5 shadow-sm">
-            <p class="text-ink">{{ experience.body }}</p>
-            <footer class="mt-3 text-sm text-ink-muted">
-                {% blocktranslate with process=experience.process.title %}On {{ process }}{% endblocktranslate %}
-            </footer>
-        </blockquote>
-        {% endfor %}
+<section class="relative left-1/2 w-screen -translate-x-1/2 bg-canvas {% if experiences %}py-16 md:py-20{% else %}py-10 md:py-12{% endif %}">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <h2 class="max-w-md text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "What it's actually like" %}</h2>
+        {% if experiences %}
+        <div class="mt-8 grid gap-6 sm:grid-cols-2">
+            {% for experience in experiences %}
+            <blockquote class="relative rounded-xl border border-border bg-surface p-6 pt-7 shadow-sm {% cycle '-rotate-1' 'rotate-1' as tilt %}">
+                <span class="absolute -top-2 left-7 h-4 w-10 -rotate-2 rounded-sm bg-accent/15" aria-hidden="true"></span>
+                <p class="text-ink">{{ experience.body }}</p>
+                <footer class="mt-3 text-sm text-ink-muted">
+                    {% blocktranslate with process=experience.process.title %}On {{ process }}{% endblocktranslate %}
+                </footer>
+            </blockquote>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="mt-8 flex flex-col items-center gap-5 rounded-2xl border border-dashed border-border bg-surface/60 p-10 text-center sm:flex-row sm:text-left">
+            <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-accent text-white">
+                {% include "components/icons/book-open.html" with extra_class="h-7 w-7" only %}
+            </span>
+            <div>
+                <p class="font-semibold text-ink">{% translate "Nobody has shared their experience yet." %}</p>
+                <p class="mt-1 text-sm text-ink-muted">{% translate "Be the first to tell others what it was actually like, once you've been through a process." %}</p>
+            </div>
+        </div>
+        {% endif %}
     </div>
-    {% else %}
-    <div class="mt-6 rounded-2xl border border-dashed border-border p-8 text-center">
-        <p class="text-ink-muted">
-            {% translate "Nobody has shared their experience yet. Be the first to tell others what it was actually like." %}
+</section>
+
+<section class="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden border-t border-border bg-primary-subtle/40 py-16 md:py-20">
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-28 opacity-80" aria-hidden="true">
+        <div class="absolute bottom-[-1.5rem] left-[2%] h-24 w-56 bg-primary/10 [clip-path:polygon(50%_0%,0%_100%,100%_100%)]"></div>
+        <div class="absolute bottom-[-1.5rem] left-[20%] h-32 w-64 bg-accent/10 [clip-path:polygon(50%_0%,0%_100%,100%_100%)]"></div>
+        <div class="absolute bottom-[-1.5rem] left-[46%] h-20 w-48 bg-primary/10 [clip-path:polygon(50%_0%,0%_100%,100%_100%)]"></div>
+        <div class="absolute bottom-[-1.5rem] right-[4%] h-28 w-56 bg-accent/10 [clip-path:polygon(50%_0%,0%_100%,100%_100%)]"></div>
+    </div>
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
+        <h2 class="max-w-md text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Requirements can depend on where you live" %}</h2>
+        <p class="mt-2 max-w-2xl text-ink-muted">
+            {% blocktranslate with provinces=location_sample.province_count districts=location_sample.district_count %}HamroNepal already knows Nepal's {{ provinces }} provinces and {{ districts }} districts. Municipality and ward level detail is rolling out next.{% endblocktranslate %}
         </p>
+
+        <div class="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-3">
+            <div class="flex items-center gap-2 rounded-2xl bg-primary px-4 py-3 shadow-sm shadow-primary/30">
+                {% include "components/icons/map-pin.html" with extra_class="h-4 w-4 text-white" only %}
+                <span class="text-sm font-medium text-white">{% translate "Province" %}</span>
+            </div>
+            <span class="hidden text-ink-muted sm:block" aria-hidden="true">&rarr;</span>
+            <div class="flex items-center gap-2 rounded-2xl bg-accent px-4 py-3 shadow-sm shadow-accent/30">
+                {% include "components/icons/map-pin.html" with extra_class="h-4 w-4 text-white" only %}
+                <span class="text-sm font-medium text-white">{% translate "District" %}</span>
+            </div>
+            <span class="hidden text-ink-muted sm:block" aria-hidden="true">&rarr;</span>
+            <div class="rounded-2xl border border-dashed border-border px-4 py-3">
+                <span class="text-sm text-ink-muted">{% translate "Municipality" %}</span>
+            </div>
+            <span class="hidden text-ink-muted sm:block" aria-hidden="true">&rarr;</span>
+            <div class="rounded-2xl border border-dashed border-border px-4 py-3">
+                <span class="text-sm text-ink-muted">{% translate "Ward" %}</span>
+            </div>
+        </div>
+
+        {% if location_sample.sample_districts %}
+        <p class="mt-4 text-sm text-ink-muted">
+            {% blocktranslate with d1=location_sample.sample_districts.0.name p1=location_sample.sample_districts.0.province.name %}For example: {{ d1 }} district sits in {{ p1 }}.{% endblocktranslate %}
+        </p>
+        {% endif %}
     </div>
-    {% endif %}
 </section>
 
-<section class="mt-24 md:mt-28">
-    <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Requirements can depend on where you live" %}</h2>
-    <p class="mt-2 max-w-2xl text-ink-muted">
-        {% blocktranslate with provinces=location_sample.province_count districts=location_sample.district_count %}HamroNepal already knows Nepal's {{ provinces }} provinces and {{ districts }} districts. Municipality and ward level detail is rolling out next.{% endblocktranslate %}
-    </p>
-
-    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-3">
-        <div class="flex items-center gap-2 rounded-2xl border border-primary/20 bg-primary/5 px-4 py-3 shadow-sm">
-            {% include "components/icons/map-pin.html" with extra_class="h-4 w-4 text-primary" only %}
-            <span class="text-sm font-medium text-primary">{% translate "Province" %}</span>
-        </div>
-        <span class="hidden text-ink-muted sm:block" aria-hidden="true">&rarr;</span>
-        <div class="flex items-center gap-2 rounded-2xl border border-accent/20 bg-accent/5 px-4 py-3 shadow-sm">
-            {% include "components/icons/map-pin.html" with extra_class="h-4 w-4 text-accent" only %}
-            <span class="text-sm font-medium text-accent">{% translate "District" %}</span>
-        </div>
-        <span class="hidden text-ink-muted sm:block" aria-hidden="true">&rarr;</span>
-        <div class="rounded-2xl border border-dashed border-border px-4 py-3">
-            <span class="text-sm text-ink-muted">{% translate "Municipality" %}</span>
-        </div>
-        <span class="hidden text-ink-muted sm:block" aria-hidden="true">&rarr;</span>
-        <div class="rounded-2xl border border-dashed border-border px-4 py-3">
-            <span class="text-sm text-ink-muted">{% translate "Ward" %}</span>
-        </div>
+<section class="relative left-1/2 mb-4 w-screen -translate-x-1/2 overflow-hidden border-t border-border bg-primary-solid py-16 text-center sm:py-20">
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div class="absolute -right-10 -top-16 h-72 w-72 rotate-12 rounded-[55%_45%_65%_35%/45%_55%_45%_55%] bg-accent/25 blur-2xl"></div>
+        <div class="absolute -bottom-20 left-[8%] h-72 w-72 -rotate-6 rounded-[40%_60%_70%_30%/50%_60%_40%_50%] bg-white/10 blur-2xl"></div>
     </div>
-
-    {% if location_sample.sample_districts %}
-    <p class="mt-4 text-sm text-ink-muted">
-        {% blocktranslate with d1=location_sample.sample_districts.0.name p1=location_sample.sample_districts.0.province.name %}For example: {{ d1 }} district sits in {{ p1 }}.{% endblocktranslate %}
-    </p>
-    {% endif %}
-</section>
-
-<section class="relative left-1/2 mt-24 mb-4 w-screen -translate-x-1/2 border-y border-border bg-gradient-to-br from-primary-subtle via-surface to-accent/5 py-16 text-center sm:py-20">
-    <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
-        <div class="absolute right-[10%] top-0 h-72 w-72 rounded-full bg-accent/15 blur-3xl"></div>
-        <div class="absolute bottom-0 left-[10%] h-72 w-72 rounded-full bg-primary/15 blur-3xl"></div>
-    </div>
-    <h2 class="mx-auto max-w-xl text-2xl font-bold text-balance text-ink sm:text-3xl">
+    <h2 class="relative mx-auto max-w-xl text-2xl font-bold text-balance text-white sm:text-3xl">
         {% translate "Start with what you need to get done." %}
     </h2>
-    <div class="mt-6">
-        {% translate "Search now" as search_now_label %}
-        {% include "components/ui/button.html" with href="#q" label=search_now_label size="lg" only %}
-    </div>
+    <form method="get" action="{% url 'processes:search' %}" class="relative mx-auto mt-7 flex max-w-md gap-2">
+        <label for="cta-search" class="sr-only">{% translate "Search for a process" %}</label>
+        <input type="search" id="cta-search" name="q" autocomplete="off" inputmode="search" enterkeyhint="search"
+               placeholder="{% translate 'e.g. renew my license' %}"
+               class="w-full rounded-full border-0 bg-white px-5 py-3 text-base text-ink shadow-lg shadow-ink/20 focus:outline-none focus:ring-2 focus:ring-white">
+        <button type="submit" class="inline-flex shrink-0 items-center gap-2 rounded-full bg-accent px-5 py-3 text-base font-semibold text-white shadow-lg shadow-ink/30 transition hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+            {% translate "Search" %}
+            {% include "components/icons/arrow-right.html" with extra_class="h-4 w-4" only %}
+        </button>
+    </form>
 </section>
 {% endblock %}
