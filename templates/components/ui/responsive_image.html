@@ -1,0 +1,10 @@
+{% if data %}
+<picture>
+    {% for source in data.sources %}
+    <source type="{{ source.type }}" srcset="{{ source.srcset }}" sizes="{{ sizes }}">
+    {% endfor %}
+    <img src="{{ data.src }}" alt="{{ alt }}" width="{{ data.width }}" height="{{ data.height }}"
+         {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+         {% if css_class %}class="{{ css_class }}"{% endif %}>
+</picture>
+{% endif %}

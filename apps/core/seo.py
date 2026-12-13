@@ -2,6 +2,17 @@ import json
 
 from django.utils.safestring import mark_safe
 
+# Django's internal language code for Nepali is "np" (kept as-is: it drives the
+# /np/ URL prefix, MODELTRANSLATION_LANGUAGES, and locale/np/ — renaming it would
+# mean a DB column migration for every translated model field). The correct
+# ISO 639-1 code for Nepali is "ne". This maps the internal code to the correct
+# code only where it's emitted to the outside world (html lang=, hreflang).
+HREFLANG_OVERRIDES = {"np": "ne"}
+
+
+def to_hreflang_code(language_code):
+    return HREFLANG_OVERRIDES.get(language_code, language_code)
+
 
 def to_json_ld_script(data):
     return mark_safe(json.dumps(data, default=str).replace("</", "<\\/"))

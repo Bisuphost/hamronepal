@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n images %}
 
 {% block title %}{{ page_title }}{% endblock %}
 
@@ -46,7 +46,7 @@
         <a href="{{ entry.url }}"
            class="group relative flex h-40 w-64 shrink-0 snap-start flex-col justify-end overflow-hidden rounded-3xl p-5 text-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl focus-visible:focus-ring">
             {% if entry.category.image %}
-            <img src="{{ entry.category.image.url }}" alt="{{ entry.category.name }}" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105">
+            {% responsive_image entry.category.image alt=entry.category.name sizes="256px" css_class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" %}
             <div class="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/20 to-transparent"></div>
             {% else %}
             <div class="absolute inset-0 {{ entry.tint }} transition duration-500 group-hover:scale-105"></div>

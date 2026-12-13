@@ -182,7 +182,22 @@ class ProcessDetailViewTests(TestCase):
     def test_hreflang_alternates_present(self):
         response = self.client.get(f"/en/processes/{self.process.slug}/")
         self.assertContains(response, 'hreflang="en"')
-        self.assertContains(response, 'hreflang="np"')
+        self.assertContains(response, 'hreflang="ne"')
+
+    def test_untranslated_process_is_noindexed_on_nepali_page(self):
+        response = self.client.get(f"/np/processes/{self.process.slug}/")
+        self.assertContains(response, '<meta name="robots" content="noindex, nofollow">')
+
+    def test_untranslated_process_is_indexed_on_english_page(self):
+        response = self.client.get(f"/en/processes/{self.process.slug}/")
+        self.assertNotContains(response, '<meta name="robots" content="noindex, nofollow">')
+
+    def test_translated_process_is_indexed_on_nepali_page(self):
+        self.process.title_np = "कुरा लागू गर्नुहोस्"
+        self.process.summary_np = "परीक्षणका लागि एउटा प्रक्रिया।"
+        self.process.save()
+        response = self.client.get(f"/np/processes/{self.process.slug}/")
+        self.assertNotContains(response, '<meta name="robots" content="noindex, nofollow">')
 
 
 class TrackingFlowTests(TestCase):

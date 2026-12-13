@@ -148,16 +148,18 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 
 # Serve static files directly from Django via WhiteNoise (no Apache/cPanel
-# static-file mapping needed). Uses the non-manifest compressed storage
-# rather than ManifestStaticFilesStorage/CompressedManifestStaticFilesStorage
-# so collectstatic doesn't hard-fail if a template references a static file
-# that doesn't exist on disk.
+# static-file mapping needed). Manifest storage gives each file a
+# content-hashed name, so WhiteNoise serves it with a one-year immutable
+# Cache-Control header while still busting the cache whenever the file
+# changes. Uses a non-strict subclass (apps.core.storage) so collectstatic
+# doesn't hard-fail if a template ever references a static file that
+# doesn't exist on disk.
 STORAGES = {
     "default": {
         "BACKEND": "django.core.files.storage.FileSystemStorage",
     },
     "staticfiles": {
-        "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
+        "BACKEND": "apps.core.storage.ForgivingManifestStaticFilesStorage",
     },
 }
 

@@ -9,6 +9,7 @@ from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_POST
 
 from apps.core.seo import build_breadcrumb_json_ld, to_json_ld_script
+from apps.core.translation_audit import noindex_for_untranslated
 from apps.dashboard import services as dashboard_services
 
 from . import services
@@ -128,6 +129,7 @@ def process_detail_view(request, slug):
             "breadcrumb_json_ld": breadcrumb_json_ld,
             "page_title": process.meta_title or process.title,
             "meta_description": process.meta_description or process.summary,
+            "noindex": noindex_for_untranslated(process),
         },
     )
 

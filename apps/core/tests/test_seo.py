@@ -1,3 +1,4 @@
+from django.templatetags.static import static
 from django.test import TestCase
 
 from apps.accounts.tests.factories import UserFactory
@@ -7,16 +8,21 @@ from apps.processes.tests.factories import ProcessFactory, ProcessSourceFactory
 
 
 class FaviconTests(TestCase):
+    """Static files are served with hashed, cache-busted names (ForgivingManifestStaticFilesStorage),
+    so assert against the real static() URL rather than a hardcoded unhashed path."""
+
     def test_home_links_the_favicon_files(self):
         response = self.client.get("/en/")
-        self.assertContains(response, '<link rel="icon" href="/static/img/favicon/favicon.ico" sizes="any">')
+        favicon_url = static("img/favicon/favicon.ico")
+        manifest_url = static("img/favicon/site.webmanifest")
+        self.assertContains(response, f'<link rel="icon" href="{favicon_url}" sizes="any">')
         self.assertContains(response, 'rel="apple-touch-icon"')
-        self.assertContains(response, 'rel="manifest" href="/static/img/favicon/site.webmanifest"')
+        self.assertContains(response, f'rel="manifest" href="{manifest_url}"')
 
     def test_root_favicon_ico_redirects_to_the_static_file(self):
         response = self.client.get("/favicon.ico")
         self.assertEqual(response.status_code, 301)
-        self.assertEqual(response.url, "/static/img/favicon/favicon.ico")
+        self.assertEqual(response.url, static("img/favicon/favicon.ico"))
 
 
 class SitemapTests(TestCase):
@@ -42,7 +48,7 @@ class SitemapTests(TestCase):
         response = self.client.get("/sitemap.xml")
 
         self.assertContains(response, 'hreflang="en"')
-        self.assertContains(response, 'hreflang="np"')
+        self.assertContains(response, 'hreflang="ne"')
         self.assertContains(response, 'hreflang="x-default"')
 
 
@@ -61,12 +67,32 @@ class RobotsTxtTests(TestCase):
         self.assertNotIn(b"Disallow: /dashboard/", response.content)
 
 
+class LanguageCodeTests(TestCase):
+    """Nepali content uses Django's internal "np" code (the /np/ URL prefix,
+    MODELTRANSLATION_LANGUAGES, locale/np/ all stay "np" - renaming that would
+    mean a DB column migration). Only what's emitted externally - <html lang>
+    and hreflang - should say the correct ISO 639-1 code, "ne"."""
+
+    def test_np_url_prefix_still_resolves(self):
+        response = self.client.get("/np/")
+        self.assertEqual(response.status_code, 200)
+
+    def test_english_page_emits_en_lang_attribute(self):
+        response = self.client.get("/en/")
+        self.assertContains(response, '<html lang="en"')
+
+    def test_nepali_page_emits_ne_lang_attribute_not_np(self):
+        response = self.client.get("/np/")
+        self.assertContains(response, '<html lang="ne"')
+        self.assertNotContains(response, '<html lang="np"')
+
+
 class MetaTagsTests(TestCase):
     def test_home_has_canonical_and_hreflang(self):
         response = self.client.get("/en/")
         self.assertContains(response, '<link rel="canonical" href="http://testserver/en/">')
         self.assertContains(response, 'hreflang="en"')
-        self.assertContains(response, 'hreflang="np"')
+        self.assertContains(response, 'hreflang="ne"')
         self.assertContains(response, 'hreflang="x-default"')
 
     def test_home_has_open_graph_and_twitter_tags(self):

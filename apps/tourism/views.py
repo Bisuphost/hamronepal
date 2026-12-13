@@ -7,6 +7,7 @@ from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_POST
 
 from apps.core.seo import build_breadcrumb_json_ld, to_json_ld_script
+from apps.core.translation_audit import noindex_for_untranslated
 from apps.processes.models import Process
 
 from . import services
@@ -99,6 +100,7 @@ def destination_detail_view(request, slug):
             "page_title": destination.meta_title or destination.title,
             "meta_description": destination.meta_description or destination.summary,
             "og_image": image_url,
+            "noindex": noindex_for_untranslated(destination),
         },
     )
 

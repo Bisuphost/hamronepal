@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n images %}
 
 {% block content %}
 <script type="application/ld+json">{{ destination_json_ld }}</script>
 
 <div class="relative -mx-4 -mt-8 overflow-hidden rounded-b-3xl {% if not destination.image %}{{ tint }}{% endif %} px-4 pb-10 pt-10 text-white sm:-mx-6 sm:px-6 sm:pb-14 sm:pt-14">
     {% if destination.image %}
-    <img src="{{ destination.image.url }}" alt="{{ destination.title }}" fetchpriority="high" class="absolute inset-0 h-full w-full object-cover">
+    {% responsive_image destination.image alt=destination.title sizes="100vw" css_class="absolute inset-0 h-full w-full object-cover" eager=True %}
     <div class="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/20 to-transparent"></div>
     {% endif %}
     <div class="relative mx-auto flex max-w-4xl items-start justify-between gap-4">

@@ -28,6 +28,24 @@ class PublicBrowsingTests(TestCase):
         response = self.client.get(f"/en/tourism/destinations/{destination.slug}/")
         self.assertEqual(response.status_code, 404)
 
+    def test_untranslated_destination_is_noindexed_on_nepali_page(self):
+        destination = DestinationFactory(title="Lumbini")
+        response = self.client.get(f"/np/tourism/destinations/{destination.slug}/")
+        self.assertContains(response, '<meta name="robots" content="noindex, nofollow">')
+
+    def test_untranslated_destination_is_indexed_on_english_page(self):
+        destination = DestinationFactory(title="Lumbini")
+        response = self.client.get(f"/en/tourism/destinations/{destination.slug}/")
+        self.assertNotContains(response, '<meta name="robots" content="noindex, nofollow">')
+
+    def test_translated_destination_is_indexed_on_nepali_page(self):
+        destination = DestinationFactory(title="Lumbini")
+        destination.title_np = "लुम्बिनी"
+        destination.summary_np = "परीक्षणका लागि एउटा गन्तव्य।"
+        destination.save()
+        response = self.client.get(f"/np/tourism/destinations/{destination.slug}/")
+        self.assertNotContains(response, '<meta name="robots" content="noindex, nofollow">')
+
 
 class ToggleSavedViewTests(TestCase):
     def setUp(self):

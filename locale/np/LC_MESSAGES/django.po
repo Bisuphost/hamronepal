@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HamroNepal 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-20 20:01+0545\n"
+"POT-Creation-Date: 2026-12-13 11:34+0545\n"
 "PO-Revision-Date: 2026-09-01 21:00+0545\n"
 "Last-Translator: HamroNepal\n"
 "Language-Team: Nepali\n"
@@ -48,7 +48,7 @@ msgstr "प्रमाणीकरण इमेल पठाइयो। आफ
 msgid "Profile updated."
 msgstr "प्रोफाइल अपडेट भयो।"
 
-#: apps/core/tests/test_seo.py:143 apps/processes/views.py:107
+#: apps/core/tests/test_seo.py:169 apps/processes/views.py:107
 #: apps/tourism/views.py:80
 msgid "Home"
 msgstr "गृहपृष्ठ"
@@ -60,11 +60,11 @@ msgid ""
 msgstr ""
 "यो फाइल धेरै ठूलो छ (%(size)s)। अधिकतम अनुमति दिइएको आकार %(max_size)s हो।"
 
-#: apps/core/views.py:38
+#: apps/core/views.py:39
 msgid "HamroNepal: Nepal's Digital Life & Services Platform"
 msgstr "HamroNepal: नेपालको डिजिटल जीवन र सेवा प्लेटफर्म"
 
-#: apps/core/views.py:40
+#: apps/core/views.py:41
 msgid ""
 "Search Nepal government processes: company registration, PAN, passport, "
 "driving license. Every step cited to an official source, with a verification"
@@ -73,19 +73,19 @@ msgstr ""
 "नेपालका सरकारी प्रक्रिया खोज्नुहोस्: कम्पनी दर्ता, PAN, राहदानी, सवारी चालक "
 "अनुमतिपत्र। प्रत्येक चरण आधिकारिक स्रोतमा उल्लेखित छ, प्रमाणीकरण मितिसहित।"
 
-#: apps/core/views.py:63
+#: apps/core/views.py:64
 msgid "How HamroNepal collects, uses, and protects your information."
 msgstr "HamroNepal ले तपाईंको जानकारी कसरी सङ्कलन, प्रयोग, र सुरक्षा गर्छ।"
 
-#: apps/core/views.py:71
+#: apps/core/views.py:72
 msgid "The terms that govern your use of HamroNepal."
 msgstr "HamroNepal प्रयोग गर्दा लागू हुने सर्तहरू।"
 
-#: apps/core/views.py:79
+#: apps/core/views.py:80
 msgid "Which cookies HamroNepal uses, and why."
 msgstr "HamroNepal ले कुन कुकीहरू प्रयोग गर्छ, र किन।"
 
-#: apps/core/views.py:87
+#: apps/core/views.py:88
 msgid "HamroNepal's refund policy."
 msgstr "HamroNepal को फिर्ता नीति।"
 
@@ -97,7 +97,8 @@ msgstr "नागरिकता प्रमाणपत्र"
 msgid "Passport"
 msgstr "राहदानी"
 
-#: apps/dashboard/models.py:46
+#: apps/dashboard/models.py:46 templates/core/dashboard.html:60
+#: templates/licenses/check.html:14
 msgid "Driving license"
 msgstr "सवारी चालक अनुमतिपत्र"
 
@@ -179,11 +180,44 @@ msgstr "म्याद नाघेको"
 #: apps/dashboard/views.py:67 apps/processes/models.py:201
 #: templates/components/dashboard/deadline_item.html:23
 #: templates/components/dashboard/deadline_item.html:33
-#: templates/components/dashboard/sidebar.html:65
-#: templates/core/dashboard.html:23 templates/core/dashboard.html:220
-#: templates/core/dashboard.html:233
+#: templates/components/dashboard/sidebar.html:68
+#: templates/core/dashboard.html:23 templates/core/dashboard.html:261
+#: templates/core/dashboard.html:274
 msgid "Completed"
 msgstr "सम्पन्न"
+
+#: apps/licenses/forms.py:11
+#| msgid "Reference number"
+msgid "License number"
+msgstr "इजाजतपत्र नम्बर"
+
+#: apps/licenses/forms.py:27 apps/licenses/forms.py:37
+msgid "Enter a license number in the format XX-XX-XXXXXXXX."
+msgstr "इजाजतपत्र नम्बर XX-XX-XXXXXXXX ढाँचामा लेख्नुहोस्।"
+
+#: apps/licenses/views.py:54
+msgid ""
+"Check whether your Nepal smart driving license has been printed, and get an "
+"email the moment it is."
+msgstr ""
+"तपाईंको नेपाल स्मार्ट सवारी चालक अनुमतिपत्र छापियो कि छैन जाँच गर्नुहोस्, र "
+"छापिनेबित्तिकै इमेल पाउनुहोस्।"
+
+#: apps/licenses/views.py:76
+msgid ""
+"You're set. We'll email you the moment this license is reported printed."
+msgstr ""
+"सबै तयार छ। यो इजाजतपत्र छापिएको रिपोर्ट आएको बित्तिकै हामी तपाईंलाई इमेल "
+"गर्नेछौं।"
+
+#: apps/licenses/views.py:79
+msgid "That didn't look like a valid license number. Please try again."
+msgstr "त्यो मान्य इजाजतपत्र नम्बर जस्तो देखिएन। कृपया फेरि प्रयास गर्नुहोस्।"
+
+#: apps/licenses/views.py:90
+#| msgid "Notifications"
+msgid "Notification cancelled."
+msgstr "सूचना रद्द गरियो।"
 
 #: apps/locations/models.py:35
 msgid "Metropolitan City"
@@ -193,7 +227,7 @@ msgstr "महानगरपालिका"
 msgid "Sub-Metropolitan City"
 msgstr "उपमहानगरपालिका"
 
-#: apps/locations/models.py:37 templates/core/home.html:359
+#: apps/locations/models.py:37 templates/core/home.html:553
 msgid "Municipality"
 msgstr "नगरपालिका"
 
@@ -263,27 +297,27 @@ msgstr "आवेदन गरिएको"
 msgid "Processing"
 msgstr "प्रशोधनमा"
 
-#: apps/processes/services.py:312
+#: apps/processes/services.py:325
 msgid "I'm starting a business"
 msgstr "म व्यवसाय सुरु गर्दैछु"
 
-#: apps/processes/services.py:313
+#: apps/processes/services.py:326
 msgid "I'm going abroad"
 msgstr "म विदेश जाँदैछु"
 
-#: apps/processes/services.py:314
+#: apps/processes/services.py:327
 msgid "I need a tax ID"
 msgstr "मलाई कर परिचय (PAN) चाहिन्छ"
 
-#: apps/processes/services.py:315
+#: apps/processes/services.py:328
 msgid "I'm renewing my driving license"
 msgstr "म मेरो सवारी चालक अनुमतिपत्र नवीकरण गर्दैछु"
 
-#: apps/processes/services.py:316
+#: apps/processes/services.py:329
 msgid "I'm buying a vehicle"
 msgstr "म सवारी साधन किन्दैछु"
 
-#: apps/processes/services.py:317
+#: apps/processes/services.py:330
 msgid "I'm renting a house"
 msgstr "म घर भाडामा लिँदैछु"
 
@@ -303,7 +337,7 @@ msgstr ""
 "HamroNepal मा हरेक सरकारी प्रक्रिया, वास्तविक चरण, शुल्क, र प्रत्येकको लागि "
 "उल्लेखित आधिकारिक स्रोतसहित।"
 
-#: apps/processes/views.py:108 templates/core/dashboard.html:76
+#: apps/processes/views.py:108 templates/core/dashboard.html:117
 #: templates/processes/process_list.html:8
 msgid "Browse processes"
 msgstr "प्रक्रियाहरू ब्राउज गर्नुहोस्"
@@ -357,7 +391,7 @@ msgid "Getting around"
 msgstr "यातायात"
 
 #: apps/tourism/views.py:25 apps/tourism/views.py:81
-#: templates/components/navbar.html:31 templates/components/navbar.html:102
+#: templates/components/navbar.html:31 templates/components/navbar.html:105
 msgid "Explore Nepal"
 msgstr "नेपाल अन्वेषण गर्नुहोस्"
 
@@ -492,7 +526,7 @@ msgstr "तयार पारिएको कागजात"
 msgid "Status: %(status)s"
 msgstr "स्थिति: %(status)s"
 
-#: apps/wallet/services.py:211 templates/core/home.html:225
+#: apps/wallet/services.py:211 templates/core/home.html:396
 #: templates/processes/process_detail.html:57
 #: templates/processes/track_progress.html:41
 msgid "Steps"
@@ -525,7 +559,7 @@ msgid "This file's contents don't match its extension."
 msgstr "यो फाइलको सामग्री यसको एक्सटेन्सनसँग मेल खाँदैन।"
 
 #: apps/wallet/views.py:49 templates/components/dashboard/sidebar.html:44
-#: templates/components/navbar.html:38 templates/components/navbar.html:113
+#: templates/components/navbar.html:38 templates/components/navbar.html:116
 #: templates/core/dashboard.html:33 templates/wallet/home.html:9
 #: templates/wallet/item_detail.html:9 templates/wallet/item_form.html:10
 #: templates/wallet/quick_access.html:18
@@ -533,7 +567,7 @@ msgid "Wallet"
 msgstr "वालेट"
 
 #: apps/wallet/views.py:61 templates/components/navbar.html:16
-#: templates/components/navbar.html:107 templates/core/dashboard.html:45
+#: templates/components/navbar.html:110 templates/core/dashboard.html:45
 #: templates/wallet/home.html:18 templates/wallet/quick_access.html:12
 msgid "Quick Access"
 msgstr "छिटो पहुँच"
@@ -613,8 +647,8 @@ msgstr ""
 "सक्नुहुन्छ।"
 
 #: templates/accounts/login.html:4 templates/accounts/login.html:14
-#: templates/accounts/login.html:28 templates/components/navbar.html:51
-#: templates/components/navbar.html:126
+#: templates/accounts/login.html:28 templates/components/navbar.html:54
+#: templates/components/navbar.html:132
 #: templates/processes/process_detail.html:147
 msgid "Log in"
 msgstr "लग इन गर्नुहोस्"
@@ -682,7 +716,7 @@ msgid "Send reset link"
 msgstr "रिसेट लिङ्क पठाउनुहोस्"
 
 #: templates/accounts/profile.html:4 templates/accounts/profile.html:10
-#: templates/components/dashboard/sidebar.html:74
+#: templates/components/dashboard/sidebar.html:77
 msgid "Settings"
 msgstr "सेटिङ"
 
@@ -690,8 +724,8 @@ msgstr "सेटिङ"
 msgid "Manage your profile, preferences, and account."
 msgstr "आफ्नो प्रोफाइल, प्राथमिकता, र खाता व्यवस्थापन गर्नुहोस्।"
 
-#: templates/accounts/profile.html:15 templates/components/navbar.html:46
-#: templates/components/navbar.html:121
+#: templates/accounts/profile.html:15 templates/components/navbar.html:49
+#: templates/components/navbar.html:127
 msgid "Log out"
 msgstr "लग आउट गर्नुहोस्"
 
@@ -746,7 +780,7 @@ msgid "Save changes"
 msgstr "परिवर्तनहरू सुरक्षित गर्नुहोस्"
 
 #: templates/accounts/register.html:4 templates/accounts/register.html:51
-#: templates/components/navbar.html:54 templates/components/navbar.html:129
+#: templates/components/navbar.html:57 templates/components/navbar.html:135
 msgid "Register"
 msgstr "दर्ता गर्नुहोस्"
 
@@ -795,7 +829,7 @@ msgid "Get started"
 msgstr "सुरु गर्नुहोस्"
 
 #: templates/components/dashboard/deadline_item.html:23
-#: templates/core/dashboard.html:229
+#: templates/core/dashboard.html:270
 #, python-format
 msgid "Completed %(date)s"
 msgstr "%(date)s मा सम्पन्न"
@@ -832,7 +866,7 @@ msgid "Remove document"
 msgstr "कागजात हटाउनुहोस्"
 
 #: templates/components/dashboard/journey_card.html:12
-#: templates/core/home.html:239
+#: templates/core/home.html:410
 #, python-format
 msgid "%(percent)s%% complete"
 msgstr "%(percent)s%% पूरा"
@@ -892,7 +926,7 @@ msgid "My Dashboard"
 msgstr "मेरो ड्यासबोर्ड"
 
 #: templates/components/dashboard/sidebar.html:15
-#: templates/components/navbar.html:93
+#: templates/components/navbar.html:96
 msgid "Close menu"
 msgstr "मेनु बन्द गर्नुहोस्"
 
@@ -910,46 +944,52 @@ msgid "My life"
 msgstr "मेरो जीवन"
 
 #: templates/components/dashboard/sidebar.html:38
-#: templates/core/dashboard.html:123
+#: templates/core/dashboard.html:164
 msgid "Actions"
 msgstr "कार्यहरू"
 
 #: templates/components/dashboard/sidebar.html:40
-#: templates/core/dashboard.html:151
+#: templates/core/dashboard.html:192
 msgid "Journeys"
 msgstr "यात्राहरू"
 
 #: templates/components/dashboard/sidebar.html:42
-#: templates/core/dashboard.html:167
+#: templates/core/dashboard.html:208
 msgid "Documents"
 msgstr "कागजातहरू"
 
 #: templates/components/dashboard/sidebar.html:47
+#: templates/components/navbar.html:41 templates/components/navbar.html:119
+#| msgid "License"
+msgid "License status"
+msgstr "इजाजतपत्रको स्थिति"
+
+#: templates/components/dashboard/sidebar.html:50
 #: templates/dashboard/deadlines.html:4 templates/dashboard/deadlines.html:7
 msgid "Deadlines"
 msgstr "म्यादहरू"
 
-#: templates/components/dashboard/sidebar.html:54
+#: templates/components/dashboard/sidebar.html:57
 msgid "Activity"
 msgstr "गतिविधि"
 
-#: templates/components/dashboard/sidebar.html:58
+#: templates/components/dashboard/sidebar.html:61
 #: templates/components/navbar.html:22
 #: templates/dashboard/notifications.html:4
 #: templates/dashboard/notifications.html:9
 msgid "Notifications"
 msgstr "सूचनाहरू"
 
-#: templates/components/dashboard/sidebar.html:63
-#: templates/core/dashboard.html:203 templates/tourism/_subnav.html:8
+#: templates/components/dashboard/sidebar.html:66
+#: templates/core/dashboard.html:244 templates/tourism/_subnav.html:8
 msgid "Saved"
 msgstr "सुरक्षित गरिएका"
 
-#: templates/components/dashboard/sidebar.html:71
+#: templates/components/dashboard/sidebar.html:74
 msgid "Account"
 msgstr "खाता"
 
-#: templates/components/dashboard/sidebar.html:82
+#: templates/components/dashboard/sidebar.html:85
 msgid "Profile settings"
 msgstr "प्रोफाइल सेटिङहरू"
 
@@ -980,24 +1020,24 @@ msgstr "फिर्ता नीति"
 msgid "HamroNepal. Not an official government service."
 msgstr "हाम्रोनेपाल। यो आधिकारिक सरकारी सेवा होइन।"
 
-#: templates/components/navbar.html:28 templates/components/navbar.html:99
+#: templates/components/navbar.html:28 templates/components/navbar.html:102
 msgid "Browse"
 msgstr "ब्राउज गर्नुहोस्"
 
-#: templates/components/navbar.html:35 templates/components/navbar.html:110
+#: templates/components/navbar.html:35 templates/components/navbar.html:113
 #: templates/core/dashboard.html:4
 msgid "Dashboard"
 msgstr "ड्यासबोर्ड"
 
-#: templates/components/navbar.html:41 templates/components/navbar.html:116
+#: templates/components/navbar.html:44 templates/components/navbar.html:122
 msgid "Profile"
 msgstr "प्रोफाइल"
 
-#: templates/components/navbar.html:77
+#: templates/components/navbar.html:80
 msgid "Menu"
 msgstr "मेनु"
 
-#: templates/components/process_card.html:12
+#: templates/components/process_card.html:12 templates/core/home.html:107
 msgid "Verified"
 msgstr "प्रमाणित"
 
@@ -1006,7 +1046,8 @@ msgstr "प्रमाणित"
 msgid "%(min)s-%(max)s days"
 msgstr "%(min)s-%(max)s दिन"
 
-#: templates/components/process_card.html:42 templates/core/home.html:261
+#: templates/components/process_card.html:42 templates/core/home.html:75
+#: templates/core/home.html:436
 #, python-format
 msgid "%(counter)s day"
 msgid_plural "%(counter)s days"
@@ -1034,15 +1075,15 @@ msgstr[1] "%(counter)s कागजात"
 msgid "Last verified %(date)s"
 msgstr "पछिल्लो पटक प्रमाणित %(date)s"
 
-#: templates/components/search_box.html:3
+#: templates/components/search_box.html:3 templates/core/home.html:578
 msgid "Search for a process"
 msgstr "प्रक्रिया खोज्नुहोस्"
 
-#: templates/components/search_box.html:6
+#: templates/components/search_box.html:6 templates/core/home.html:580
 msgid "e.g. renew my license"
 msgstr "जस्तै: मेरो अनुमतिपत्र नवीकरण गर्नुहोस्"
 
-#: templates/components/search_box.html:12
+#: templates/components/search_box.html:12 templates/core/home.html:583
 #: templates/processes/search_results.html:5
 #: templates/tourism/destination_list.html:17 templates/tourism/home.html:35
 #: templates/wallet/home.html:49
@@ -1177,89 +1218,112 @@ msgstr "आफ्ना परिचयपत्र, टिकट, र सन्
 msgid "Open wallet"
 msgstr "वालेट खोल्नुहोस्"
 
-#: templates/core/dashboard.html:56
+#: templates/core/dashboard.html:63
+#, python-format
+msgid "Watching %(counter)s license for print status"
+msgid_plural "Watching %(counter)s licenses for print status"
+msgstr[0] "%(counter)s इजाजतपत्रको छपाइ स्थितिमा नजर राखिँदै"
+msgstr[1] "%(counter)s इजाजतपत्रहरूको छपाइ स्थितिमा नजर राखिँदै"
+
+#: templates/core/dashboard.html:65
+msgid ""
+"Check your smart license status and get emailed the moment it's printed."
+msgstr ""
+"तपाईंको स्मार्ट इजाजतपत्रको स्थिति जाँच गर्नुहोस् र छापिनेबित्तिकै इमेल "
+"पाउनुहोस्।"
+
+#: templates/core/dashboard.html:71 templates/licenses/check.html:25
+#| msgid "Update status"
+msgid "Check status"
+msgstr "स्थिति जाँच गर्नुहोस्"
+
+#: templates/core/dashboard.html:85 templates/wallet/item_form.html:116
+msgid "Cancel"
+msgstr "रद्द गर्नुहोस्"
+
+#: templates/core/dashboard.html:97
 msgid "Upcoming deadlines"
 msgstr "आगामी म्यादहरू"
 
-#: templates/core/dashboard.html:58 templates/core/dashboard.html:85
+#: templates/core/dashboard.html:99 templates/core/dashboard.html:126
 msgid "View all"
 msgstr "सबै हेर्नुहोस्"
 
-#: templates/core/dashboard.html:71
+#: templates/core/dashboard.html:112
 msgid "Search a process"
 msgstr "प्रक्रिया खोज्नुहोस्"
 
-#: templates/core/dashboard.html:73
+#: templates/core/dashboard.html:114
 msgid "Add a task"
 msgstr "कार्य थप्नुहोस्"
 
-#: templates/core/dashboard.html:83
+#: templates/core/dashboard.html:124
 msgid "Recent notifications"
 msgstr "हालैका सूचनाहरू"
 
-#: templates/core/dashboard.html:98
+#: templates/core/dashboard.html:139
 msgid "Recommended next"
 msgstr "अर्को सिफारिस"
 
-#: templates/core/dashboard.html:109
+#: templates/core/dashboard.html:150
 msgid "Recently viewed"
 msgstr "भर्खरै हेरिएका"
 
-#: templates/core/dashboard.html:128
+#: templates/core/dashboard.html:169
 msgid "Task title"
 msgstr "कार्यको शीर्षक"
 
-#: templates/core/dashboard.html:132
+#: templates/core/dashboard.html:173
 msgid "Due date"
 msgstr "म्याद मिति"
 
-#: templates/core/dashboard.html:135
+#: templates/core/dashboard.html:176
 msgid "Add task"
 msgstr "कार्य थप्नुहोस्"
 
-#: templates/core/dashboard.html:146
+#: templates/core/dashboard.html:187
 msgid "Nothing needs your attention right now."
 msgstr "अहिले तपाईंको ध्यान चाहिने केही छैन।"
 
-#: templates/core/dashboard.html:160
+#: templates/core/dashboard.html:201
 msgid "You're not tracking any processes yet."
 msgstr "तपाईंले अहिलेसम्म कुनै प्रक्रिया ट्र्याक गरिरहनुभएको छैन।"
 
-#: templates/core/dashboard.html:161
+#: templates/core/dashboard.html:202
 msgid "Find one to get started."
 msgstr "सुरु गर्न एउटा खोज्नुहोस्।"
 
-#: templates/core/dashboard.html:172
+#: templates/core/dashboard.html:213
 msgid "Document title"
 msgstr "कागजातको शीर्षक"
 
-#: templates/core/dashboard.html:176
+#: templates/core/dashboard.html:217
 msgid "Document type"
 msgstr "कागजातको प्रकार"
 
-#: templates/core/dashboard.html:180
+#: templates/core/dashboard.html:221
 msgid "Document image"
 msgstr "कागजातको तस्बिर"
 
-#: templates/core/dashboard.html:184
+#: templates/core/dashboard.html:225
 msgid "Expiry date"
 msgstr "म्याद सकिने मिति"
 
-#: templates/core/dashboard.html:187
+#: templates/core/dashboard.html:228
 msgid "Add document"
 msgstr "कागजात थप्नुहोस्"
 
-#: templates/core/dashboard.html:198
+#: templates/core/dashboard.html:239
 msgid "No documents tracked yet. Add one above to get expiry reminders."
 msgstr ""
 "हालसम्म कुनै कागजात ट्र्याक गरिएको छैन। म्याद सम्झना पाउन माथि एउटा "
 "थप्नुहोस्।"
 
-#: templates/core/dashboard.html:214
+#: templates/core/dashboard.html:255
 msgid "Save a process from its page to find it here later."
 msgstr "यहाँ पछि फेला पार्न कुनै प्रक्रिया यसको पृष्ठबाट सुरक्षित गर्नुहोस्।"
 
-#: templates/core/dashboard.html:239 templates/dashboard/deadlines.html:27
+#: templates/core/dashboard.html:280 templates/dashboard/deadlines.html:27
 msgid "Nothing completed yet."
 msgstr "हालसम्म केही सम्पन्न भएको छैन।"
 
@@ -1267,93 +1331,152 @@ msgstr "हालसम्म केही सम्पन्न भएको �
 msgid "Continue where you left off"
 msgstr "जहाँबाट छाडेको थियो त्यहीँबाट जारी राख्नुहोस्"
 
-#: templates/core/home.html:35
+#: templates/core/home.html:32
 msgid "Verified against official sources"
 msgstr "आधिकारिक स्रोतहरूसँग प्रमाणित"
 
-#: templates/core/home.html:38
-msgid "Whatever you need to get done in Nepal,"
-msgstr "नेपालमा तपाईंलाई जे गर्न आवश्यक भए पनि,"
+#: templates/core/home.html:36
+#| msgid "Browse government processes in Nepal"
+msgid "The government process,"
+msgstr "सरकारी प्रक्रिया,"
 
-#: templates/core/home.html:39
-msgid "start here."
-msgstr "यहींबाट सुरु गर्नुहोस्।"
+#: templates/core/home.html:37
+msgid "without the"
+msgstr "बिना"
 
-#: templates/core/home.html:42
+#: templates/core/home.html:40
+msgid "red tape."
+msgstr "झन्झट।"
+
+#: templates/core/home.html:44
 msgid ""
-"Search any government process. See real steps, real fees, and an official "
-"source, every time."
+"Passport, PAN, driving licence, company registration. The real steps, the "
+"real fee, and the exact government office behind every one."
 msgstr ""
-"कुनै पनि सरकारी प्रक्रिया खोज्नुहोस्। हरेक पटक वास्तविक चरणहरू, वास्तविक "
-"शुल्क, र आधिकारिक स्रोत हेर्नुहोस्।"
+"राहदानी, प्यान, सवारी चालक अनुमतिपत्र, कम्पनी दर्ता। हरेकको वास्तविक चरण, "
+"वास्तविक शुल्क, र त्यसपछाडिको ठ्याक्कै सरकारी कार्यालय।"
 
-#: templates/core/home.html:50
-msgid "Browse all processes"
-msgstr "सबै प्रक्रियाहरू ब्राउज गर्नुहोस्"
+#: templates/core/home.html:48
+#| msgid "Browse processes"
+msgid "Browse Processes"
+msgstr "प्रक्रियाहरू ब्राउज गर्नुहोस्"
 
-#: templates/core/home.html:56
+#: templates/core/home.html:51
+msgid "How It Works"
+msgstr "यो कसरी काम गर्छ"
+
+#: templates/core/home.html:62 templates/core/home.html:261
 #, python-format
-msgid ""
-"%(counter)s process today, each checked against an official government "
-"source."
-msgid_plural ""
-"%(counter)s processes today, each checked against an official government "
-"source."
-msgstr[0] ""
-"आज %(counter)s प्रक्रिया, प्रत्येक आधिकारिक सरकारी स्रोतसँग जाँचिएको।"
-msgstr[1] ""
-"आज %(counter)s प्रक्रिया, प्रत्येक आधिकारिक सरकारी स्रोतसँग जाँचिएका।"
+#| msgid "%(counter)s process"
+#| msgid_plural "%(counter)s processes"
+msgid "%(counter)s+ process"
+msgid_plural "%(counter)s+ processes"
+msgstr[0] "%(counter)s+ प्रक्रिया"
+msgstr[1] "%(counter)s+ प्रक्रियाहरू"
 
-#: templates/core/home.html:66
+#: templates/core/home.html:64
+#| msgid "not verified"
+msgid "tracked and verified"
+msgstr "ट्र्याक र प्रमाणित गरिएको"
+
+#: templates/core/home.html:77
+#| msgid ""
+#| "since the oldest source on this site was last checked against the "
+#| "government."
+msgid "since the oldest source was checked"
+msgstr "सबैभन्दा पुरानो स्रोत जाँचिएको देखि"
+
+#: templates/core/home.html:100
+#| msgid "I'm renewing my driving license"
+msgid "renew my driving license"
+msgstr "सवारी चालक अनुमतिपत्र नवीकरण"
+
+#: templates/core/home.html:128
+#| msgid "Verified"
+msgid "Verified live"
+msgstr "प्रत्यक्ष प्रमाणित"
+
+#: templates/core/home.html:135
 #, python-format
-msgid "Checked %(counter)s day ago"
-msgid_plural "Checked %(counter)s days ago"
-msgstr[0] "%(counter)s दिन अघि जाँचिएको"
-msgstr[1] "%(counter)s दिन अघि जाँचिएको"
+#| msgid "Completed %(date)s"
+msgid "Checked %(date)s"
+msgstr "%(date)s मा जाँचिएको"
 
-#: templates/core/home.html:73
-#, python-format
-msgid "%(counter)s process tracked live"
-msgid_plural "%(counter)s processes tracked live"
-msgstr[0] "%(counter)s प्रक्रिया प्रत्यक्ष ट्र्याक भइरहेको"
-msgstr[1] "%(counter)s प्रक्रिया प्रत्यक्ष ट्र्याक भइरहेका"
-
-#: templates/core/home.html:83
+#: templates/core/home.html:150
 msgid "Live from HamroNepal"
 msgstr "HamroNepal बाट प्रत्यक्ष"
 
-#: templates/core/home.html:96
+#: templates/core/home.html:169
+#| msgid "Source receipt"
+msgid "Sourced directly from"
+msgstr "प्रत्यक्ष स्रोत:"
+
+#: templates/core/home.html:186
 msgid "Start with what you're trying to do"
 msgstr "तपाईं के गर्न खोज्दै हुनुहुन्छ त्यहींबाट सुरु गर्नुहोस्"
 
-#: templates/core/home.html:108 templates/core/home.html:132
+#: templates/core/home.html:198 templates/core/home.html:225
 #, python-format
 msgid "%(counter)s process"
 msgid_plural "%(counter)s processes"
 msgstr[0] "%(counter)s प्रक्रिया"
 msgstr[1] "%(counter)s प्रक्रिया"
 
-#: templates/core/home.html:110
+#: templates/core/home.html:200
 msgid "Not covered yet"
 msgstr "अहिलेसम्म समावेश गरिएको छैन"
 
-#: templates/core/home.html:121
+#: templates/core/home.html:215
 msgid "Browse by category"
 msgstr "श्रेणी अनुसार ब्राउज गर्नुहोस्"
 
-#: templates/core/home.html:142
+#: templates/core/home.html:237
+msgid "See everything"
+msgstr "सबै हेर्नुहोस्"
+
+#: templates/core/home.html:238
+msgid "Browse the full catalog"
+msgstr "पूरा सूची ब्राउज गर्नुहोस्"
+
+#: templates/core/home.html:247
 msgid "Processes"
 msgstr "प्रक्रियाहरू"
 
-#: templates/core/home.html:149
+#: templates/core/home.html:262
+msgid "tracked end to end"
+msgstr "सुरुदेखि अन्त्यसम्म ट्र्याक गरिएको"
+
+#: templates/core/home.html:272
+#, python-format
+#| msgid "%(counter)s document"
+#| msgid_plural "%(counter)s documents"
+msgid "%(counter)s government source"
+msgid_plural "%(counter)s government sources"
+msgstr[0] "%(counter)s सरकारी स्रोत"
+msgstr[1] "%(counter)s सरकारी स्रोतहरू"
+
+#: templates/core/home.html:273
+msgid "cited, step by step"
+msgstr "चरण-चरणमा स्रोत सहित उल्लेख गरिएको"
+
+#: templates/core/home.html:283
+#, python-format
+msgid "%(provinces)s provinces · %(districts)s districts"
+msgstr "%(provinces)s प्रदेश · %(districts)s जिल्ला"
+
+#: templates/core/home.html:284
+msgid "already mapped"
+msgstr "पहिल्यै म्याप गरिसकिएको"
+
+#: templates/core/home.html:294
 msgid "How HamroNepal works"
 msgstr "HamroNepal कसरी काम गर्छ"
 
-#: templates/core/home.html:158
+#: templates/core/home.html:299 templates/core/home.html:342
 msgid "Discover"
 msgstr "पत्ता लगाउनुहोस्"
 
-#: templates/core/home.html:159
+#: templates/core/home.html:300
 msgid ""
 "Search in plain language and find the real process, not a list of "
 "departments."
@@ -1361,49 +1484,53 @@ msgstr ""
 "सामान्य भाषामा खोज्नुहोस् र विभागहरूको सूची होइन, वास्तविक प्रक्रिया फेला "
 "पार्नुहोस्।"
 
-#: templates/core/home.html:167
+#: templates/core/home.html:306 templates/core/home.html:348
 msgid "Understand"
 msgstr "बुझ्नुहोस्"
 
-#: templates/core/home.html:168
+#: templates/core/home.html:307
 msgid "See every step, every document, and every fee, before you begin."
 msgstr "सुरु गर्नुअघि नै हरेक चरण, हरेक कागजात, र हरेक शुल्क हेर्नुहोस्।"
 
-#: templates/core/home.html:176
+#: templates/core/home.html:313 templates/core/home.html:352
 msgid "Prepare"
 msgstr "तयारी गर्नुहोस्"
 
-#: templates/core/home.html:177
+#: templates/core/home.html:314
 msgid "Check off requirements one by one, so nothing is missing on the day."
 msgstr "आवश्यकताहरू एक एक गरी जाँच्नुहोस्, ताकि दिनमा केही पनि छुट्न नपाओस्।"
 
-#: templates/core/home.html:185
+#: templates/core/home.html:320 templates/core/home.html:359
 msgid "Complete"
 msgstr "पूरा गर्नुहोस्"
 
-#: templates/core/home.html:186
+#: templates/core/home.html:321
 msgid "Move through applied, processing, and done, at your own pace."
 msgstr "आफ्नै गतिमा आवेदन गरिएको, प्रशोधनमा, र सम्पन्न चरणहरू पार गर्नुहोस्।"
 
-#: templates/core/home.html:194
+#: templates/core/home.html:327 templates/core/home.html:363
 msgid "Track"
 msgstr "ट्र्याक गर्नुहोस्"
 
-#: templates/core/home.html:195
+#: templates/core/home.html:328
 msgid "Come back anytime and pick up exactly where you left off."
 msgstr ""
 "जुनसुकै बेला फर्केर आउनुहोस् र ठ्याक्कै जहाँबाट छाड्नुभएको थियो त्यहींबाट "
 "जारी राख्नुहोस्।"
 
-#: templates/core/home.html:204
+#: templates/core/home.html:336 templates/processes/track_progress.html:11
+msgid "Your progress"
+msgstr "तपाईंको प्रगति"
+
+#: templates/core/home.html:375
 msgid "See it in action"
 msgstr "प्रयोगमा हेर्नुहोस्"
 
-#: templates/core/home.html:205
+#: templates/core/home.html:376
 msgid "One process, start to finish"
 msgstr "एउटा प्रक्रिया, सुरुदेखि अन्त्यसम्म"
 
-#: templates/core/home.html:207
+#: templates/core/home.html:378
 #, python-format
 msgid ""
 "A real walkthrough of %(title)s, the way it actually looks inside "
@@ -1412,23 +1539,23 @@ msgstr ""
 "%(title)s को वास्तविक झलक, HamroNepal भित्र यो जस्तो देखिन्छ ठ्याक्कै "
 "त्यस्तै।"
 
-#: templates/core/home.html:212
+#: templates/core/home.html:383
 msgid "Requirements"
 msgstr "आवश्यकताहरू"
 
-#: templates/core/home.html:244
+#: templates/core/home.html:415
 msgid "What's next:"
 msgstr "अब के गर्ने:"
 
-#: templates/core/home.html:254
+#: templates/core/home.html:429
 msgid "Verification"
 msgstr "प्रमाणीकरण"
 
-#: templates/core/home.html:255
+#: templates/core/home.html:430
 msgid "Every process is checked against an official source"
 msgstr "हरेक प्रक्रिया आधिकारिक स्रोतसँग जाँचिन्छ"
 
-#: templates/core/home.html:264
+#: templates/core/home.html:439
 msgid ""
 "since the oldest source on this site was last checked against the "
 "government."
@@ -1436,11 +1563,11 @@ msgstr ""
 "यो साइटको सबैभन्दा पुरानो स्रोत सरकारी वेबसाइटसँग अन्तिम पटक जाँचिएको "
 "समयदेखि।"
 
-#: templates/core/home.html:267
+#: templates/core/home.html:442
 msgid "No sources checked yet."
 msgstr "हालसम्म कुनै स्रोत जाँचिएको छैन।"
 
-#: templates/core/home.html:275
+#: templates/core/home.html:452
 msgid ""
 "A process cannot be published here without a cited government source and a "
 "verification date. That is enforced in the code, not a policy document."
@@ -1448,16 +1575,7 @@ msgstr ""
 "यहाँ कुनै पनि प्रक्रिया उल्लेखित सरकारी स्रोत र प्रमाणीकरण मितिविना प्रकाशित"
 " हुन सक्दैन। यो नीति कागजातमा होइन, कोडमै लागू गरिएको छ।"
 
-#: templates/core/home.html:282
-msgid "Source receipt"
-msgstr "स्रोत रसिद"
-
-#: templates/core/home.html:284 templates/processes/process_detail.html:17
-#, python-format
-msgid "Verified %(date)s"
-msgstr "%(date)s मा प्रमाणित"
-
-#: templates/core/home.html:296
+#: templates/core/home.html:461
 msgid ""
 "HamroNepal is not a government office. The government's own site is always "
 "the final authority, and we link to it on every step."
@@ -1465,7 +1583,12 @@ msgstr ""
 "HamroNepal कुनै सरकारी कार्यालय होइन। सरकारको आफ्नै वेबसाइट सधैं अन्तिम "
 "आधिकारिक स्रोत हो, र हामी प्रत्येक चरणमा त्यहीँ लिङ्क गर्छौं।"
 
-#: templates/core/home.html:305
+#: templates/core/home.html:471 templates/processes/process_detail.html:17
+#, python-format
+msgid "Verified %(date)s"
+msgstr "%(date)s मा प्रमाणित"
+
+#: templates/core/home.html:484
 msgid ""
 "We will never ask for your OTP or citizenship number, and we never charge "
 "for a government service."
@@ -1473,7 +1596,7 @@ msgstr ""
 "हामी तपाईंको OTP वा नागरिकता नम्बर कहिल्यै माग्दैनौं, र सरकारी सेवाको लागि "
 "कहिल्यै शुल्क लिँदैनौं।"
 
-#: templates/core/home.html:312
+#: templates/core/home.html:490
 msgid ""
 "No ads, no lead generation, no consultancy referrals. Nothing on this page "
 "is trying to sell you anything."
@@ -1481,28 +1604,32 @@ msgstr ""
 "कुनै विज्ञापन छैन, कुनै लिड जेनेरेसन छैन, कुनै परामर्शदाता रेफरल छैन। यस "
 "पृष्ठमा कुनै पनि चिज तपाईंलाई बेच्ने प्रयास गरिएको छैन।"
 
-#: templates/core/home.html:320
+#: templates/core/home.html:501
 msgid "What it's actually like"
 msgstr "यो वास्तवमा कस्तो हुन्छ"
 
-#: templates/core/home.html:327
+#: templates/core/home.html:509
 #, python-format
 msgid "On %(process)s"
 msgstr "%(process)s मा"
 
-#: templates/core/home.html:335
-msgid ""
-"Nobody has shared their experience yet. Be the first to tell others what it "
-"was actually like."
-msgstr ""
-"अहिलेसम्म कसैले आफ्नो अनुभव साझा गरेको छैन। यो वास्तवमा कस्तो थियो भनेर "
-"अरूलाई बताउने पहिलो व्यक्ति बन्नुहोस्।"
+#: templates/core/home.html:520
+msgid "Nobody has shared their experience yet."
+msgstr "अहिलेसम्म कसैले आफ्नो अनुभव साझा गरेको छैन।"
 
-#: templates/core/home.html:342
+#: templates/core/home.html:521
+msgid ""
+"Be the first to tell others what it was actually like, once you've been "
+"through a process."
+msgstr ""
+"तपाईंले कुनै प्रक्रिया पूरा गरेपछि, यो वास्तवमा कस्तो थियो भनी अरूलाई बताउने"
+" पहिलो व्यक्ति बन्नुहोस्।"
+
+#: templates/core/home.html:536
 msgid "Requirements can depend on where you live"
 msgstr "आवश्यकताहरू तपाईं कहाँ बस्नुहुन्छ भन्नेमा निर्भर हुन सक्छ"
 
-#: templates/core/home.html:344
+#: templates/core/home.html:538
 #, python-format
 msgid ""
 "HamroNepal already knows Nepal's %(provinces)s provinces and %(districts)s "
@@ -1511,30 +1638,26 @@ msgstr ""
 "HamroNepal लाई नेपालका %(provinces)s प्रदेश र %(districts)s जिल्ला पहिले नै "
 "थाहा छ। नगरपालिका र वडा तहको विवरण छिट्टै थपिँदैछ।"
 
-#: templates/core/home.html:350
+#: templates/core/home.html:544
 msgid "Province"
 msgstr "प्रदेश"
 
-#: templates/core/home.html:355
+#: templates/core/home.html:549
 msgid "District"
 msgstr "जिल्ला"
 
-#: templates/core/home.html:363
+#: templates/core/home.html:557
 msgid "Ward"
 msgstr "वडा"
 
-#: templates/core/home.html:369
+#: templates/core/home.html:563
 #, python-format
 msgid "For example: %(d1)s district sits in %(p1)s."
 msgstr "उदाहरणका लागि: %(d1)s जिल्ला %(p1)s मा पर्छ।"
 
-#: templates/core/home.html:380
+#: templates/core/home.html:575
 msgid "Start with what you need to get done."
 msgstr "तपाईंलाई जे गर्न आवश्यक छ त्यहींबाट सुरु गर्नुहोस्।"
-
-#: templates/core/home.html:383
-msgid "Search now"
-msgstr "अहिले नै खोज्नुहोस्"
 
 #: templates/core/legal/_base.html:7
 msgid "Last updated"
@@ -2234,6 +2357,194 @@ msgstr "सबै पढिएको चिन्ह लगाउनुहोस
 msgid "You're all caught up."
 msgstr "तपाईं सबै कुरामा अद्यावधिक हुनुहुन्छ।"
 
+#: templates/licenses/check.html:4
+msgid "Check your driving license status"
+msgstr "तपाईंको सवारी चालक अनुमतिपत्रको स्थिति जाँच गर्नुहोस्"
+
+#: templates/licenses/check.html:17
+msgid "Is my smart license printed yet?"
+msgstr "के मेरो स्मार्ट इजाजतपत्र छापियो?"
+
+#: templates/licenses/check.html:20
+msgid ""
+"Check your Nepal smart driving license print status without scrolling "
+"through DOTM's published lists. If it isn't ready, we'll email you the "
+"moment it is."
+msgstr ""
+"DOTM ले प्रकाशित गरेको सूचीहरू स्क्रोल नगरीकनै तपाईंको नेपाल स्मार्ट सवारी "
+"चालक अनुमतिपत्रको छपाइ स्थिति जाँच गर्नुहोस्। तयार नभएमा, तयार भएको बित्तिकै"
+" हामी तपाईंलाई इमेल गर्नेछौं।"
+
+#: templates/licenses/check.html:41
+#| msgid "License"
+msgid "License Printed!"
+msgstr "इजाजतपत्र छापियो!"
+
+#: templates/licenses/check.html:42
+msgid "This license is printed and ready for pickup."
+msgstr "यो इजाजतपत्र छापिएको र लिन तयार छ।"
+
+#: templates/licenses/check.html:48 templates/licenses/check.html:100
+#| msgid "Reference number"
+msgid "Searched license number"
+msgstr "खोजिएको इजाजतपत्र नम्बर"
+
+#: templates/licenses/check.html:53 templates/licenses/check.html:105
+msgid "Current printing status"
+msgstr "हालको छपाइ स्थिति"
+
+#: templates/licenses/check.html:56
+msgid "Printed / ready for pickup"
+msgstr "छापिएको / लिन तयार"
+
+#: templates/licenses/check.html:63
+msgid "Name"
+msgstr "नाम"
+
+#: templates/licenses/check.html:69
+msgid "Collection office"
+msgstr "संकलन कार्यालय"
+
+#: templates/licenses/check.html:75
+#: templates/tourism/destination_detail.html:26
+msgid "Category"
+msgstr "श्रेणी"
+
+#: templates/licenses/check.html:82
+#: templates/licenses/email/license_ready.txt:6
+msgid ""
+"This is based on records mirrored from the Department of Transport "
+"Management (DOTM) and is not an official source. Please confirm with your "
+"local transport office before visiting."
+msgstr ""
+"यो यातायात व्यवस्था विभाग (DOTM) बाट मिरर गरिएको रेकर्डमा आधारित हो र यो "
+"आधिकारिक स्रोत होइन। जानुअघि कृपया आफ्नो स्थानीय यातायात कार्यालयमा "
+"सुनिश्चित गर्नुहोस्।"
+
+#: templates/licenses/check.html:93
+#| msgid "Not covered yet"
+msgid "Not Printed Yet"
+msgstr "अहिलेसम्म नछापिएको"
+
+#: templates/licenses/check.html:94
+msgid ""
+"This license number was not found in the latest printed smart card batches."
+msgstr ""
+"यो इजाजतपत्र नम्बर पछिल्लो छापिएको स्मार्ट कार्ड ब्याचहरूमा फेला परेन।"
+
+#: templates/licenses/check.html:108
+msgid "Not printed / in queue"
+msgstr "नछापिएको / पालोमा"
+
+#: templates/licenses/check.html:119
+msgid "You're on the list"
+msgstr "तपाईं सूचीमा हुनुहुन्छ"
+
+#: templates/licenses/check.html:121
+#, python-format
+msgid "We'll email %(email)s the moment this license is reported printed."
+msgstr ""
+"यो इजाजतपत्र छापिएको रिपोर्ट आएको बित्तिकै हामी %(email)s मा इमेल गर्नेछौं।"
+
+#: templates/licenses/check.html:133
+msgid "Get notified when it's printed"
+msgstr "छापिएपछि सूचना पाउनुहोस्"
+
+#: templates/licenses/check.html:135
+#, python-format
+msgid ""
+"Never keep checking manually. We'll notify %(email)s automatically the "
+"moment DOTM publishes your printed license record."
+msgstr ""
+"बारम्बार आफैं जाँच नगर्नुहोस्। DOTM ले तपाईंको छापिएको इजाजतपत्र रेकर्ड "
+"प्रकाशित गरेको बित्तिकै हामी स्वतः %(email)s लाई सूचित गर्नेछौं।"
+
+#: templates/licenses/check.html:141
+msgid "Next scheduled sync"
+msgstr "अर्को तोकिएको सिंक"
+
+#: templates/licenses/check.html:143
+msgid "in"
+msgstr "भित्र"
+
+#: templates/licenses/check.html:150
+msgid "Notify me via email"
+msgstr "इमेलमार्फत सूचित गर्नुहोस्"
+
+#: templates/licenses/check.html:154
+msgid ""
+"Zero spam. We'll only email you once, the moment your license card is "
+"printed."
+msgstr ""
+"कुनै स्प्याम छैन। तपाईंको इजाजतपत्र कार्ड छापिएको क्षण मात्र हामी तपाईंलाई "
+"एकपटक इमेल गर्नेछौं।"
+
+#: templates/licenses/check.html:162
+msgid "Why is my license not ready yet?"
+msgstr "मेरो इजाजतपत्र अझै किन तयार भएन?"
+
+#: templates/licenses/check.html:164
+msgid "Your smart card may still be in the DOTM printing backlog."
+msgstr "तपाईंको स्मार्ट कार्ड अझै DOTM को छपाइ ब्याकलगमा हुन सक्छ।"
+
+#: templates/licenses/check.html:165
+msgid ""
+"The transport office may have printed the card but not yet published the "
+"list online."
+msgstr ""
+"यातायात कार्यालयले कार्ड छापिसकेको हुन सक्छ तर अझै अनलाइन सूची प्रकाशित "
+"गरेको छैन।"
+
+#: templates/licenses/check.html:166
+msgid "Double-check your 12-digit number against your receipt or old license."
+msgstr ""
+"आफ्नो १२-अंकको नम्बर रसिद वा पुरानो इजाजतपत्रसँग दोहोर्याएर जाँच गर्नुहोस्।"
+
+#: templates/licenses/check.html:167
+msgid ""
+"Recently passed your exam? It can take several months due to the nationwide "
+"smart card shortage."
+msgstr ""
+"भर्खरै परीक्षा पास गर्नुभयो? राष्ट्रव्यापी स्मार्ट कार्ड अभावका कारण यसमा "
+"धेरै महिना लाग्न सक्छ।"
+
+#: templates/licenses/check.html:172
+msgid ""
+"Check back in a few days. You can also view published PDF lists directly at"
+msgstr ""
+"केही दिनपछि फेरि जाँच गर्नुहोस्। तपाईं प्रकाशित PDF सूचीहरू सिधै यहाँ पनि "
+"हेर्न सक्नुहुन्छ"
+
+#: templates/licenses/check.html:179
+msgid "Check another license number"
+msgstr "अर्को इजाजतपत्र नम्बर जाँच गर्नुहोस्"
+
+#: templates/licenses/check.html:192
+msgid ""
+"Data is mirrored from the Department of Transport Management (DOTM) and is "
+"not an official source. Always confirm with your local transport office "
+"before visiting."
+msgstr ""
+"डाटा यातायात व्यवस्था विभाग (DOTM) बाट मिरर गरिएको हो र यो आधिकारिक स्रोत "
+"होइन। जानुअघि सधैं आफ्नो स्थानीय यातायात कार्यालयमा सुनिश्चित गर्नुहोस्।"
+
+#: templates/licenses/email/license_ready.txt:1
+#, python-format
+msgid "Good news — your driving license %(number)s has been reported printed."
+msgstr ""
+"राम्रो खबर — तपाईंको सवारी चालक अनुमतिपत्र %(number)s छापिएको रिपोर्ट आएको "
+"छ।"
+
+#: templates/licenses/email/license_ready.txt:3
+#, python-format
+msgid "Collection office: %(office)s"
+msgstr "संकलन कार्यालय: %(office)s"
+
+#: templates/licenses/email/license_ready.txt:4
+#, python-format
+msgid "Name on record: %(name)s"
+msgstr "रेकर्डमा रहेको नाम: %(name)s"
+
 #: templates/processes/partials/_requirement_item.html:7
 #: templates/processes/partials/_step_item.html:7
 #: templates/tasks/partials/_task_item.html:5
@@ -2323,10 +2634,6 @@ msgstr "खोज: %(query)s"
 msgid "Tracking"
 msgstr "ट्र्याकिङ"
 
-#: templates/processes/track_progress.html:11
-msgid "Your progress"
-msgstr "तपाईंको प्रगति"
-
 #: templates/processes/track_progress.html:15
 msgid "of checklist items complete"
 msgstr "जाँचसूची वस्तुहरू पूरा भयो"
@@ -2363,10 +2670,6 @@ msgstr "अन्वेषण"
 #: templates/tourism/trip_list.html:9
 msgid "My Trips"
 msgstr "मेरा यात्राहरू"
-
-#: templates/tourism/destination_detail.html:26
-msgid "Category"
-msgstr "श्रेणी"
 
 #: templates/tourism/destination_detail.html:27
 msgid "Best season"
@@ -2749,10 +3052,6 @@ msgstr "सम्झन लायक अरू केही?"
 msgid "Pinned items open in one tap from the lightning icon in the header."
 msgstr "पिन गरिएका वस्तुहरू हेडरको बिजुली चिह्नबाट एक ट्यापमै खुल्छन्।"
 
-#: templates/wallet/item_form.html:116
-msgid "Cancel"
-msgstr "रद्द गर्नुहोस्"
-
 #: templates/wallet/item_form.html:117
 msgid "Save"
 msgstr "सुरक्षित गर्नुहोस्"
@@ -2784,3 +3083,53 @@ msgstr "आफ्नो पहिलो वस्तु थप्नुहोस
 #: templates/wallet/quick_access.html:62
 msgid "Recently added"
 msgstr "भर्खरै थपिएका"
+
+#~ msgid "Whatever you need to get done in Nepal,"
+#~ msgstr "नेपालमा तपाईंलाई जे गर्न आवश्यक भए पनि,"
+
+#~ msgid "start here."
+#~ msgstr "यहींबाट सुरु गर्नुहोस्।"
+
+#~ msgid ""
+#~ "Search any government process. See real steps, real fees, and an official "
+#~ "source, every time."
+#~ msgstr ""
+#~ "कुनै पनि सरकारी प्रक्रिया खोज्नुहोस्। हरेक पटक वास्तविक चरणहरू, वास्तविक "
+#~ "शुल्क, र आधिकारिक स्रोत हेर्नुहोस्।"
+
+#~ msgid "Browse all processes"
+#~ msgstr "सबै प्रक्रियाहरू ब्राउज गर्नुहोस्"
+
+#, python-format
+#~ msgid ""
+#~ "%(counter)s process today, each checked against an official government "
+#~ "source."
+#~ msgid_plural ""
+#~ "%(counter)s processes today, each checked against an official government "
+#~ "source."
+#~ msgstr[0] ""
+#~ "आज %(counter)s प्रक्रिया, प्रत्येक आधिकारिक सरकारी स्रोतसँग जाँचिएको।"
+#~ msgstr[1] ""
+#~ "आज %(counter)s प्रक्रिया, प्रत्येक आधिकारिक सरकारी स्रोतसँग जाँचिएका।"
+
+#, python-format
+#~ msgid "Checked %(counter)s day ago"
+#~ msgid_plural "Checked %(counter)s days ago"
+#~ msgstr[0] "%(counter)s दिन अघि जाँचिएको"
+#~ msgstr[1] "%(counter)s दिन अघि जाँचिएको"
+
+#, python-format
+#~ msgid "%(counter)s process tracked live"
+#~ msgid_plural "%(counter)s processes tracked live"
+#~ msgstr[0] "%(counter)s प्रक्रिया प्रत्यक्ष ट्र्याक भइरहेको"
+#~ msgstr[1] "%(counter)s प्रक्रिया प्रत्यक्ष ट्र्याक भइरहेका"
+
+#~ msgid ""
+#~ "Nobody has shared their experience yet. Be the first to tell others what it "
+#~ "was actually like."
+#~ msgstr ""
+#~ "अहिलेसम्म कसैले आफ्नो अनुभव साझा गरेको छैन। यो वास्तवमा कस्तो थियो भनेर "
+#~ "अरूलाई बताउने पहिलो व्यक्ति बन्नुहोस्।"
+
+#~ msgid "Search now"
+#~ msgstr "अहिले नै खोज्नुहोस्"
