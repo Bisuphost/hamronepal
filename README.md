@@ -40,10 +40,13 @@ python manage.py migrate
 python manage.py createsuperuser
 
 # 7. Seed reference data and example content
-python manage.py seed_locations    # 7 provinces, 77 districts, Kathmandu Metropolitan City
-python manage.py seed_processes    # 3 real, source-cited example processes (requires a superuser)
+python manage.py seed_locations          # 7 provinces, 77 districts, Kathmandu Metropolitan City
+python manage.py seed_processes          # 3 real, source-cited example processes (requires a superuser)
+python manage.py seed_destinations       # tourism destinations, province/interest-tag/best-months backfill
+python manage.py seed_tourism_content    # visa fees, emergency numbers, draft festivals/permits/itineraries
+python manage.py process_destination_images  # generate responsive WebP/AVIF variants for any uploaded photos
 
-# 8. Compile translations (already committed, but re-run after editing locale/ne/LC_MESSAGES/django.po)
+# 8. Compile translations (already committed, but re-run after editing locale/np/LC_MESSAGES/django.po)
 python manage.py compilemessages
 
 # 9. Build Tailwind CSS once (first run only — downloads the standalone tailwindcss binary)
@@ -63,7 +66,7 @@ python manage.py runserver
 python manage.py tailwind start
 ```
 
-Visit `http://127.0.0.1:8000/` (redirects to `/en/`). Django admin is at `/admin/`. Switch to Nepali via the language selector in the navbar, or visit `/ne/` directly.
+Visit `http://127.0.0.1:8000/` (redirects to `/en/`). Django admin is at `/admin/`. Switch to Nepali via the language selector in the navbar, or visit `/np/` directly. (The URL prefix and Django's internal language code are `np` for historical reasons, but pages correctly emit `lang="ne"`/`hreflang="ne"` — see `apps/core/seo.py`.)
 
 ## Running tests
 
@@ -78,16 +81,19 @@ Tests use their own throwaway database (created and destroyed automatically) and
 ```
 config/               Django project settings, root URLconf
 apps/
-  core/                homepage, dashboard, robots.txt
+  core/                tourism homepage, dashboard, robots.txt
   accounts/            custom email-based User, auth, profile
   locations/            Province → District → Municipality → Ward
   organizations/         GovernmentOrganization, GovernmentOffice
   processes/            the Process Engine — Process/Step/Requirement/Source/FAQ/Version,
-                         tracking, search, admin CMS, seed commands
+                         tracking, search, admin CMS, seed commands (linked from the footer
+                         as "Travel documents")
+  tourism/               Destination/Itinerary/TrekPermit/VisaFee/EmergencyNumber/Festival/Guide,
+                         trips, saved places, the homepage's section partials
   tasks/                 personal Task/Reminder
 theme/                  django-tailwind app (styles.css, compiled CSS output)
 templates/              shared base.html, components/, per-app templates
-locale/ne/               Nepali translations
+locale/np/               Nepali translations
 ```
 
 Each app owns its `models.py`, `services.py` (business logic — publishing, tracking, status
@@ -112,16 +118,21 @@ it creates); nothing is fabricated or placeholder.
 
 ## Internationalization workflow
 
-UI chrome strings live in `locale/ne/LC_MESSAGES/django.po`. After adding new `{% translate %}`
-tags or `gettext_lazy(...)` calls:
+UI chrome strings live in `locale/np/LC_MESSAGES/django.po` (the directory and Django language
+code are `np`; see the note above on why the rendered `lang`/`hreflang` is `ne`). After adding
+new `{% translate %}` tags or `gettext_lazy(...)` calls:
 
 ```bash
-python manage.py makemessages -l ne --ignore=".venv/*" --ignore="staticfiles/*" --ignore="theme/static_src/*"
-# translate any new, empty msgstr entries in locale/ne/LC_MESSAGES/django.po
-python manage.py compilemessages
+python manage.py makemessages -l np --ignore=".venv/*" --ignore="staticfiles/*" --ignore="theme/static_src/*"
+# translate any new, empty or fuzzy msgstr entries in locale/np/LC_MESSAGES/django.po
+python manage.py compilemessages -l np
 ```
 
+A fuzzy entry (gettext auto-matched it to a similar old string) is served as untranslated
+until you review its `msgstr` and remove the `#, fuzzy` line — `makemessages` adds these
+often enough on a large template change that it's worth grepping for `#, fuzzy` after running it.
+
 Process *content* (titles, descriptions, steps, etc.) is translated per-record via
-`django-modeltranslation`'s `_en`/`_ne` fields, editable directly in the admin.
+`django-modeltranslation`'s `_en`/`_np` fields, editable directly in the admin.
 `MODELTRANSLATION_FALLBACK_LANGUAGES` means untranslated Nepali content falls back to English
 rather than rendering blank.
