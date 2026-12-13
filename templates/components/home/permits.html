@@ -1,7 +1,12 @@
 {% load i18n %}
 {% if trek_permits %}
 <section id="permits" class="mt-16 scroll-mt-24">
-    <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Trek permits at a glance" %}</h2>
+    <div class="flex items-center gap-3">
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-success text-white">
+            {% include "components/icons/certificate.html" with extra_class="h-5 w-5" only %}
+        </span>
+        <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Trek permits at a glance" %}</h2>
+    </div>
     <label for="permit-filter" class="sr-only">{% translate "Filter trek permits" %}</label>
     <input type="search" id="permit-filter" name="q" autocomplete="off"
            placeholder="{% translate 'Filter by route' %}"

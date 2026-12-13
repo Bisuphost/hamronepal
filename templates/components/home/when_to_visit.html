@@ -1,17 +1,35 @@
 {% load i18n %}
 {% if season_cards %}
 <section id="when-to-visit" class="mt-16 scroll-mt-24">
-    <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "When to visit" %}</h2>
+    <div class="flex items-center gap-3">
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-500 text-white">
+            {% include "components/icons/calendar-dot.html" with extra_class="h-5 w-5" only %}
+        </span>
+        <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "When to visit" %}</h2>
+    </div>
     <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {% for card in season_cards %}
-        <a href="{{ card.url }}"
-           class="rounded-2xl border p-5 transition hover:-translate-y-0.5 hover:shadow-md focus-visible:focus-ring
-               {% if card.is_current %}border-primary bg-primary-subtle{% else %}border-border bg-surface{% endif %}">
+        {% if card.season == "spring" %}{% with border_color="border-l-success" tint="bg-success/5" text_color="text-success" %}
+        <a href="{{ card.url }}" class="rounded-2xl border-t border-r border-b border-l-4 border-border {{ border_color }} {{ tint }} p-5 transition hover:-translate-y-0.5 hover:shadow-md focus-visible:focus-ring">
             <p class="text-lg font-semibold text-ink">{{ card.label }}</p>
-            {% if card.is_current %}
-            <p class="mt-1 text-sm font-medium text-primary">{% translate "Happening now" %}</p>
-            {% endif %}
+            {% if card.is_current %}<p class="mt-1 text-sm font-medium {{ text_color }}">{% translate "Happening now" %}</p>{% endif %}
         </a>
+        {% endwith %}{% elif card.season == "monsoon" %}{% with border_color="border-l-brand-500" tint="bg-brand-50" text_color="text-brand-600" %}
+        <a href="{{ card.url }}" class="rounded-2xl border-t border-r border-b border-l-4 border-border {{ border_color }} {{ tint }} p-5 transition hover:-translate-y-0.5 hover:shadow-md focus-visible:focus-ring">
+            <p class="text-lg font-semibold text-ink">{{ card.label }}</p>
+            {% if card.is_current %}<p class="mt-1 text-sm font-medium {{ text_color }}">{% translate "Happening now" %}</p>{% endif %}
+        </a>
+        {% endwith %}{% elif card.season == "autumn" %}{% with border_color="border-l-warning" tint="bg-warning/5" text_color="text-warning" %}
+        <a href="{{ card.url }}" class="rounded-2xl border-t border-r border-b border-l-4 border-border {{ border_color }} {{ tint }} p-5 transition hover:-translate-y-0.5 hover:shadow-md focus-visible:focus-ring">
+            <p class="text-lg font-semibold text-ink">{{ card.label }}</p>
+            {% if card.is_current %}<p class="mt-1 text-sm font-medium {{ text_color }}">{% translate "Happening now" %}</p>{% endif %}
+        </a>
+        {% endwith %}{% else %}{% with border_color="border-l-primary" tint="bg-primary-subtle" text_color="text-primary" %}
+        <a href="{{ card.url }}" class="rounded-2xl border-t border-r border-b border-l-4 border-border {{ border_color }} {{ tint }} p-5 transition hover:-translate-y-0.5 hover:shadow-md focus-visible:focus-ring">
+            <p class="text-lg font-semibold text-ink">{{ card.label }}</p>
+            {% if card.is_current %}<p class="mt-1 text-sm font-medium {{ text_color }}">{% translate "Happening now" %}</p>{% endif %}
+        </a>
+        {% endwith %}{% endif %}
         {% endfor %}
     </div>
 </section>

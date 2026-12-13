@@ -1,6 +1,9 @@
 {% load i18n %}
-<section id="plan-your-trip" class="mt-16 scroll-mt-24 rounded-3xl border border-border bg-surface p-8 text-center sm:p-12">
-    <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Plan your own trip" %}</h2>
+<section id="plan-your-trip" class="mt-16 scroll-mt-24 rounded-3xl border border-border bg-primary-subtle p-8 text-center sm:p-12">
+    <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white">
+        {% include "components/icons/compass.html" with extra_class="h-6 w-6" only %}
+    </span>
+    <h2 class="mt-4 text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Plan your own trip" %}</h2>
     <p class="mx-auto mt-2 max-w-md text-ink-muted">
         {% translate "Save destinations, build a day-by-day route, and keep it all in one place." %}
     </p>

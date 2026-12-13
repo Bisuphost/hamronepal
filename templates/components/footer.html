@@ -1,9 +1,19 @@
 {% load i18n %}
 <footer class="border-t border-border bg-surface">
+    <div class="flex h-1.5" aria-hidden="true">
+        <span class="flex-1 bg-brand-500"></span>
+        <span class="flex-1 bg-white"></span>
+        <span class="flex-1 bg-accent"></span>
+        <span class="flex-1 bg-success"></span>
+        <span class="flex-1 bg-warning"></span>
+    </div>
     <div class="mx-auto max-w-7xl px-4 py-10 text-sm sm:px-6">
         <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-                <h2 class="font-semibold text-ink">{% translate "By province" %}</h2>
+                <h2 class="flex items-center gap-2 font-semibold text-ink">
+                    <span class="h-2 w-2 rounded-full bg-brand-500" aria-hidden="true"></span>
+                    {% translate "By province" %}
+                </h2>
                 <ul class="mt-3 space-y-2 text-ink-muted">
                     {% for province in footer_provinces %}
                         <li>
@@ -17,7 +27,10 @@
             </div>
 
             <div>
-                <h2 class="font-semibold text-ink">{% translate "By interest" %}</h2>
+                <h2 class="flex items-center gap-2 font-semibold text-ink">
+                    <span class="h-2 w-2 rounded-full bg-accent" aria-hidden="true"></span>
+                    {% translate "By interest" %}
+                </h2>
                 <ul class="mt-3 space-y-2 text-ink-muted">
                     {% for entry in footer_interest_tags %}
                         <li>
@@ -30,7 +43,10 @@
             </div>
 
             <div>
-                <h2 class="font-semibold text-ink">{% translate "Plan" %}</h2>
+                <h2 class="flex items-center gap-2 font-semibold text-ink">
+                    <span class="h-2 w-2 rounded-full bg-success" aria-hidden="true"></span>
+                    {% translate "Plan" %}
+                </h2>
                 <ul class="mt-3 space-y-2 text-ink-muted">
                     <li><a href="{% url 'tourism:itinerary_list' %}" class="hover:text-primary hover:underline focus-visible:focus-ring">{% translate "Itineraries" %}</a></li>
                     <li><a href="{% url 'core:home' %}#permits" class="hover:text-primary hover:underline focus-visible:focus-ring">{% translate "Trek permits" %}</a></li>
@@ -40,7 +56,10 @@
             </div>
 
             <div>
-                <h2 class="font-semibold text-ink">{% translate "Legal" %}</h2>
+                <h2 class="flex items-center gap-2 font-semibold text-ink">
+                    <span class="h-2 w-2 rounded-full bg-warning" aria-hidden="true"></span>
+                    {% translate "Legal" %}
+                </h2>
                 <ul class="mt-3 space-y-2 text-ink-muted">
                     <li><a href="{% url 'core:privacy_policy' %}" class="hover:text-primary hover:underline focus-visible:focus-ring">{% translate "Privacy Policy" %}</a></li>
                     <li><a href="{% url 'core:terms' %}" class="hover:text-primary hover:underline focus-visible:focus-ring">{% translate "Terms and Conditions" %}</a></li>
