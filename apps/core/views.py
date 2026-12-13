@@ -1,48 +1,49 @@
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.urls import reverse
+from django.utils.translation import get_language
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_GET
 
 from apps.core.seo import build_website_json_ld, to_json_ld_script
 from apps.dashboard import services as dashboard_services
 from apps.dashboard.forms import UserDocumentForm
-from apps.locations import services as location_services
-from apps.processes import services as process_services
 from apps.tasks.forms import TaskForm
+from apps.tourism import services as tourism_services
 
 
 def home_view(request):
-    situations = process_services.get_homepage_situations()
-    catalog = process_services.published_processes_for_display().order_by("title")
     website_json_ld = build_website_json_ld(
         request.build_absolute_uri(reverse("core:home")),
-        request.build_absolute_uri(reverse("processes:search")),
+        request.build_absolute_uri(reverse("tourism:destination_list")),
     )
     return render(
         request,
         "core/home.html",
         {
-            "situations": situations,
-            "results": catalog,
-            "published_count": catalog.count(),
-            "oldest_verification_days": process_services.get_oldest_verification_days(),
-            "source_organizations": process_services.get_source_organizations(),
-            "resume_progress": process_services.get_resume_progress(request.user),
             "website_json_ld": to_json_ld_script(website_json_ld),
-            "experiences": process_services.get_homepage_experiences(),
-            "product_experience": process_services.get_product_experience_demo(),
-            "location_sample": location_services.get_homepage_location_sample(),
-            "categories": process_services.get_homepage_categories(),
-            "saved_process_ids": dashboard_services.get_saved_process_ids(request.user),
-            "page_title": _("HamroNepal: Nepal's Digital Life & Services Platform"),
+            "featured_destinations": tourism_services.get_featured_destinations(limit=8),
+            "this_month_destinations": tourism_services.get_destinations_for_this_month(),
+            "interest_tags": tourism_services.get_interest_tags_with_published_places(),
+            "season_cards": tourism_services.get_season_cards(),
+            "itineraries": tourism_services.get_published_itineraries(),
+            "trek_permits": tourism_services.get_published_trek_permits(),
+            "visa_fees": tourism_services.get_published_visa_fees(),
+            "festivals": tourism_services.get_upcoming_festivals(),
+            "emergency_numbers": tourism_services.get_published_emergency_numbers(),
+            "saved_destination_ids": tourism_services.get_saved_destination_ids(request.user),
+            "page_title": _("Nepal Travel Guide: Places, Permits and Itineraries | HamroNepal"),
             "meta_description": _(
-                "Search Nepal government processes: company registration, PAN, passport, "
-                "driving license. Every step cited to an official source, with a verification date."
+                "Plan a trip to Nepal with real destinations, visa fees, trek permits, festival "
+                "dates and ready-made itineraries - every fact cited to its source and checked date."
             ),
         },
     )
+
+
+def bare_tourism_redirect_view(request):
+    return redirect(f"/{get_language()}/", permanent=True)
 
 
 @require_GET

@@ -1,0 +1,17 @@
+{% load i18n %}
+<div id="trek-permit-rows" class="mt-5 divide-y divide-border rounded-2xl border border-border bg-surface">
+    {% for permit in trek_permits %}
+    <div class="flex flex-col gap-2 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+        <div>
+            <p class="font-semibold text-ink">{{ permit.route }}</p>
+            {% if permit.permit_names %}<p class="text-sm text-ink-muted">{{ permit.permit_names }}</p>{% endif %}
+        </div>
+        <div class="flex flex-wrap items-center gap-3 text-sm text-ink-muted sm:text-right">
+            {% if permit.fee_note %}<span class="font-medium text-ink">{{ permit.fee_note }}</span>{% endif %}
+            {% include "components/ui/source_receipt.html" with source_url=permit.source_url checked_on=permit.checked_on only %}
+        </div>
+    </div>
+    {% empty %}
+    <p class="p-4 text-sm text-ink-muted">{% translate "No trek permits match that search." %}</p>
+    {% endfor %}
+</div>

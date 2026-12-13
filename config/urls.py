@@ -10,7 +10,7 @@ from django.views.generic import RedirectView
 from django.views.static import serve
 from django_ratelimit.decorators import ratelimit
 
-from apps.core.views import robots_txt_view
+from apps.core.views import bare_tourism_redirect_view, robots_txt_view
 from apps.processes.sitemaps import ProcessSitemap, StaticViewSitemap
 from apps.tourism.sitemaps import DestinationSitemap
 
@@ -36,6 +36,7 @@ urlpatterns = [
         "favicon.ico",
         RedirectView.as_view(url=static("img/favicon/favicon.ico"), permanent=True),
     ),
+    path("tourism/", bare_tourism_redirect_view, name="bare_tourism_redirect"),
 ]
 
 if settings.DEBUG:

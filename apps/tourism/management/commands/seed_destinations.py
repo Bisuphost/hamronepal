@@ -3,9 +3,27 @@ from datetime import date
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
-from apps.tourism.models import Destination, DestinationCategory, DestinationHighlight, Season
+from apps.locations.models import Province
+from apps.tourism.models import SEASON_MONTHS, Destination, DestinationCategory, DestinationHighlight, InterestTag, Season
 
 TODAY = date.today()
+
+# Which of Nepal's seven provinces each flagship destination's district sits
+# in - geography, not a fact that ages, so it's backfilled directly rather
+# than gated behind a source_url/checked_on like a fee or a date would be.
+PROVINCE_BY_SLUG = {
+    "kathmandu-valley": "bagmati",
+    "pokhara": "gandaki",
+    "chitwan-national-park": "bagmati",
+    "everest-khumbu-region": "koshi",
+    "lumbini": "lumbini",
+    "rara-lake": "karnali",
+}
+
+# Kathmandu Valley (inscribed 1979), Chitwan National Park (1984) and Lumbini
+# (1997) are UNESCO World Heritage Sites - a verifiable, stable fact, unlike
+# a fee or a date that needs its own source_url/checked_on.
+UNESCO_WORLD_HERITAGE_SLUGS = ("kathmandu-valley", "chitwan-national-park", "lumbini")
 
 
 class Command(BaseCommand):
@@ -45,8 +63,32 @@ class Command(BaseCommand):
         created_count += self._seed_everest(adventure)
         created_count += self._seed_lumbini(spiritual)
         created_count += self._seed_rara_lake(nature)
+        self._backfill_provinces()
+        self._backfill_interest_tags()
+        self._backfill_best_months()
 
         self.stdout.write(self.style.SUCCESS(f"Seeded {created_count} new destination(s)."))
+
+    def _backfill_provinces(self):
+        for slug, province_code in PROVINCE_BY_SLUG.items():
+            province = Province.objects.filter(code=province_code).first()
+            if province:
+                Destination.objects.filter(slug=slug, province__isnull=True).update(province=province)
+
+    def _backfill_interest_tags(self):
+        tag, _ = InterestTag.objects.get_or_create(
+            slug="unesco-world-heritage",
+            defaults={"name": "UNESCO World Heritage", "name_np": "युनेस्को विश्व सम्पदा"},
+        )
+        for destination in Destination.objects.filter(slug__in=UNESCO_WORLD_HERITAGE_SLUGS):
+            destination.interest_tags.add(tag)
+
+    def _backfill_best_months(self):
+        for destination in Destination.objects.exclude(best_season="").filter(best_months=[]):
+            months = SEASON_MONTHS.get(destination.best_season)
+            if months:
+                destination.best_months = list(months)
+                destination.save(update_fields=["best_months"])
 
     def _seed_kathmandu_valley(self, category):
         destination, created = Destination.objects.get_or_create(

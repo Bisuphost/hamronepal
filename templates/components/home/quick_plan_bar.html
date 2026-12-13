@@ -1,0 +1,21 @@
+{% load i18n %}
+<section class="mt-8" aria-label="{% translate 'Quick plan' %}">
+    <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <a href="#when-to-visit" class="flex min-h-[44px] flex-col items-center gap-1.5 rounded-2xl border border-border bg-surface p-4 text-center transition hover:border-primary/40 focus-visible:focus-ring">
+            {% include "components/icons/calendar-dot.html" with extra_class="h-5 w-5 text-primary" only %}
+            <span class="text-sm font-semibold text-ink">{% translate "Best time" %}</span>
+        </a>
+        <a href="#visa" class="flex min-h-[44px] flex-col items-center gap-1.5 rounded-2xl border border-border bg-surface p-4 text-center transition hover:border-primary/40 focus-visible:focus-ring">
+            {% include "components/icons/airplane-takeoff.html" with extra_class="h-5 w-5 text-primary" only %}
+            <span class="text-sm font-semibold text-ink">{% translate "Visa" %}</span>
+        </a>
+        <a href="#permits" class="flex min-h-[44px] flex-col items-center gap-1.5 rounded-2xl border border-border bg-surface p-4 text-center transition hover:border-primary/40 focus-visible:focus-ring">
+            {% include "components/icons/certificate.html" with extra_class="h-5 w-5 text-primary" only %}
+            <span class="text-sm font-semibold text-ink">{% translate "Trek permits" %}</span>
+        </a>
+        <a href="#itineraries" class="flex min-h-[44px] flex-col items-center gap-1.5 rounded-2xl border border-border bg-surface p-4 text-center transition hover:border-primary/40 focus-visible:focus-ring">
+            {% include "components/icons/ticket.html" with extra_class="h-5 w-5 text-primary" only %}
+            <span class="text-sm font-semibold text-ink">{% translate "Itineraries" %}</span>
+        </a>
+    </div>
+</section>

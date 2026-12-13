@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<h1 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Guides" %}</h1>
+
+<div class="mt-6 grid gap-4 sm:grid-cols-2">
+    {% for guide in guides %}
+    <a href="{% url 'tourism:guide_detail' slug=guide.slug %}"
+       class="rounded-2xl border border-border bg-surface p-5 transition hover:-translate-y-0.5 hover:shadow-md focus-visible:focus-ring">
+        <p class="text-lg font-semibold text-ink">{{ guide.title }}</p>
+        <p class="mt-1 text-xs text-ink-muted">
+            {% blocktranslate with date=guide.updated_at|date:"M j, Y" %}Updated {{ date }}{% endblocktranslate %}
+        </p>
+    </a>
+    {% empty %}
+    <p class="text-sm text-ink-muted">{% translate "No guides published yet." %}</p>
+    {% endfor %}
+</div>
+{% endblock %}

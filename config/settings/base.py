@@ -79,6 +79,7 @@ TEMPLATES = [
                 "django.template.context_processors.i18n",
                 "apps.dashboard.context_processors.notifications",
                 "apps.core.context_processors.seo",
+                "apps.tourism.context_processors.footer_links",
             ],
         },
     },

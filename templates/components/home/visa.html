@@ -1,0 +1,20 @@
+{% load i18n %}
+{% if visa_fees %}
+<section id="visa" class="relative left-1/2 w-screen -translate-x-1/2 mt-16 scroll-mt-24 border-t border-border bg-canvas py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Before you fly" %}</h2>
+        <p class="mt-1 text-sm text-ink-muted">{% translate "Visa on arrival fees." %}</p>
+        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {% for fee in visa_fees %}
+            <div class="rounded-2xl border border-border bg-surface p-5">
+                <p class="text-2xl font-bold text-ink">${{ fee.fee_usd|floatformat:0 }}</p>
+                <p class="mt-1 text-sm text-ink-muted">
+                    {% blocktranslate count counter=fee.duration_days %}{{ counter }}-day visa{% plural %}{{ counter }}-day visa{% endblocktranslate %}
+                </p>
+                {% include "components/ui/source_receipt.html" with source_url=fee.source_url checked_on=fee.checked_on extra_class="mt-3" only %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}

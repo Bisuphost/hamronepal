@@ -45,12 +45,12 @@ class Command(BaseCommand):
 
     def _seed_emergency_numbers(self):
         count = 0
-        for order, (name, number) in enumerate(
+        for order, (name, name_np, number) in enumerate(
             (
-                ("Tourist police", "1144"),
-                ("Police", "100"),
-                ("Ambulance", "102"),
-                ("Fire", "101"),
+                ("Tourist police", "पर्यटक प्रहरी", "1144"),
+                ("Police", "प्रहरी", "100"),
+                ("Ambulance", "एम्बुलेन्स", "102"),
+                ("Fire", "दमकल", "101"),
             ),
             start=1,
         ):
@@ -58,6 +58,7 @@ class Command(BaseCommand):
                 number=number,
                 defaults={
                     "name": name,
+                    "name_np": name_np,
                     "order": order,
                     "status": EmergencyNumber.Status.PUBLISHED,
                     "source_url": GOVUK_EMERGENCY_SOURCE,

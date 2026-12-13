@@ -1,0 +1,18 @@
+{% load i18n %}
+{% if season_cards %}
+<section id="when-to-visit" class="mt-16 scroll-mt-24">
+    <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "When to visit" %}</h2>
+    <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {% for card in season_cards %}
+        <a href="{{ card.url }}"
+           class="rounded-2xl border p-5 transition hover:-translate-y-0.5 hover:shadow-md focus-visible:focus-ring
+               {% if card.is_current %}border-primary bg-primary-subtle{% else %}border-border bg-surface{% endif %}">
+            <p class="text-lg font-semibold text-ink">{{ card.label }}</p>
+            {% if card.is_current %}
+            <p class="mt-1 text-sm font-medium text-primary">{% translate "Happening now" %}</p>
+            {% endif %}
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}

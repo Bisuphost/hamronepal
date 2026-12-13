@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<h1 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Ready-made itineraries" %}</h1>
+<p class="mt-2 max-w-xl text-ink-muted">
+    {% translate "Day-by-day routes you can copy straight into your own trip plan." %}
+</p>
+
+<div class="mt-6 grid gap-4 sm:grid-cols-2">
+    {% for itinerary in itineraries %}
+    <a href="{% url 'tourism:itinerary_detail' slug=itinerary.slug %}"
+       class="rounded-2xl border border-border bg-surface p-5 transition hover:-translate-y-0.5 hover:shadow-md focus-visible:focus-ring">
+        <p class="text-lg font-semibold text-ink">{{ itinerary.title }}</p>
+        <p class="mt-1 text-sm text-ink-muted">
+            {% blocktranslate count counter=itinerary.days %}{{ counter }} day{% plural %}{{ counter }} days{% endblocktranslate %}
+            &middot; {{ itinerary.get_pace_display }}
+        </p>
+        {% if itinerary.summary %}<p class="mt-2 text-sm text-ink-muted">{{ itinerary.summary }}</p>{% endif %}
+    </a>
+    {% empty %}
+    <p class="text-sm text-ink-muted">{% translate "No itineraries published yet." %}</p>
+    {% endfor %}
+</div>
+{% endblock %}

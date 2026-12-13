@@ -9,46 +9,54 @@
         </a>
 
         <div class="flex items-center gap-2 sm:gap-4">
-        {% if request.user.is_authenticated %}
-            <a href="{% url 'wallet:quick_access' %}"
-               class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink-muted transition hover:bg-primary/5 hover:text-ink focus-visible:focus-ring">
-                {% include "components/icons/lightning.html" with extra_class="h-5 w-5" only %}
-                <span class="sr-only">{% translate "Quick Access" %}</span>
-            </a>
-            <a href="{% url 'dashboard:notifications' %}"
-               class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink-muted transition hover:bg-primary/5 hover:text-ink focus-visible:focus-ring">
-                {% include "components/icons/bell.html" with extra_class="h-5 w-5" only %}
-                {% include "components/dashboard/notification_badge.html" with badge_id="navbar-notification-badge" notification_count=nav_unread_notification_count position_class="right-0.5 top-0.5" only %}
-                <span class="sr-only">{% translate "Notifications" %}</span>
-            </a>
-        {% endif %}
+        <a href="{% url 'tourism:destination_list' %}"
+           class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-ink-muted transition hover:bg-primary/5 hover:text-ink focus-visible:focus-ring sm:hidden">
+            {% include "components/icons/magnifying-glass.html" with extra_class="h-5 w-5" only %}
+            <span class="sr-only">{% translate "Search destinations" %}</span>
+        </a>
 
         <div class="hidden items-center gap-4 text-sm sm:flex">
-            <a href="{% url 'processes:process_list' %}" class="rounded-sm text-ink hover:text-primary focus-visible:focus-ring">
-                {% translate "Browse" %}
+            <a href="{% url 'tourism:destination_list' %}" class="rounded-sm text-ink hover:text-primary focus-visible:focus-ring">
+                {% translate "Destinations" %}
             </a>
-            <a href="{% url 'tourism:home' %}" class="rounded-sm text-ink hover:text-primary focus-visible:focus-ring">
-                {% translate "Explore Nepal" %}
+            <a href="{% url 'core:home' %}#itineraries" class="rounded-sm text-ink hover:text-primary focus-visible:focus-ring">
+                {% translate "Itineraries" %}
             </a>
+            <a href="{% url 'core:home' %}#permits" class="rounded-sm text-ink hover:text-primary focus-visible:focus-ring">
+                {% translate "Trekking & permits" %}
+            </a>
+            <a href="{% url 'tourism:trip_list' %}" class="rounded-sm text-ink hover:text-primary focus-visible:focus-ring">
+                {% translate "Plan a trip" %}
+            </a>
+
             {% if request.user.is_authenticated %}
-                <a href="{% url 'core:dashboard' %}" class="rounded-sm text-ink hover:text-primary focus-visible:focus-ring">
-                    {% translate "Dashboard" %}
+                <a href="{% url 'wallet:quick_access' %}"
+                   class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink-muted transition hover:bg-primary/5 hover:text-ink focus-visible:focus-ring">
+                    {% include "components/icons/lightning.html" with extra_class="h-5 w-5" only %}
+                    <span class="sr-only">{% translate "Quick Access" %}</span>
                 </a>
-                <a href="{% url 'wallet:home' %}" class="rounded-sm text-ink hover:text-primary focus-visible:focus-ring">
-                    {% translate "Wallet" %}
+                <a href="{% url 'dashboard:notifications' %}"
+                   class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink-muted transition hover:bg-primary/5 hover:text-ink focus-visible:focus-ring">
+                    {% include "components/icons/bell.html" with extra_class="h-5 w-5" only %}
+                    {% include "components/dashboard/notification_badge.html" with badge_id="navbar-notification-badge" notification_count=nav_unread_notification_count position_class="right-0.5 top-0.5" only %}
+                    <span class="sr-only">{% translate "Notifications" %}</span>
                 </a>
-                <a href="{% url 'licenses:check' %}" class="rounded-sm text-ink hover:text-primary focus-visible:focus-ring">
-                    {% translate "License status" %}
-                </a>
-                <a href="{% url 'accounts:profile' %}" class="rounded-sm text-ink hover:text-primary focus-visible:focus-ring">
-                    {% translate "Profile" %}
-                </a>
-                <form method="post" action="{% url 'accounts:logout' %}">
-                    {% csrf_token %}
-                    <button type="submit" class="rounded-sm text-ink hover:text-primary focus-visible:focus-ring">
-                        {% translate "Log out" %}
-                    </button>
-                </form>
+
+                <details class="group relative">
+                    <summary class="flex cursor-pointer list-none items-center gap-1 rounded-sm text-ink hover:text-primary focus-visible:focus-ring [&::-webkit-details-marker]:hidden">
+                        {% translate "Account" %}
+                    </summary>
+                    <div class="absolute right-0 top-full z-40 mt-2 w-48 rounded-xl border border-border bg-surface p-1.5 shadow-lg shadow-ink/10">
+                        <a href="{% url 'core:dashboard' %}" class="block rounded-lg px-3 py-2 hover:bg-primary/5 focus-visible:focus-ring">{% translate "Dashboard" %}</a>
+                        <a href="{% url 'wallet:home' %}" class="block rounded-lg px-3 py-2 hover:bg-primary/5 focus-visible:focus-ring">{% translate "Wallet" %}</a>
+                        <a href="{% url 'licenses:check' %}" class="block rounded-lg px-3 py-2 hover:bg-primary/5 focus-visible:focus-ring">{% translate "License status" %}</a>
+                        <a href="{% url 'accounts:profile' %}" class="block rounded-lg px-3 py-2 hover:bg-primary/5 focus-visible:focus-ring">{% translate "Profile" %}</a>
+                        <form method="post" action="{% url 'accounts:logout' %}">
+                            {% csrf_token %}
+                            <button type="submit" class="block w-full rounded-lg px-3 py-2 text-left hover:bg-primary/5 focus-visible:focus-ring">{% translate "Log out" %}</button>
+                        </form>
+                    </div>
+                </details>
             {% else %}
                 <a href="{% url 'accounts:login' %}" class="rounded-sm text-ink hover:text-primary focus-visible:focus-ring">
                     {% translate "Log in" %}
@@ -64,7 +72,7 @@
                 {% get_current_language as LANGUAGE_CODE %}
                 {% get_available_languages as LANGUAGES %}
                 {% get_language_info_list for LANGUAGES as languages %}
-                <select name="language" class="hamronepal-language-select rounded-md border border-outline bg-surface py-1.5 pl-2 pr-6 text-ink focus-visible:focus-ring">
+                <select name="language" aria-label="{% translate 'Language' %}" class="hamronepal-language-select rounded-md border border-outline bg-surface py-1.5 pl-2 pr-6 text-ink focus-visible:focus-ring">
                     {% for language in languages %}
                         <option value="{{ language.code }}" {% if language.code == LANGUAGE_CODE %}selected{% endif %}>
                             {{ language.name_local }}
@@ -98,11 +106,17 @@
         </div>
 
         <nav class="flex-1 space-y-1 overflow-y-auto p-3 text-sm">
-            <a href="{% url 'processes:process_list' %}" class="block rounded-xl px-3 py-2.5 text-ink hover:bg-primary/5 focus-visible:focus-ring">
-                {% translate "Browse" %}
+            <a href="{% url 'tourism:destination_list' %}" class="block rounded-xl px-3 py-2.5 text-ink hover:bg-primary/5 focus-visible:focus-ring">
+                {% translate "Destinations" %}
             </a>
-            <a href="{% url 'tourism:home' %}" class="block rounded-xl px-3 py-2.5 text-ink hover:bg-primary/5 focus-visible:focus-ring">
-                {% translate "Explore Nepal" %}
+            <a href="{% url 'core:home' %}#itineraries" class="block rounded-xl px-3 py-2.5 text-ink hover:bg-primary/5 focus-visible:focus-ring">
+                {% translate "Itineraries" %}
+            </a>
+            <a href="{% url 'core:home' %}#permits" class="block rounded-xl px-3 py-2.5 text-ink hover:bg-primary/5 focus-visible:focus-ring">
+                {% translate "Trekking & permits" %}
+            </a>
+            <a href="{% url 'tourism:trip_list' %}" class="block rounded-xl px-3 py-2.5 text-ink hover:bg-primary/5 focus-visible:focus-ring">
+                {% translate "Plan a trip" %}
             </a>
             {% if request.user.is_authenticated %}
                 <a href="{% url 'wallet:quick_access' %}" class="flex items-center gap-2 rounded-xl bg-accent/10 px-3 py-2.5 font-medium text-accent focus-visible:focus-ring">
@@ -142,7 +156,7 @@
                 {% get_current_language as LANGUAGE_CODE %}
                 {% get_available_languages as LANGUAGES %}
                 {% get_language_info_list for LANGUAGES as languages %}
-                <select name="language" class="hamronepal-language-select w-full rounded-md border border-outline bg-surface py-1.5 pl-2 pr-6 text-ink focus-visible:focus-ring">
+                <select name="language" aria-label="{% translate 'Language' %}" class="hamronepal-language-select w-full rounded-md border border-outline bg-surface py-1.5 pl-2 pr-6 text-ink focus-visible:focus-ring">
                     {% for language in languages %}
                         <option value="{{ language.code }}" {% if language.code == LANGUAGE_CODE %}selected{% endif %}>
                             {{ language.name_local }}

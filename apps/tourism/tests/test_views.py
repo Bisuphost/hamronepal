@@ -9,7 +9,11 @@ from .factories import DestinationFactory
 class PublicBrowsingTests(TestCase):
     def test_home_is_public(self):
         response = self.client.get("/en/tourism/")
-        self.assertEqual(response.status_code, 200)
+        self.assertRedirects(response, "/en/", status_code=301)
+
+    def test_bare_tourism_url_redirects_to_language_homepage(self):
+        response = self.client.get("/tourism/")
+        self.assertRedirects(response, "/en/", status_code=301, fetch_redirect_response=False)
 
     def test_destination_list_is_public(self):
         DestinationFactory(title="Pokhara")

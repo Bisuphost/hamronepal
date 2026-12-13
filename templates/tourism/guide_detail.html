@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<script type="application/ld+json">{{ article_json_ld }}</script>
+
+<h1 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{{ guide.title }}</h1>
+<p class="mt-1 text-xs text-ink-muted">
+    {% blocktranslate with date=guide.updated_at|date:"M j, Y" %}Updated {{ date }}{% endblocktranslate %}
+</p>
+{% include "components/ui/source_receipt.html" with source_url=guide.source_url checked_on=guide.checked_on extra_class="mt-3" only %}
+
+<div class="prose mt-6 max-w-none text-ink">
+    {{ guide.body|linebreaks }}
+</div>
+
+{% if guide.related_guides.all %}
+<div class="mt-8 border-t border-border/60 pt-6">
+    <h2 class="text-lg font-semibold text-ink">{% translate "Related guides" %}</h2>
+    <ul class="mt-2 space-y-1">
+        {% for related in guide.related_guides.all %}
+        <li><a href="{% url 'tourism:guide_detail' slug=related.slug %}" class="text-primary hover:underline">{{ related.title }}</a></li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+{% endblock %}

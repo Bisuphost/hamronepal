@@ -12,38 +12,34 @@ from apps.processes.models import Process
 
 from . import services
 from .forms import TripForm
-from .models import Destination, DestinationCategory, Trip, TripDestination
-from .seo import build_tourist_destination_json_ld
+from .models import Destination, DestinationCategory, Guide, Itinerary, Trip, TripDestination
+from .seo import build_guide_article_json_ld, build_tourist_destination_json_ld
 
 
 def tourism_home_view(request):
-    context = {
-        "categories": services.get_categories_with_counts(),
-        "featured_destinations": services.get_featured_destinations(),
-        "seasonal_destinations": services.get_destinations_in_season(),
-        "current_season": services.current_season(),
-        "saved_destination_ids": services.get_saved_destination_ids(request.user),
-        "page_title": _("Explore Nepal"),
-        "meta_description": _(
-            "Discover Nepal, plan your route, and organize your trip in one place, "
-            "from heritage cities to Himalayan trails."
-        ),
-    }
-    if request.user.is_authenticated:
-        context["user_trips"] = list(services.get_user_trips(request.user)[:3])
-    return render(request, "tourism/home.html", context)
+    # The tourism homepage content now lives at the site root (core:home);
+    # this used to be a separate page with mostly the same sections.
+    return redirect("core:home", permanent=True)
 
 
 def destination_list_view(request):
     query = request.GET.get("q", "").strip()
     category_slug = request.GET.get("category", "").strip()
-    results = services.annotate_tints(services.search_destinations(query, category_slug))
+    season = request.GET.get("season", "").strip()
+    interest_slug = request.GET.get("interest", "").strip()
+    province_code = request.GET.get("province", "").strip()
+    results = services.annotate_tints(
+        services.search_destinations(query, category_slug, season, interest_slug, province_code)
+    )
     return render(
         request,
         "tourism/destination_list.html",
         {
             "query": query,
             "category_slug": category_slug,
+            "season": season,
+            "interest_slug": interest_slug,
+            "province_code": province_code,
             "categories": DestinationCategory.objects.all(),
             "results": results,
             "saved_destination_ids": services.get_saved_destination_ids(request.user),
@@ -79,7 +75,7 @@ def destination_detail_view(request, slug):
         build_breadcrumb_json_ld(
             [
                 (_("Home"), request.build_absolute_uri(reverse("core:home"))),
-                (_("Explore Nepal"), request.build_absolute_uri(reverse("tourism:home"))),
+                (_("Destinations"), request.build_absolute_uri(reverse("tourism:destination_list"))),
                 (destination.title, request.build_absolute_uri(request.path)),
             ]
         )
@@ -202,3 +198,97 @@ def trip_remove_destination_view(request, trip_pk, pk):
     stop = get_object_or_404(TripDestination, pk=pk, trip=trip)
     services.remove_trip_destination(stop)
     return _render_trip_itinerary_section(request, trip)
+
+
+def itinerary_list_view(request):
+    return render(
+        request,
+        "tourism/itinerary_list.html",
+        {
+            "itineraries": services.get_published_itineraries(),
+            "page_title": _("Ready-made Nepal itineraries"),
+            "meta_description": _("Day-by-day Nepal itineraries you can copy straight into your own trip plan."),
+        },
+    )
+
+
+def itinerary_detail_view(request, slug):
+    itinerary = get_object_or_404(
+        Itinerary.objects.prefetch_related("stops__destination"), slug=slug, status=Itinerary.Status.PUBLISHED
+    )
+    breadcrumb_json_ld = to_json_ld_script(
+        build_breadcrumb_json_ld(
+            [
+                (_("Home"), request.build_absolute_uri(reverse("core:home"))),
+                (_("Itineraries"), request.build_absolute_uri(reverse("tourism:itinerary_list"))),
+                (itinerary.title, request.build_absolute_uri(request.path)),
+            ]
+        )
+    )
+    return render(
+        request,
+        "tourism/itinerary_detail.html",
+        {
+            "itinerary": itinerary,
+            "stops": itinerary.stops.order_by("order"),
+            "breadcrumb_json_ld": breadcrumb_json_ld,
+            "page_title": itinerary.meta_title or itinerary.title,
+            "meta_description": itinerary.meta_description or itinerary.summary,
+            "noindex": noindex_for_untranslated(itinerary),
+        },
+    )
+
+
+@login_required
+@require_POST
+def itinerary_use_view(request, slug):
+    itinerary = get_object_or_404(Itinerary, slug=slug, status=Itinerary.Status.PUBLISHED)
+    trip = services.copy_itinerary_to_trip(request.user, itinerary)
+    messages.success(request, _("Added to your trips."))
+    return redirect("tourism:trip_detail", pk=trip.pk)
+
+
+def guide_list_view(request):
+    return render(
+        request,
+        "tourism/guide_list.html",
+        {
+            "guides": services.get_published_guides(),
+            "page_title": _("Nepal travel guides"),
+            "meta_description": _("Practical guides for planning a trip to Nepal."),
+        },
+    )
+
+
+def guide_detail_view(request, slug):
+    guide = get_object_or_404(Guide.objects.select_related("author"), slug=slug, status=Guide.Status.PUBLISHED)
+    article_json_ld = to_json_ld_script(build_guide_article_json_ld(guide))
+    breadcrumb_json_ld = to_json_ld_script(
+        build_breadcrumb_json_ld(
+            [
+                (_("Home"), request.build_absolute_uri(reverse("core:home"))),
+                (_("Guides"), request.build_absolute_uri(reverse("tourism:guide_list"))),
+                (guide.title, request.build_absolute_uri(request.path)),
+            ]
+        )
+    )
+    return render(
+        request,
+        "tourism/guide_detail.html",
+        {
+            "guide": guide,
+            "article_json_ld": article_json_ld,
+            "breadcrumb_json_ld": breadcrumb_json_ld,
+            "page_title": guide.meta_title or guide.title,
+            "meta_description": guide.meta_description,
+            "noindex": noindex_for_untranslated(guide, fields=("title", "body")),
+        },
+    )
+
+
+def trek_permits_partial_view(request):
+    query = request.GET.get("q", "").strip()
+    permits = services.get_published_trek_permits()
+    if query:
+        permits = permits.filter(route__icontains=query)
+    return render(request, "components/home/_trek_permit_rows.html", {"trek_permits": permits})

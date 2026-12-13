@@ -1,0 +1,15 @@
+{% load i18n %}
+{% if trek_permits %}
+<section id="permits" class="mt-16 scroll-mt-24">
+    <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Trek permits at a glance" %}</h2>
+    <label for="permit-filter" class="sr-only">{% translate "Filter trek permits" %}</label>
+    <input type="search" id="permit-filter" name="q" autocomplete="off"
+           placeholder="{% translate 'Filter by route' %}"
+           class="mt-4 h-11 w-full max-w-sm rounded-full border border-outline bg-surface px-4 text-sm shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+           hx-get="{% url 'tourism:trek_permits_partial' %}"
+           hx-trigger="keyup changed delay:400ms, search"
+           hx-target="#trek-permit-rows"
+           hx-swap="outerHTML">
+    {% include "components/home/_trek_permit_rows.html" %}
+</section>
+{% endif %}

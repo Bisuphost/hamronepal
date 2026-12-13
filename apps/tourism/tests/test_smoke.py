@@ -18,7 +18,7 @@ class AnonymousToTripPlanningSmokeTest(TestCase):
         client = self.client
 
         response = client.get("/en/tourism/")
-        self.assertEqual(response.status_code, 200)
+        self.assertRedirects(response, "/en/", status_code=301)
 
         response = client.get("/en/tourism/destinations/", {"q": "chitwan"})
         self.assertContains(response, "Chitwan National Park")

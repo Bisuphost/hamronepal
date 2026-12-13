@@ -1,13 +1,56 @@
 {% load i18n %}
 <footer class="border-t border-border bg-surface">
-    <div class="mx-auto max-w-7xl px-4 py-8 text-sm text-ink-muted sm:px-6">
-        <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <a href="{% url 'core:privacy_policy' %}" class="hover:text-primary hover:underline focus-visible:focus-ring">{% translate "Privacy Policy" %}</a>
-            <a href="{% url 'core:terms' %}" class="hover:text-primary hover:underline focus-visible:focus-ring">{% translate "Terms and Conditions" %}</a>
-            <a href="{% url 'core:cookie_policy' %}" class="hover:text-primary hover:underline focus-visible:focus-ring">{% translate "Cookie Policy" %}</a>
-            <a href="{% url 'core:refund_policy' %}" class="hover:text-primary hover:underline focus-visible:focus-ring">{% translate "Refund Policy" %}</a>
-            <a href="mailto:contact@hamronepal.com" class="hover:text-primary hover:underline focus-visible:focus-ring">contact@hamronepal.com</a>
+    <div class="mx-auto max-w-7xl px-4 py-10 text-sm sm:px-6">
+        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+                <h2 class="font-semibold text-ink">{% translate "By province" %}</h2>
+                <ul class="mt-3 space-y-2 text-ink-muted">
+                    {% for province in footer_provinces %}
+                        <li>
+                            <a href="{% url 'tourism:destination_list' %}?province={{ province.province__code }}"
+                               class="hover:text-primary hover:underline focus-visible:focus-ring">
+                                {{ province.province__name }}
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div>
+                <h2 class="font-semibold text-ink">{% translate "By interest" %}</h2>
+                <ul class="mt-3 space-y-2 text-ink-muted">
+                    {% for entry in footer_interest_tags %}
+                        <li>
+                            <a href="{{ entry.url }}" class="hover:text-primary hover:underline focus-visible:focus-ring">
+                                {{ entry.tag.name }}
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div>
+                <h2 class="font-semibold text-ink">{% translate "Plan" %}</h2>
+                <ul class="mt-3 space-y-2 text-ink-muted">
+                    <li><a href="{% url 'tourism:itinerary_list' %}" class="hover:text-primary hover:underline focus-visible:focus-ring">{% translate "Itineraries" %}</a></li>
+                    <li><a href="{% url 'core:home' %}#permits" class="hover:text-primary hover:underline focus-visible:focus-ring">{% translate "Trek permits" %}</a></li>
+                    <li><a href="{% url 'tourism:guide_list' %}" class="hover:text-primary hover:underline focus-visible:focus-ring">{% translate "Guides" %}</a></li>
+                    <li><a href="{% url 'processes:process_list' %}" class="hover:text-primary hover:underline focus-visible:focus-ring">{% translate "Travel documents" %}</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h2 class="font-semibold text-ink">{% translate "Legal" %}</h2>
+                <ul class="mt-3 space-y-2 text-ink-muted">
+                    <li><a href="{% url 'core:privacy_policy' %}" class="hover:text-primary hover:underline focus-visible:focus-ring">{% translate "Privacy Policy" %}</a></li>
+                    <li><a href="{% url 'core:terms' %}" class="hover:text-primary hover:underline focus-visible:focus-ring">{% translate "Terms and Conditions" %}</a></li>
+                    <li><a href="{% url 'core:cookie_policy' %}" class="hover:text-primary hover:underline focus-visible:focus-ring">{% translate "Cookie Policy" %}</a></li>
+                    <li><a href="{% url 'core:refund_policy' %}" class="hover:text-primary hover:underline focus-visible:focus-ring">{% translate "Refund Policy" %}</a></li>
+                    <li><a href="mailto:contact@hamronepal.com" class="hover:text-primary hover:underline focus-visible:focus-ring">contact@hamronepal.com</a></li>
+                </ul>
+            </div>
         </div>
-        <p class="mt-4">&copy; {% now "Y" %} {% translate "HamroNepal. Not an official government service." %}</p>
+
+        <p class="mt-8 border-t border-border/60 pt-6 text-ink-muted">&copy; {% now "Y" %} {% translate "HamroNepal. Not an official government service." %}</p>
     </div>
 </footer>

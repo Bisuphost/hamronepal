@@ -24,4 +24,10 @@ urlpatterns = [
         views.trip_remove_destination_view,
         name="trip_remove_destination",
     ),
+    path("itineraries/", views.itinerary_list_view, name="itinerary_list"),
+    path("itineraries/<slug:slug>/", views.itinerary_detail_view, name="itinerary_detail"),
+    path("itineraries/<slug:slug>/use/", views.itinerary_use_view, name="itinerary_use"),
+    path("guides/", views.guide_list_view, name="guide_list"),
+    path("guides/<slug:slug>/", views.guide_detail_view, name="guide_detail"),
+    path("trek-permits/", views.trek_permits_partial_view, name="trek_permits_partial"),
 ]

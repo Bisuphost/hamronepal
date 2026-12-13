@@ -1,0 +1,40 @@
+{% load i18n %}
+{% if itineraries %}
+<section id="itineraries" class="relative left-1/2 w-screen -translate-x-1/2 mt-16 scroll-mt-24 border-t border-border bg-canvas py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <div class="flex items-end justify-between gap-4">
+            <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Ready-made itineraries" %}</h2>
+            <a href="{% url 'tourism:itinerary_list' %}" class="shrink-0 text-sm font-semibold text-primary hover:underline focus-visible:focus-ring">
+                {% translate "See all itineraries" %}
+            </a>
+        </div>
+        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {% for itinerary in itineraries %}
+            <div class="flex flex-col justify-between rounded-2xl border border-border bg-surface p-5">
+                <div>
+                    <a href="{% url 'tourism:itinerary_detail' slug=itinerary.slug %}" class="font-semibold text-ink hover:text-primary focus-visible:focus-ring">
+                        {{ itinerary.title }}
+                    </a>
+                    <p class="mt-1 text-sm text-ink-muted">
+                        {% blocktranslate count counter=itinerary.days %}{{ counter }} day{% plural %}{{ counter }} days{% endblocktranslate %}
+                        &middot; {{ itinerary.get_pace_display }}
+                    </p>
+                </div>
+                {% if request.user.is_authenticated %}
+                <form method="post" action="{% url 'tourism:itinerary_use' slug=itinerary.slug %}" class="mt-4">
+                    {% csrf_token %}
+                    {% translate "Use this route" as use_label %}
+                    {% include "components/ui/button.html" with type="submit" label=use_label tone="outline" size="sm" only %}
+                </form>
+                {% else %}
+                <a href="{% url 'accounts:login' %}?next={% url 'tourism:itinerary_detail' slug=itinerary.slug %}"
+                   class="mt-4 inline-block rounded-full border-2 border-border px-3.5 py-1.5 text-sm font-semibold text-ink hover:border-primary focus-visible:focus-ring">
+                    {% translate "Use this route" %}
+                </a>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}

@@ -1,36 +1,65 @@
 from django.test import TestCase
+from django.utils import timezone
 
 from apps.accounts.tests.factories import UserFactory
 from apps.processes import services
 from apps.processes.tests.factories import ProcessCategoryFactory, ProcessFactory, ProcessSourceFactory
 from apps.tasks.models import Task
+from apps.tourism.models import EmergencyNumber, Festival, Itinerary, TrekPermit, VisaFee
+from apps.tourism.tests.factories import DestinationFactory
 
 
 class HomeViewTests(TestCase):
-    def test_home_renders_with_no_processes_yet(self):
+    def test_home_renders(self):
         response = self.client.get("/en/")
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "start here")
+        self.assertContains(response, "Plan your Nepal trip without the guesswork")
 
-    def test_situation_tiles_show_honest_counts(self):
-        user = UserFactory()
-        business = ProcessCategoryFactory(name="Business", slug="business")
-        travel = ProcessCategoryFactory(name="Travel", slug="travel-documents")
-        for title in ["Register a company", "Get a PAN"]:
-            process = ProcessFactory(title=title, category=business)
-            ProcessSourceFactory(process=process)
-            services.publish_new_version(process, user)
-        process = ProcessFactory(title="Apply for a passport", category=travel)
-        ProcessSourceFactory(process=process)
-        services.publish_new_version(process, user)
+    def test_draft_only_sections_are_hidden(self):
+        TrekPermit.objects.create(
+            route="Everest Base Camp", slug="ebc", permit_names="TIMS", status="draft"
+        )
+        Festival.objects.create(name="Indra Jatra", start_date=timezone.localdate(), status="draft")
+        Itinerary.objects.create(title="Classic 7-day loop", slug="classic-7-day-loop", days=7, status="draft")
 
         response = self.client.get("/en/")
 
-        self.assertContains(response, "starting a business")
-        self.assertContains(response, "2 processes")
-        self.assertContains(response, "going abroad")
-        self.assertContains(response, "1 process")
-        self.assertContains(response, "Not covered yet")
+        self.assertNotContains(response, "Everest Base Camp")
+        self.assertNotContains(response, "Indra Jatra")
+        self.assertNotContains(response, "Classic 7-day loop")
+
+    def test_published_visa_fees_and_emergency_numbers_render(self):
+        VisaFee.objects.create(
+            duration_days=15,
+            fee_usd="30.00",
+            status="published",
+            source_url="https://ntb.gov.np/plan-your-trip/before-you-come/tourist-visa",
+            checked_on=timezone.localdate(),
+        )
+        EmergencyNumber.objects.create(
+            name="Tourist police",
+            number="1144",
+            status="published",
+            source_url="https://www.gov.uk/foreign-travel-advice/nepal/getting-help",
+            checked_on=timezone.localdate(),
+        )
+
+        response = self.client.get("/en/")
+
+        self.assertContains(response, "1144")
+        self.assertContains(response, "$30")
+
+    def test_where_to_go_section_hidden_with_no_published_destinations(self):
+        response = self.client.get("/en/")
+        self.assertNotContains(response, 'id="where-to-go"')
+
+    def test_where_to_go_section_shows_published_destinations(self):
+        DestinationFactory(title="Pokhara Valley")
+
+        response = self.client.get("/en/")
+
+        self.assertContains(response, 'id="where-to-go"')
+        self.assertContains(response, "Pokhara Valley")
 
     def test_situation_tile_with_results_leads_to_real_content(self):
         user = UserFactory()
@@ -43,65 +72,6 @@ class HomeViewTests(TestCase):
 
         list_response = self.client.get(tile_url)
         self.assertContains(list_response, "Register a company")
-
-    def test_coverage_line_reflects_real_published_count(self):
-        user = UserFactory()
-        process = ProcessFactory(title="A real process")
-        ProcessSourceFactory(process=process)
-        services.publish_new_version(process, user)
-
-        response = self.client.get("/en/")
-
-        self.assertContains(response, "1 process today")
-
-    def test_catalog_region_lists_published_processes(self):
-        user = UserFactory()
-        process = ProcessFactory(title="Register a company")
-        ProcessSourceFactory(process=process)
-        services.publish_new_version(process, user)
-
-        response = self.client.get("/en/")
-
-        self.assertContains(response, "Register a company")
-
-    def test_trust_block_shows_real_freshness_number(self):
-        user = UserFactory()
-        process = ProcessFactory(title="Register a company")
-        ProcessSourceFactory(process=process)
-        services.publish_new_version(process, user)
-
-        response = self.client.get("/en/")
-
-        self.assertContains(response, "checked against an official source")
-        self.assertContains(response, "0 days")
-
-    def test_trust_block_handles_no_sources_yet(self):
-        response = self.client.get("/en/")
-
-        self.assertContains(response, "No sources checked yet.")
-
-    def test_resume_strip_shows_for_user_with_active_progress(self):
-        user = UserFactory()
-        process = ProcessFactory(title="Register a company")
-        ProcessSourceFactory(process=process)
-        services.publish_new_version(process, user)
-        services.start_tracking(user, process, None)
-
-        self.client.force_login(user)
-        response = self.client.get("/en/")
-
-        self.assertContains(response, "Continue where you left off")
-        self.assertContains(response, "Register a company")
-        self.assertNotContains(response, "What makes this trustworthy")
-
-    def test_no_resume_strip_without_active_progress(self):
-        user = UserFactory()
-        self.client.force_login(user)
-
-        response = self.client.get("/en/")
-
-        self.assertNotContains(response, "Continue where you left off")
-        self.assertContains(response, "checked against an official source")
 
 
 class LegalPageViewTests(TestCase):

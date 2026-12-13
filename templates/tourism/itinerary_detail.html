@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<h1 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{{ itinerary.title }}</h1>
+<p class="mt-2 text-ink-muted">
+    {% blocktranslate count counter=itinerary.days %}{{ counter }} day{% plural %}{{ counter }} days{% endblocktranslate %}
+    &middot; {{ itinerary.get_pace_display }}
+</p>
+{% if itinerary.summary %}<p class="mt-3 max-w-xl text-ink-muted">{{ itinerary.summary }}</p>{% endif %}
+{% include "components/ui/source_receipt.html" with source_url=itinerary.source_url checked_on=itinerary.checked_on extra_class="mt-3" only %}
+
+<ol class="mt-6 space-y-3">
+    {% for stop in stops %}
+    <li class="flex items-start gap-4 rounded-2xl border border-border bg-surface p-4">
+        <span class="shrink-0 rounded-full bg-primary-subtle px-3 py-1 text-sm font-semibold text-primary">
+            {% if stop.day_start == stop.day_end %}
+                {% blocktranslate with day=stop.day_start %}Day {{ day }}{% endblocktranslate %}
+            {% else %}
+                {% blocktranslate with start=stop.day_start end=stop.day_end %}Days {{ start }}-{{ end }}{% endblocktranslate %}
+            {% endif %}
+        </span>
+        <a href="{% url 'tourism:destination_detail' slug=stop.destination.slug %}" class="font-medium text-ink hover:text-primary focus-visible:focus-ring">
+            {{ stop.destination.title }}
+        </a>
+    </li>
+    {% endfor %}
+</ol>
+
+{% if request.user.is_authenticated %}
+<form method="post" action="{% url 'tourism:itinerary_use' slug=itinerary.slug %}" class="mt-6">
+    {% csrf_token %}
+    {% translate "Use this route" as use_label %}
+    {% include "components/ui/button.html" with type="submit" label=use_label only %}
+</form>
+{% else %}
+<a href="{% url 'accounts:login' %}?next={% url 'tourism:itinerary_detail' slug=itinerary.slug %}"
+   class="mt-6 inline-block rounded-full border-2 border-border bg-surface px-4 py-2 font-semibold text-ink shadow-sm hover:border-primary focus-visible:focus-ring">
+    {% translate "Log in to use this route" %}
+</a>
+{% endif %}
+{% endblock %}

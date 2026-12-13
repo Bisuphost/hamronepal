@@ -10,3 +10,13 @@ def build_tourist_destination_json_ld(destination, image_url=None):
     if image_url:
         data["image"] = image_url
     return data
+
+
+def build_guide_article_json_ld(guide):
+    return {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": guide.title,
+        "dateModified": guide.updated_at,
+        "author": {"@type": "Person", "name": guide.author.get_full_name() or guide.author.email},
+    }

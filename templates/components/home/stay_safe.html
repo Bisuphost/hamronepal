@@ -1,0 +1,17 @@
+{% load i18n %}
+{% if emergency_numbers %}
+<section id="stay-safe" class="relative left-1/2 w-screen -translate-x-1/2 mt-16 scroll-mt-24 border-t border-border bg-primary-subtle py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Stay safe" %}</h2>
+        <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {% for number in emergency_numbers %}
+            <a href="tel:{{ number.number }}" class="flex min-h-[44px] flex-col items-center gap-1 rounded-2xl border border-border bg-surface p-4 text-center transition hover:border-accent/40 focus-visible:focus-ring">
+                {% include "components/icons/shield-check.html" with extra_class="h-5 w-5 text-accent" only %}
+                <span class="text-sm font-semibold text-ink">{{ number.name }}</span>
+                <span class="text-lg font-bold text-accent">{{ number.number }}</span>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}

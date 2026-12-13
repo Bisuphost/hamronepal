@@ -1,0 +1,16 @@
+{% load i18n %}
+{% if featured_destinations %}
+<section id="where-to-go" class="mt-16 scroll-mt-24">
+    <div class="flex items-end justify-between gap-4">
+        <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Where to go" %}</h2>
+        <a href="{% url 'tourism:destination_list' %}" class="shrink-0 text-sm font-semibold text-primary hover:underline focus-visible:focus-ring">
+            {% translate "See all destinations" %}
+        </a>
+    </div>
+    <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {% for destination in featured_destinations %}
+            {% include "components/tourism/destination_card.html" with destination=destination %}
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
