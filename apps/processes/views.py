@@ -74,8 +74,8 @@ def process_list_view(request):
             "saved_process_ids": dashboard_services.get_saved_process_ids(request.user),
             "page_title": _("Browse government processes in Nepal"),
             "meta_description": _(
-                "Every government process on HamroNepal, with real steps, fees, and an "
-                "official source cited for each one."
+                "Every government process in Nepal on HamroNepal, with real steps, fees, "
+                "documents, and an official source cited for each one."
             ),
         },
     )

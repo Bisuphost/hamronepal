@@ -17,6 +17,12 @@ DEBUG = env.bool("DEBUG")
 
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=[])
 
+# Canonical absolute origin (scheme + host, no trailing slash), for the rare
+# place that needs an absolute URL with no request available (e.g. robots.txt).
+# Everywhere else prefers request.build_absolute_uri(), which already reflects
+# the real scheme/host.
+SITE_URL = env("SITE_URL", default="http://localhost:8000").rstrip("/")
+
 
 INSTALLED_APPS = [
     "modeltranslation",

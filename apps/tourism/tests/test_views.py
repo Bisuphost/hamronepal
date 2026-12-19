@@ -1,7 +1,7 @@
 from django.test import TestCase
 
 from apps.accounts.tests.factories import UserFactory
-from apps.tourism.models import Itinerary, SavedPlace, Trip, TrekPermit, TrekPermitFee, TripDestination
+from apps.tourism.models import Guide, Itinerary, SavedPlace, Trip, TrekPermit, TrekPermitFee, TripDestination
 
 from .factories import DestinationFactory
 
@@ -20,6 +20,21 @@ class PublicBrowsingTests(TestCase):
         response = self.client.get("/en/tourism/destinations/")
         self.assertContains(response, "Pokhara")
 
+    def test_destination_list_is_indexed_without_filters(self):
+        response = self.client.get("/en/tourism/destinations/")
+        self.assertContains(response, '<meta name="robots" content="index, follow">')
+
+    def test_destination_list_is_noindexed_with_any_filter_param(self):
+        for params in (
+            {"category": "heritage"},
+            {"season": "autumn"},
+            {"interest": "unesco"},
+            {"province": "p3"},
+            {"month": "4"},
+        ):
+            response = self.client.get("/en/tourism/destinations/", params)
+            self.assertContains(response, '<meta name="robots" content="noindex, follow">', msg_prefix=str(params))
+
     def test_destination_detail_is_public(self):
         destination = DestinationFactory(title="Lumbini")
         response = self.client.get(f"/en/tourism/destinations/{destination.slug}/")
@@ -35,7 +50,7 @@ class PublicBrowsingTests(TestCase):
     def test_untranslated_destination_is_noindexed_on_nepali_page(self):
         destination = DestinationFactory(title="Lumbini")
         response = self.client.get(f"/np/tourism/destinations/{destination.slug}/")
-        self.assertContains(response, '<meta name="robots" content="noindex, nofollow">')
+        self.assertContains(response, '<meta name="robots" content="noindex, follow">')
 
     def test_untranslated_destination_is_indexed_on_english_page(self):
         destination = DestinationFactory(title="Lumbini")
@@ -112,6 +127,10 @@ class TripListViewTests(TestCase):
         response = self.client.get("/en/tourism/trips/")
 
         self.assertNotContains(response, "Someone else's trip")
+
+    def test_is_noindexed_and_nofollowed(self):
+        response = self.client.get("/en/tourism/trips/")
+        self.assertContains(response, '<meta name="robots" content="noindex, nofollow">')
 
 
 class TripCreateViewTests(TestCase):
@@ -211,7 +230,7 @@ class ItineraryVisibilityTests(TestCase):
 
     def test_empty_itinerary_list_is_noindexed(self):
         response = self.client.get("/en/tourism/itineraries/")
-        self.assertContains(response, '<meta name="robots" content="noindex, nofollow">')
+        self.assertContains(response, '<meta name="robots" content="noindex, follow">')
 
     def test_itinerary_list_is_indexed_once_one_is_published(self):
         Itinerary.objects.create(
@@ -224,6 +243,24 @@ class ItineraryVisibilityTests(TestCase):
         )
         response = self.client.get("/en/tourism/itineraries/")
         self.assertNotContains(response, '<meta name="robots" content="noindex, nofollow">')
+
+
+class GuideVisibilityTests(TestCase):
+    def test_empty_guide_list_is_noindexed(self):
+        response = self.client.get("/en/tourism/guides/")
+        self.assertContains(response, '<meta name="robots" content="noindex, follow">')
+
+    def test_guide_list_is_indexed_once_one_is_published(self):
+        Guide.objects.create(
+            title="A guide",
+            slug="a-guide",
+            author=UserFactory(),
+            status=Guide.Status.PUBLISHED,
+            source_url="https://example.com",
+            checked_on="2026-01-01",
+        )
+        response = self.client.get("/en/tourism/guides/")
+        self.assertNotContains(response, '<meta name="robots" content="noindex">')
 
 
 class MonthDestinationsPartialViewTests(TestCase):
@@ -308,7 +345,7 @@ class PermitCalculatorViewTests(TestCase):
         self.assertNotContains(clean, '<meta name="robots" content="noindex, nofollow">')
 
         with_params = self.client.get("/en/tools/trek-permit-calculator/", {"region": "everest-base-camp"})
-        self.assertContains(with_params, '<meta name="robots" content="noindex, nofollow">')
+        self.assertContains(with_params, '<meta name="robots" content="noindex, follow">')
 
     def test_htmx_request_returns_only_the_results_fragment(self):
         response = self.client.get(

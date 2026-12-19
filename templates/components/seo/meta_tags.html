@@ -9,8 +9,10 @@
 {% if hreflang_alternates %}
 <link rel="alternate" hreflang="x-default" href="{{ hreflang_alternates.en }}">
 {% endif %}
-{% if noindex %}
+{% if noindex and nofollow %}
 <meta name="robots" content="noindex, nofollow">
+{% elif noindex %}
+<meta name="robots" content="noindex, follow">
 {% else %}
 <meta name="robots" content="index, follow">
 {% endif %}

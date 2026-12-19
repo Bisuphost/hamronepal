@@ -55,6 +55,34 @@ def build_web_application_json_ld(name, url, description):
     }
 
 
+def build_webpage_json_ld(name, description, url, date_modified=None):
+    data = {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": str(name),
+        "description": str(description),
+        "url": url,
+    }
+    if date_modified:
+        data["dateModified"] = date_modified.isoformat() if hasattr(date_modified, "isoformat") else date_modified
+    return data
+
+
+def build_faq_json_ld(qa_pairs):
+    return {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": str(question),
+                "acceptedAnswer": {"@type": "Answer", "text": str(answer)},
+            }
+            for question, answer in qa_pairs
+        ],
+    }
+
+
 def build_breadcrumb_json_ld(items):
     return {
         "@context": "https://schema.org",

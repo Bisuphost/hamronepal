@@ -7,13 +7,13 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_POST
 
-from apps.core.seo import build_breadcrumb_json_ld, to_json_ld_script
+from apps.core.seo import build_breadcrumb_json_ld, build_webpage_json_ld, to_json_ld_script
 from apps.core.translation_audit import noindex_for_untranslated
 from apps.processes.models import Process
 
 from . import permit_cost, services
 from .forms import TripForm
-from .models import Destination, DestinationCategory, Guide, Itinerary, Trip, TripDestination
+from .models import Destination, DestinationCategory, Guide, Itinerary, Trip, TrekPermitFee, TripDestination
 from .seo import build_guide_article_json_ld, build_permit_calculator_json_ld, build_tourist_destination_json_ld
 
 
@@ -48,10 +48,10 @@ def destination_list_view(request):
             "saved_destination_ids": services.get_saved_destination_ids(request.user),
             "page_title": _("Nepal travel destinations"),
             "meta_description": _(
-                "Real, verified travel destinations across Nepal, from heritage cities to "
-                "national parks and Himalayan trekking regions."
+                "Real, verified travel destinations across Nepal, from heritage cities and "
+                "national parks to Himalayan treks, each with a checked source and date."
             ),
-            "noindex": bool(query),
+            "noindex": bool(query or category_slug or season or interest_slug or province_code or month),
         },
     )
 
@@ -135,7 +135,11 @@ def saved_places_view(request):
 
 def trip_list_view(request):
     trips = services.get_user_trips(request.user) if request.user.is_authenticated else []
-    return render(request, "tourism/trip_list.html", {"trips": trips, "trip_form": TripForm()})
+    return render(
+        request,
+        "tourism/trip_list.html",
+        {"trips": trips, "trip_form": TripForm(), "noindex": True, "nofollow": True},
+    )
 
 
 @login_required
@@ -220,7 +224,10 @@ def itinerary_list_view(request):
         {
             "itineraries": itineraries,
             "page_title": _("Ready-made Nepal itineraries"),
-            "meta_description": _("Day-by-day Nepal itineraries you can copy straight into your own trip plan."),
+            "meta_description": _(
+                "Day-by-day Nepal itineraries you can copy straight into your own trip plan, "
+                "with real routes, durations, and a checked source for every stop."
+            ),
             "noindex": not services.get_published_itineraries().exists(),
         },
     )
@@ -263,13 +270,18 @@ def itinerary_use_view(request, slug):
 
 
 def guide_list_view(request):
+    guides = services.get_published_guides()
     return render(
         request,
         "tourism/guide_list.html",
         {
-            "guides": services.get_published_guides(),
+            "guides": guides,
             "page_title": _("Nepal travel guides"),
-            "meta_description": _("Practical guides for planning a trip to Nepal."),
+            "meta_description": _(
+                "Practical, locally checked guides for planning a trip to Nepal, covering "
+                "permits, costs, and what to expect on the ground."
+            ),
+            "noindex": not guides.exists(),
         },
     )
 
@@ -376,7 +388,8 @@ def permit_calculator_view(request):
             ),
             "page_title": _("Trek Permit & Cost Calculator | HamroNepal"),
             "meta_description": _(
-                "Estimate Nepal trek permit costs for your group, with every fee checked against its source."
+                "Estimate Nepal trek permit costs for your group, with every fee checked "
+                "against its source and date, no guesswork or hidden charges."
             ),
             "noindex": bool(request.GET),
         }
@@ -385,12 +398,31 @@ def permit_calculator_view(request):
 
 
 def trek_permit_list_view(request):
+    page_title = _("Nepal trek permits at a glance")
+    meta_description = _(
+        "Trek permit routes and fees for Nepal, each checked against its official "
+        "source, so you know the real cost before you go."
+    )
+    latest_checked_on = (
+        TrekPermitFee.objects.filter(status=TrekPermitFee.Status.PUBLISHED)
+        .order_by("-checked_on")
+        .values_list("checked_on", flat=True)
+        .first()
+    )
     return render(
         request,
         "tourism/trek_permit_list.html",
         {
             "trek_permits": services.get_published_trek_permits(),
-            "page_title": _("Nepal trek permits at a glance"),
-            "meta_description": _("Trek permit routes and fees for Nepal, each checked against its source."),
+            "page_title": page_title,
+            "meta_description": meta_description,
+            "webpage_json_ld": to_json_ld_script(
+                build_webpage_json_ld(
+                    name=page_title,
+                    description=meta_description,
+                    url=request.build_absolute_uri(request.path),
+                    date_modified=latest_checked_on,
+                )
+            ),
         },
     )

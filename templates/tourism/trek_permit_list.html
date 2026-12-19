@@ -4,6 +4,7 @@
 {% block title %}{{ page_title }}{% endblock %}
 
 {% block content %}
+<script type="application/ld+json">{{ webpage_json_ld }}</script>
 <div class="flex flex-wrap items-end justify-between gap-4">
     <div>
         <h1 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Trek permits at a glance" %}</h1>

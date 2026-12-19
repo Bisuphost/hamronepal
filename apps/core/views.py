@@ -1,6 +1,7 @@
 import datetime as dt
 from decimal import Decimal, InvalidOperation
 
+from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse
 from django.shortcuts import redirect, render
@@ -11,7 +12,12 @@ from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_GET
 
 from apps.core import currency, date_convert, fenegosida_client, metal_rates, nrb_client
-from apps.core.seo import build_web_application_json_ld, build_website_json_ld, to_json_ld_script
+from apps.core.seo import (
+    build_faq_json_ld,
+    build_web_application_json_ld,
+    build_website_json_ld,
+    to_json_ld_script,
+)
 from apps.dashboard import services as dashboard_services
 from apps.dashboard.forms import UserDocumentForm
 from apps.tasks.forms import TaskForm
@@ -50,10 +56,10 @@ def home_view(request):
             "destination_count": tourism_services.get_published_destination_count(),
             "trust_sources": tourism_services.get_trust_sources(),
             "feature_band": tourism_services.get_active_feature_band(),
-            "page_title": _("Nepal Travel Guide: Places, Permits and Itineraries | HamroNepal"),
+            "page_title": _("Nepal Travel Guide: Plan Trips & Permits | HamroNepal"),
             "meta_description": _(
-                "Plan a trip to Nepal with real destinations, visa fees, trek permits, festival "
-                "dates and ready-made itineraries - every fact cited to its source and checked date."
+                "Plan a trip to Nepal with real destinations, visa fees, trek permits and "
+                "ready-made itineraries, every fact cited to its source and checked date."
             ),
         },
     )
@@ -65,10 +71,18 @@ def bare_tourism_redirect_view(request):
 
 @require_GET
 def robots_txt_view(request):
-    sitemap_url = request.build_absolute_uri(reverse("sitemap"))
+    sitemap_url = f"{settings.SITE_URL}{reverse('sitemap')}"
     lines = [
         "User-agent: *",
         "Disallow: /admin/",
+        "Disallow: /__debug__/",
+        "Disallow: /*/accounts/",
+        "Disallow: /*/dashboard/",
+        "Disallow: /*/wallet/",
+        "Disallow: /*/tasks/",
+        "Disallow: /*/license/",
+        "Disallow: /*/tourism/saved/",
+        "Disallow: /*?",
         "",
         f"Sitemap: {sitemap_url}",
     ]
@@ -211,7 +225,10 @@ def tools_hub_view(request):
             "tools": available_tools,
             "helpful_links": helpful_links,
             "page_title": _("Tools | HamroNepal"),
-            "meta_description": _("Free tools for planning a trip to Nepal: permit costs, date conversion, and more."),
+            "meta_description": _(
+                "Free tools for planning your Nepal trip: trek permit costs, BS/AD date "
+                "conversion, currency rates and live gold and silver prices."
+            ),
         },
     )
 
@@ -302,8 +319,48 @@ def date_converter_view(request):
             ),
             "page_title": _("BS to AD Date Converter | HamroNepal"),
             "meta_description": _(
-                "Convert any date between the Nepali Bikram Sambat calendar and the Gregorian "
-                "calendar, in both directions."
+                "Convert any date between the Nepali Bikram Sambat (BS) calendar and the "
+                "Gregorian (AD) calendar, instantly and in both directions, free."
+            ),
+            "faq_json_ld": to_json_ld_script(
+                build_faq_json_ld(
+                    [
+                        (
+                            _("What is Bikram Sambat (BS)?"),
+                            _(
+                                "Bikram Sambat is Nepal's official calendar, used for government "
+                                "records, holidays and most everyday dates within Nepal."
+                            ),
+                        ),
+                        (
+                            _("How far ahead is BS from AD?"),
+                            _(
+                                "BS is currently 56 or 57 years ahead of AD. The gap changes by "
+                                "one year in mid-April, since the BS new year falls then rather "
+                                "than on January 1."
+                            ),
+                        ),
+                        (
+                            _("Why do Nepali month lengths vary?"),
+                            _(
+                                "Unlike the Gregorian calendar's fixed month lengths, each BS "
+                                "month's length (29 to 32 days) is set individually so the "
+                                "calendar stays aligned with the solar year, and can differ from "
+                                "one year to the next."
+                            ),
+                        ),
+                        (
+                            _("Which years does this converter support?"),
+                            _("BS %(min_year)s to %(max_year)s (AD %(min_date)s to %(max_date)s).")
+                            % {
+                                "min_year": date_convert.MIN_BS_YEAR,
+                                "max_year": date_convert.MAX_BS_YEAR,
+                                "min_date": date_convert.MIN_AD_DATE.isoformat(),
+                                "max_date": date_convert.MAX_AD_DATE.isoformat(),
+                            },
+                        ),
+                    ]
+                )
             ),
             "noindex": bool(request.GET),
         }
@@ -396,12 +453,14 @@ def currency_converter_view(request, cur=None):
     if forced_iso3:
         page_title = _("%(iso3)s to NPR currency converter | HamroNepal") % {"iso3": forced_iso3}
         meta_description = _(
-            "Convert %(iso3)s to Nepali Rupees at the official Nepal Rastra Bank rate, updated daily."
+            "Convert %(iso3)s to Nepali Rupees (NPR) at the official Nepal Rastra Bank "
+            "exchange rate, updated daily, free and with no sign-up."
         ) % {"iso3": forced_iso3}
     else:
         page_title = _("NPR Currency Converter | HamroNepal")
         meta_description = _(
-            "Convert foreign currency to and from Nepali Rupees at the official Nepal Rastra Bank rate."
+            "Convert foreign currency to and from Nepali Rupees at the official Nepal Rastra "
+            "Bank exchange rate, updated daily, covering 22 currencies."
         )
 
     context.update(

@@ -186,7 +186,7 @@ class ProcessDetailViewTests(TestCase):
 
     def test_untranslated_process_is_noindexed_on_nepali_page(self):
         response = self.client.get(f"/np/processes/{self.process.slug}/")
-        self.assertContains(response, '<meta name="robots" content="noindex, nofollow">')
+        self.assertContains(response, '<meta name="robots" content="noindex, follow">')
 
     def test_untranslated_process_is_indexed_on_english_page(self):
         response = self.client.get(f"/en/processes/{self.process.slug}/")

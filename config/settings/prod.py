@@ -6,6 +6,7 @@ from .base import env
 DEBUG = False
 
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS")
+SITE_URL = env("SITE_URL").rstrip("/")
 
 # Redis isn't available on this host's cPanel account, so fall back to an
 # in-process local-memory cache. Not shared across worker processes, but
