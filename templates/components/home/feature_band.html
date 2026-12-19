@@ -1,0 +1,18 @@
+{% load i18n images %}
+{% if feature_band %}
+<section class="relative left-1/2 mt-12 w-screen -translate-x-1/2 overflow-hidden lg:mt-[72px]">
+    <div class="relative aspect-[21/9] w-full sm:aspect-[3/1]">
+        {% responsive_image feature_band.image alt=feature_band.image_alt|default:feature_band.headline sizes="100vw" css_class="absolute inset-0 h-full w-full object-cover" %}
+        <div class="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/30 to-transparent"></div>
+        <div class="absolute inset-0 flex flex-col items-center justify-center gap-4 px-4 text-center">
+            <h2 class="max-w-xl text-balance text-2xl font-bold text-white sm:text-3xl">{{ feature_band.headline }}</h2>
+            {% if feature_band.button_label and feature_band.button_url %}
+            <a href="{{ feature_band.button_url }}"
+               class="inline-flex min-h-[44px] items-center rounded-full bg-primary-solid px-6 py-3 font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-primary-solid-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                {{ feature_band.button_label }}
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endif %}

@@ -43,6 +43,8 @@
         </span>
         {% endif %}
         {% if process.total_fee_note %}<span>{% translate "Fees" %}: {{ process.total_fee_note }}</span>{% endif %}
+        {% if steps %}<span>{% blocktranslate count counter=steps|length %}{{ counter }} step{% plural %}{{ counter }} steps{% endblocktranslate %}</span>{% endif %}
+        {% if requirements %}<span>{% blocktranslate count counter=requirements|length %}{{ counter }} document{% plural %}{{ counter }} documents{% endblocktranslate %}</span>{% endif %}
     </div>
 
     {% if process.eligibility %}

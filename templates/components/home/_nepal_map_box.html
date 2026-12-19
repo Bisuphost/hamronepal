@@ -1,0 +1,50 @@
+{% load i18n %}
+<div class="overflow-hidden rounded-3xl border border-border bg-primary-subtle p-4 sm:p-6">
+    <svg viewBox="{{ nepal_map_viewbox }}" class="block h-auto w-full">
+        <title>{% translate "Map of Nepal by province" %}</title>
+        {% comment %}
+        Fills first, then every label in its own pass on top: dissolved province polygons can
+        micro-overlap a neighbour at a shared border, and a later province's opaque fill would
+        otherwise paint over an earlier province's label if both were drawn fill-then-text.
+        {% endcomment %}
+        {% for province in province_boundaries %}
+        <g class="group cursor-pointer outline-none" tabindex="0" role="img" aria-label="{{ province.name }}">
+            <path d="{{ province.d }}" style="fill: {{ province.tint }};"
+                  class="stroke-white transition-[filter] duration-150 [stroke-width:1.5px] group-hover:brightness-90 group-focus-visible:brightness-90"></path>
+        </g>
+        {% endfor %}
+        <path d="{{ district_boundaries_path }}" class="pointer-events-none fill-none stroke-ink/25" stroke-width="0.5"></path>
+        <path d="{{ nepal_map_path }}" class="pointer-events-none fill-none stroke-primary" stroke-width="1.5"></path>
+        {% for province in province_boundaries %}
+        <text text-anchor="middle"
+              class="pointer-events-none hidden select-none fill-ink text-[11px] font-semibold sm:inline"
+              paint-order="stroke" stroke="white" stroke-width="3">
+            {% for line in province.label_lines %}
+            <tspan x="{{ province.cx }}" y="{{ province.cy }}" {% if not forloop.first %}dy="11"{% endif %}>{{ line }}</tspan>
+            {% endfor %}
+        </text>
+        {% endfor %}
+    </svg>
+</div>
+<div class="pointer-events-none absolute inset-4 sm:inset-6" data-nepal-map>
+    {% for pin in map_pins %}
+    <div class="pointer-events-none absolute" style="left: {{ pin.x_pct }}%; top: {{ pin.y_pct }}%;">
+        <a href="{{ pin.url }}"
+           aria-label="{{ pin.title }}"
+           aria-haspopup="true"
+           aria-expanded="false"
+           data-map-pin
+           class="group pointer-events-auto absolute left-0 top-0 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full focus-visible:focus-ring">
+            <span class="h-3 w-3 rounded-full border-2 border-white bg-accent shadow transition group-hover:scale-125 group-focus-visible:scale-125"></span>
+        </a>
+        <div class="pointer-events-auto absolute bottom-full left-1/2 z-20 mb-3 w-44 -translate-x-1/2 rounded-xl border border-border bg-surface p-3 text-left shadow-lg" data-map-popover hidden>
+            <p class="text-sm font-semibold text-ink">{{ pin.title }}</p>
+            {% if pin.best_season_label %}<p class="mt-0.5 text-[13px] text-ink-muted">{{ pin.best_season_label }}</p>{% endif %}
+            <a href="{{ pin.url }}" class="mt-2 inline-flex items-center gap-1 text-[13px] font-semibold text-primary hover:underline">
+                {% translate "Open" %}
+                <span aria-hidden="true">&rarr;</span>
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+</div>

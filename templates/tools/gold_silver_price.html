@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% load i18n date_convert_tags %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<script type="application/ld+json">{{ webapp_json_ld }}</script>
+
+{% translate "Gold & Silver Price in Nepal" as gs_title %}
+{% translate "Today's FENEGOSIDA hallmark gold and fine silver rates, with a 7-day trend and a weight calculator." as gs_subtitle %}
+{% include "components/tools/_header_band.html" with title=gs_title subtitle=gs_subtitle crumb_label=gs_title only %}
+
+<div class="relative z-20 -mt-6 sm:-mt-10">
+    {% if stale %}
+    <p class="mb-4 flex items-start gap-2 rounded-xl bg-warning/10 p-4 text-sm font-medium text-warning">
+        {% include "components/icons/shield-warning.html" with extra_class="mt-0.5 h-5 w-5 shrink-0" only %}
+        {% blocktranslate with date=latest_date %}The latest stored rate is from {{ date }}, more than 3 days ago. Prices may have changed since.{% endblocktranslate %}
+    </p>
+    {% endif %}
+
+    <div class="grid gap-5 sm:grid-cols-2">
+        {% translate "Gold (hallmark)" as gold_label %}
+        {% translate "Gold price over the last 7 days" as gold_chart_label %}
+        {% include "components/tools/_gold_silver_price_card.html" with metal_label=gold_label rate=gold change=gold_change icon_template="components/icons/medal.html" icon_class="bg-warning/10 text-warning" chart_label=gold_chart_label chart_points=gold_sparkline chart_history=gold_history stroke_class="text-warning" %}
+
+        {% translate "Silver (fine)" as silver_label %}
+        {% translate "Silver price over the last 7 days" as silver_chart_label %}
+        {% include "components/tools/_gold_silver_price_card.html" with metal_label=silver_label rate=silver change=silver_change icon_template="components/icons/medal.html" icon_class="bg-border/60 text-ink-muted" chart_label=silver_chart_label chart_points=silver_sparkline chart_history=silver_history stroke_class="text-ink-muted" %}
+    </div>
+
+    <p class="mt-4 text-xs text-ink-muted">
+        {% translate "Rates are set daily by FENEGOSIDA and exclude making charges and taxes. Local jewellers may quote slightly differently." %}
+    </p>
+
+    <div class="mt-10 grid gap-6 lg:grid-cols-[1fr_1.1fr] lg:items-start">
+        <div class="rounded-2xl border border-border bg-surface p-5 shadow-lg sm:p-6">
+            <h2 class="font-semibold text-ink">{% translate "Calculate the value of your gold or silver" %}</h2>
+            <form method="get" id="gold-silver-calculator-form"
+                  hx-get="{{ request.path }}"
+                  hx-target="#gold-silver-calculator-result"
+                  hx-swap="outerHTML"
+                  hx-trigger="input changed delay:400ms from:#gold-silver-weight, change"
+                  hx-push-url="true"
+                  class="mt-4 space-y-4">
+                <div>
+                    <label for="gold-silver-metal" class="mb-1 block text-sm font-semibold text-ink">{% translate "Metal" %}</label>
+                    <div class="relative">
+                        <select id="gold-silver-metal" name="metal"
+                                class="h-12 w-full appearance-none rounded-xl border border-outline bg-surface px-4 pr-10 text-base focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+                            <option value="gold" {% if metal == "gold" %}selected{% endif %}>{% translate "Gold" %}</option>
+                            <option value="silver" {% if metal == "silver" %}selected{% endif %}>{% translate "Silver" %}</option>
+                        </select>
+                        {% include "components/icons/caret-left.html" with extra_class="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 -rotate-90 text-ink-muted" only %}
+                    </div>
+                </div>
+
+                <div>
+                    <label for="gold-silver-weight" class="mb-1 block text-sm font-semibold text-ink">{% translate "Weight" %}</label>
+                    <input type="number" id="gold-silver-weight" name="weight" min="0" step="0.01" inputmode="decimal"
+                           value="{{ weight }}"
+                           class="h-12 w-full rounded-xl border border-outline bg-surface px-4 text-base focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+                </div>
+
+                <div>
+                    <label for="gold-silver-unit" class="mb-1 block text-sm font-semibold text-ink">{% translate "Unit" %}</label>
+                    <div class="relative">
+                        <select id="gold-silver-unit" name="unit"
+                                class="h-12 w-full appearance-none rounded-xl border border-outline bg-surface px-4 pr-10 text-base focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+                            <option value="tola" {% if unit == "tola" %}selected{% endif %}>{% translate "Tola" %}</option>
+                            <option value="gram" {% if unit == "gram" %}selected{% endif %}>{% translate "Gram" %}</option>
+                            <option value="10g" {% if unit == "10g" %}selected{% endif %}>{% translate "10 grams" %}</option>
+                        </select>
+                        {% include "components/icons/caret-left.html" with extra_class="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 -rotate-90 text-ink-muted" only %}
+                    </div>
+                </div>
+
+                {% translate "Calculate" as calculate_label %}
+                {% include "components/ui/button.html" with type="submit" label=calculate_label size="lg" extra_class="w-full" only %}
+            </form>
+        </div>
+
+        <div class="lg:sticky lg:top-24">
+            {% include "components/tools/_gold_silver_calculator_result.html" %}
+        </div>
+    </div>
+
+    <div class="mt-10 max-w-2xl">
+        <h2 class="font-semibold text-ink">{% translate "A few facts" %}</h2>
+        <dl class="mt-4 space-y-4 text-sm">
+            <div>
+                <dt class="font-semibold text-ink">{% translate "Who sets the gold and silver rate in Nepal?" %}</dt>
+                <dd class="mt-1 text-ink-muted">
+                    {% translate "FENEGOSIDA, the Federation of Nepal Gold and Silver Dealers' Association, publishes the daily hallmark gold and fine silver rate that jewellers across Nepal follow." %}
+                </dd>
+            </div>
+            <div>
+                <dt class="font-semibold text-ink">{% translate "What is a tola?" %}</dt>
+                <dd class="mt-1 text-ink-muted">
+                    {% blocktranslate %}A tola is a traditional South Asian unit of weight, about 11.66 grams, still the standard unit gold and silver are priced and sold in across Nepal.{% endblocktranslate %}
+                </dd>
+            </div>
+            <div>
+                <dt class="font-semibold text-ink">{% translate "How often does the rate change?" %}</dt>
+                <dd class="mt-1 text-ink-muted">
+                    {% translate "FENEGOSIDA can revise the rate more than once a day; this page checks for a new rate automatically whenever it's more than a few hours old." %}
+                </dd>
+            </div>
+        </dl>
+    </div>
+</div>
+{% endblock %}

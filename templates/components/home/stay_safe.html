@@ -1,19 +1,11 @@
 {% load i18n %}
 {% if emergency_numbers %}
-<section id="stay-safe" class="relative left-1/2 w-screen -translate-x-1/2 mt-16 scroll-mt-24 border-t border-border bg-primary-subtle py-16">
+<section id="stay-safe" class="relative left-1/2 w-screen -translate-x-1/2 scroll-mt-24 border-t border-border bg-primary-subtle py-12 lg:py-[72px]">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-        <div class="flex items-center gap-3">
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-white">
-                {% include "components/icons/shield-check.html" with extra_class="h-5 w-5" only %}
-            </span>
-            <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Stay safe" %}</h2>
-        </div>
+        <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Stay safe" %}</h2>
         <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {% for number in emergency_numbers %}
-            <a href="tel:{{ number.number }}" class="flex min-h-[44px] flex-col items-center gap-2 rounded-2xl border border-border bg-surface p-4 text-center transition hover:-translate-y-0.5 hover:shadow-md focus-visible:focus-ring">
-                <span class="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-white">
-                    {% include "components/icons/shield-check.html" with extra_class="h-5 w-5" only %}
-                </span>
+            <a href="tel:{{ number.number }}" class="flex min-h-[56px] flex-col items-center justify-center gap-2 rounded-2xl border border-border bg-surface p-4 text-center transition hover:-translate-y-0.5 hover:shadow-md focus-visible:focus-ring">
                 <span class="text-sm font-semibold text-ink">{{ number.name }}</span>
                 <span class="text-lg font-bold text-accent">{{ number.number }}</span>
             </a>

@@ -6,8 +6,11 @@
 
 <div class="relative -mx-4 -mt-8 overflow-hidden rounded-b-3xl {% if not destination.image %}{{ tint }}{% endif %} px-4 pb-10 pt-10 text-white sm:-mx-6 sm:px-6 sm:pb-14 sm:pt-14">
     {% if destination.image %}
-    {% responsive_image destination.image alt=destination.title sizes="100vw" css_class="absolute inset-0 h-full w-full object-cover" eager=True %}
+    {% responsive_image destination.image alt=destination.image_alt|default:destination.title sizes="100vw" css_class="absolute inset-0 h-full w-full object-cover" eager=True %}
     <div class="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/20 to-transparent"></div>
+    {% if destination.image_credit %}
+    <span class="absolute bottom-2 right-3 z-10 text-xs text-white/70">{{ destination.image_credit }}</span>
+    {% endif %}
     {% endif %}
     <div class="relative mx-auto flex max-w-4xl items-start justify-between gap-4">
         <div>
@@ -15,19 +18,47 @@
             <h1 class="mt-1 text-3xl font-bold text-balance sm:text-4xl">{{ destination.title }}</h1>
             {% if destination.summary %}<p class="mt-3 max-w-xl text-pretty text-white/85">{{ destination.summary }}</p>{% endif %}
         </div>
-        {% if request.user.is_authenticated %}
-            {% include "components/tourism/save_button.html" with destination=destination is_saved=is_saved %}
-        {% endif %}
+        <div class="flex shrink-0 flex-col items-end gap-2">
+            {% if request.user.is_authenticated %}
+                {% include "components/tourism/save_button.html" with destination=destination is_saved=is_saved %}
+                <a href="#add-to-trip" class="rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white/25 focus-visible:focus-ring">
+                    {% translate "Save to trip" %}
+                </a>
+            {% endif %}
+        </div>
     </div>
 </div>
 
 <div class="mx-auto mt-8 max-w-4xl">
-    <div class="flex flex-wrap gap-4 text-sm text-ink-muted">
-        <span>{% translate "Category" %}: {{ destination.category.name }}</span>
-        {% if destination.best_season %}<span>{% translate "Best season" %}: {{ destination.get_best_season_display }}</span>{% endif %}
-        {% if destination.budget_note %}<span>{% translate "Budget" %}: {{ destination.budget_note }}</span>{% endif %}
+    <p class="text-sm text-ink-muted">{% translate "Category" %}: {{ destination.category.name }}</p>
+    {% if destination.best_season or destination.budget_note or destination.altitude_note or destination.how_to_reach_note %}
+    <div class="mt-3 grid grid-cols-2 gap-3 rounded-2xl border border-border bg-surface p-5 sm:grid-cols-4">
+        {% if destination.best_season %}
+        <div>
+            <p class="text-xs font-semibold uppercase tracking-wide text-ink-muted">{% translate "Best season" %}</p>
+            <p class="mt-1 text-sm font-medium text-ink">{{ destination.get_best_season_display }}</p>
+        </div>
+        {% endif %}
+        {% if destination.budget_note %}
+        <div>
+            <p class="text-xs font-semibold uppercase tracking-wide text-ink-muted">{% translate "Budget" %}</p>
+            <p class="mt-1 text-sm font-medium text-ink">{{ destination.budget_note }}</p>
+        </div>
+        {% endif %}
+        {% if destination.altitude_note %}
+        <div>
+            <p class="text-xs font-semibold uppercase tracking-wide text-ink-muted">{% translate "Altitude" %}</p>
+            <p class="mt-1 text-sm font-medium text-ink">{{ destination.altitude_note }}</p>
+        </div>
+        {% endif %}
+        {% if destination.how_to_reach_note %}
+        <div>
+            <p class="text-xs font-semibold uppercase tracking-wide text-ink-muted">{% translate "How to reach" %}</p>
+            <p class="mt-1 text-sm font-medium text-ink">{{ destination.how_to_reach_note }}</p>
+        </div>
+        {% endif %}
     </div>
-
+    {% endif %}
     {% if destination.description %}
     <div class="mt-6">
         <p class="text-pretty text-ink">{{ destination.description }}</p>
@@ -65,6 +96,15 @@
     </div>
     {% endif %}
 
+    {% if trek_permits %}
+    <div class="mt-8">
+        <a href="{% url 'permit_calculator' %}?region={{ trek_permits.0.slug }}"
+           class="inline-flex min-h-[44px] items-center rounded-full bg-primary-solid px-5 font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-primary-solid-hover focus-visible:focus-ring">
+            {% translate "Calculate your permit cost" %}
+        </a>
+    </div>
+    {% endif %}
+
     {% if destination.source_url %}
     <div class="mt-8 text-sm text-ink-muted">
         {% if destination.last_verified_at %}
@@ -79,7 +119,7 @@
     {% endif %}
 
     {% if request.user.is_authenticated and user_trips %}
-    <div class="mt-8 rounded-2xl border border-border bg-surface p-5">
+    <div id="add-to-trip" class="mt-8 scroll-mt-24 rounded-2xl border border-border bg-surface p-5">
         <h2 class="text-sm font-semibold text-ink">{% translate "Add to a trip" %}</h2>
         <div class="mt-3 flex flex-wrap gap-2">
             {% for trip in user_trips %}
@@ -91,10 +131,21 @@
         </div>
     </div>
     {% elif request.user.is_authenticated %}
-    <div class="mt-8 rounded-2xl border border-border bg-surface p-5 text-sm text-ink-muted">
+    <div id="add-to-trip" class="mt-8 scroll-mt-24 rounded-2xl border border-border bg-surface p-5 text-sm text-ink-muted">
         {% url 'tourism:trip_list' as trips_url %}
         {% translate "You don't have a trip yet." %}
         <a href="{{ trips_url }}" class="text-primary hover:underline">{% translate "Start one" %}</a>
+    </div>
+    {% endif %}
+
+    {% if related_destinations %}
+    <div class="mt-8">
+        <h2 class="text-lg font-semibold text-ink">{% translate "Related destinations" %}</h2>
+        <div class="mt-3 grid gap-4 sm:grid-cols-3">
+            {% for related in related_destinations %}
+                {% include "components/tourism/destination_card.html" with destination=related %}
+            {% endfor %}
+        </div>
     </div>
     {% endif %}
 </div>

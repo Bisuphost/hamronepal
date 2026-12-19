@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% load i18n static date_convert_tags %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<script type="application/ld+json">{{ webapp_json_ld }}</script>
+
+{% translate "Nepali Date Converter" as dc_title %}
+{% translate "Convert any date between the Bikram Sambat (BS) and Gregorian (AD) calendars, both ways." as dc_subtitle %}
+{% include "components/tools/_header_band.html" with title=dc_title subtitle=dc_subtitle crumb_label=dc_title only %}
+
+<div class="relative z-20 -mt-6 sm:-mt-10">
+    <div class="rounded-2xl border border-border bg-surface p-5 shadow-lg sm:p-6">
+        <p class="text-sm font-semibold text-ink-muted">{% translate "Today" %}</p>
+        <div class="mt-2 flex flex-wrap items-baseline gap-x-5 gap-y-2">
+            {% if LANGUAGE_CODE == "np" %}
+            <div class="flex items-baseline gap-2.5">
+                <span class="text-4xl font-bold leading-none text-ink sm:text-5xl">{{ today.bs_day|nepali_numeral }}</span>
+                <div class="leading-tight">
+                    <p class="font-semibold text-ink">{{ today.bs_month_name_np }} {{ today.bs_year|nepali_numeral }}</p>
+                    <p class="text-sm text-ink-muted">{{ today.weekday_np }}</p>
+                </div>
+            </div>
+            <p class="text-ink-muted">
+                {{ today_ad|date:"d"|nepali_numeral }} {{ today.ad_month_name_np }} {{ today_ad|date:"Y"|nepali_numeral }} ई.
+            </p>
+            {% else %}
+            <div class="flex items-baseline gap-2.5">
+                <span class="text-4xl font-bold leading-none text-ink sm:text-5xl">{{ today.bs_day }}</span>
+                <div class="leading-tight">
+                    <p class="font-semibold text-ink">{{ today.bs_month_name_en }} {{ today.bs_year }} BS</p>
+                    <p class="text-sm text-ink-muted">{{ today.weekday_en }}</p>
+                </div>
+            </div>
+            <p class="text-ink-muted">{{ today_ad|date:"F j, Y" }} AD</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="group mt-6 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+    <input type="radio" name="dc-tab" id="dc-tab-bs" class="sr-only" {% if direction != "ad" %}checked{% endif %}>
+    <input type="radio" name="dc-tab" id="dc-tab-ad" class="sr-only" {% if direction == "ad" %}checked{% endif %}>
+
+    <div class="flex gap-1 rounded-full bg-canvas p-1 lg:hidden" role="tablist">
+        <label for="dc-tab-bs" class="flex min-h-[44px] flex-1 cursor-pointer items-center justify-center rounded-full px-4 text-center text-sm font-semibold text-ink-muted transition group-has-[#dc-tab-bs:checked]:bg-primary-solid group-has-[#dc-tab-bs:checked]:text-white">
+            {% translate "BS to AD" %}
+        </label>
+        <label for="dc-tab-ad" class="flex min-h-[44px] flex-1 cursor-pointer items-center justify-center rounded-full px-4 text-center text-sm font-semibold text-ink-muted transition group-has-[#dc-tab-ad:checked]:bg-primary-solid group-has-[#dc-tab-ad:checked]:text-white">
+            {% translate "AD to BS" %}
+        </label>
+    </div>
+
+    <div class="mt-5 grid gap-6 lg:mt-6 lg:grid-cols-2">
+    <div class="hidden group-has-[#dc-tab-bs:checked]:block lg:block">
+        <h2 class="hidden font-semibold text-ink lg:block">{% translate "BS to AD" %}</h2>
+        <form method="get" id="bs-to-ad-form"
+              hx-get="{% url 'date_converter' %}"
+              hx-target="#date-converter-result"
+              hx-swap="outerHTML"
+              hx-push-url="true"
+              class="mt-4 space-y-4">
+            <input type="hidden" name="from" value="bs">
+            <div class="grid grid-cols-3 gap-3">
+                <div>
+                    <label for="bs-year" class="mb-1 block text-sm font-semibold text-ink">{% translate "Year" %}</label>
+                    <select id="bs-year" name="y"
+                            hx-get="{% url 'date_converter_bs_days' %}" hx-target="#bs-day" hx-swap="innerHTML" hx-include="#bs-month,#bs-day"
+                            hx-sync="closest .grid:replace"
+                            class="h-12 w-full rounded-xl border border-outline bg-surface px-2 text-base focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+                        {% for year in bs_years %}
+                        <option value="{{ year }}" {% if selected_bs_year == year %}selected{% endif %}>{{ year }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label for="bs-month" class="mb-1 block text-sm font-semibold text-ink">{% translate "Month" %}</label>
+                    <select id="bs-month" name="m"
+                            hx-get="{% url 'date_converter_bs_days' %}" hx-target="#bs-day" hx-swap="innerHTML" hx-include="#bs-year,#bs-day"
+                            hx-sync="closest .grid:replace"
+                            class="h-12 w-full rounded-xl border border-outline bg-surface px-2 text-base focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+                        {% for month_number, month_name in bs_months %}
+                        <option value="{{ month_number }}" {% if selected_bs_month == month_number %}selected{% endif %}>{{ month_name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label for="bs-day" class="mb-1 block text-sm font-semibold text-ink">{% translate "Day" %}</label>
+                    <select id="bs-day" name="d"
+                            class="h-12 w-full rounded-xl border border-outline bg-surface px-2 text-base focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+                        {% for day in bs_day_options %}
+                        <option value="{{ day }}" {% if direction == "bs" and d == day|stringformat:"s" %}selected{% endif %}>{{ day }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            {% translate "Convert" as convert_label %}
+            {% include "components/ui/button.html" with type="submit" label=convert_label size="lg" extra_class="w-full" only %}
+        </form>
+        <p class="mt-3 text-xs text-ink-muted">
+            {% blocktranslate with min_year=min_bs_year max_year=max_bs_year %}Supported range: BS {{ min_year }}–{{ max_year }}{% endblocktranslate %}
+        </p>
+    </div>
+
+    <div class="hidden group-has-[#dc-tab-ad:checked]:block lg:block">
+        <h2 class="hidden font-semibold text-ink lg:block">{% translate "AD to BS" %}</h2>
+        <form method="get" id="ad-to-bs-form"
+              hx-get="{% url 'date_converter' %}"
+              hx-target="#date-converter-result"
+              hx-swap="outerHTML"
+              hx-push-url="true"
+              class="mt-4 space-y-4">
+            <input type="hidden" name="from" value="ad">
+            <div>
+                <label for="ad-date" class="mb-1 block text-sm font-semibold text-ink">{% translate "Date" %}</label>
+                <input type="date" id="ad-date" name="d"
+                       min="{{ min_ad_date }}" max="{{ max_ad_date }}"
+                       value="{% if direction == 'ad' %}{{ d }}{% endif %}"
+                       class="h-12 w-full rounded-xl border border-outline bg-surface px-4 text-base focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+            </div>
+            {% translate "Convert" as convert_label %}
+            {% include "components/ui/button.html" with type="submit" label=convert_label size="lg" extra_class="w-full" only %}
+        </form>
+        <p class="mt-3 text-xs text-ink-muted">
+            {% blocktranslate with min_date=min_ad_date max_date=max_ad_date %}Supported range: AD {{ min_date }} to {{ max_date }}{% endblocktranslate %}
+        </p>
+    </div>
+    </div>
+</div>
+
+<div class="mt-6">
+    {% include "components/tools/_date_converter_result.html" %}
+</div>
+
+<div class="mt-10 max-w-2xl">
+    <h2 class="text-lg font-semibold text-ink">{% translate "Frequently asked questions" %}</h2>
+    <dl class="mt-4 space-y-4">
+        <div>
+            <dt class="font-semibold text-ink">{% translate "What is Bikram Sambat (BS)?" %}</dt>
+            <dd class="mt-1 text-sm text-ink-muted">
+                {% translate "Bikram Sambat is Nepal's official calendar, used for government records, holidays and most everyday dates within Nepal." %}
+            </dd>
+        </div>
+        <div>
+            <dt class="font-semibold text-ink">{% translate "How far ahead is BS from AD?" %}</dt>
+            <dd class="mt-1 text-sm text-ink-muted">
+                {% translate "BS is currently 56 or 57 years ahead of AD. The gap changes by one year in mid-April, since the BS new year falls then rather than on January 1." %}
+            </dd>
+        </div>
+        <div>
+            <dt class="font-semibold text-ink">{% translate "Why do Nepali month lengths vary?" %}</dt>
+            <dd class="mt-1 text-sm text-ink-muted">
+                {% translate "Unlike the Gregorian calendar's fixed month lengths, each BS month's length (29 to 32 days) is set individually so the calendar stays aligned with the solar year, and can differ from one year to the next." %}
+            </dd>
+        </div>
+        <div>
+            <dt class="font-semibold text-ink">{% translate "Which years does this converter support?" %}</dt>
+            <dd class="mt-1 text-sm text-ink-muted">
+                {% blocktranslate with min_year=min_bs_year max_year=max_bs_year %}BS {{ min_year }} to {{ max_year }}{% endblocktranslate %}
+                ({% blocktranslate with min_date=min_ad_date max_date=max_ad_date %}AD {{ min_date }} to {{ max_date }}{% endblocktranslate %}).
+            </dd>
+        </div>
+    </dl>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script nonce="{{ request.csp_nonce }}" src="{% static 'js/date_converter.js' %}" defer></script>
+{% endblock %}

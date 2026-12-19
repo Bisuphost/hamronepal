@@ -50,6 +50,9 @@
                 {% translate "Deadlines" as deadlines_label %}
                 {% url 'dashboard:deadlines' as deadlines_url %}
                 {% include "components/dashboard/nav_item.html" with url=deadlines_url icon="calendar-dot" label=deadlines_label request=request only %}
+                {% translate "Tools" as tools_label %}
+                {% url 'tools_hub' as tools_url %}
+                {% include "components/dashboard/nav_item.html" with url=tools_url icon="receipt" label=tools_label request=request only %}
             </div>
         </div>
 

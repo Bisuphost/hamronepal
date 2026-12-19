@@ -91,6 +91,30 @@
         {% endif %}
     </div>
 
+    <div class="mt-6 rounded-2xl border border-border bg-surface p-5">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                    {% include "components/icons/receipt.html" with extra_class="h-5.5 w-5.5" only %}
+                </span>
+                <div>
+                    <p class="text-sm font-semibold text-ink">{% translate "Tools" %}</p>
+                    <p class="text-xs text-ink-muted">
+                        {% translate "Trek permit costs and BS/AD date conversion, ready whenever you need them." %}
+                    </p>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                {% url 'permit_calculator' as permit_calculator_url %}
+                {% translate "Permit calculator" as permit_calculator_label %}
+                {% include "components/ui/button.html" with href=permit_calculator_url label=permit_calculator_label tone="outline" size="sm" only %}
+                {% url 'date_converter' as date_converter_url %}
+                {% translate "Date converter" as date_converter_label %}
+                {% include "components/ui/button.html" with href=date_converter_url label=date_converter_label tone="outline" size="sm" only %}
+            </div>
+        </div>
+    </div>
+
     {% if deadlines_preview %}
     <div class="mt-6 rounded-2xl border border-border bg-surface p-5">
         <div class="flex items-center justify-between gap-2">

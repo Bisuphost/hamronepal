@@ -42,6 +42,19 @@ def build_website_json_ld(base_url, search_url):
     }
 
 
+def build_web_application_json_ld(name, url, description):
+    return {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": str(name),
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "url": url,
+        "description": str(description),
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+    }
+
+
 def build_breadcrumb_json_ld(items):
     return {
         "@context": "https://schema.org",

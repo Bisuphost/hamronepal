@@ -1,20 +1,17 @@
 {% load i18n %}
 {% if featured_destinations %}
-<section id="where-to-go" class="mt-16 scroll-mt-24">
+<section id="where-to-go" class="mt-12 scroll-mt-24 lg:mt-[72px]">
     <div class="flex items-end justify-between gap-4">
-        <div class="flex items-center gap-3">
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-white">
-                {% include "components/icons/map-pin.html" with extra_class="h-5 w-5" only %}
-            </span>
-            <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Where to go" %}</h2>
-        </div>
-        <a href="{% url 'tourism:destination_list' %}" class="shrink-0 text-sm font-semibold text-primary hover:underline focus-visible:focus-ring">
+        <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Where to go" %}</h2>
+        <a href="{% url 'tourism:destination_list' %}" class="inline-flex min-h-[44px] shrink-0 items-center text-sm font-semibold text-primary hover:underline focus-visible:focus-ring">
             {% translate "See all destinations" %}
         </a>
     </div>
-    <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="-mx-4 mt-5 flex snap-x gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
         {% for destination in featured_destinations %}
+        <div class="w-[260px] shrink-0 snap-start sm:w-auto">
             {% include "components/tourism/destination_card.html" with destination=destination %}
+        </div>
         {% endfor %}
     </div>
 </section>

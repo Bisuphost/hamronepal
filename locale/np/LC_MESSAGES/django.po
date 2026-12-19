@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HamroNepal 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 12:21+0545\n"
+"POT-Creation-Date: 2026-12-19 21:21+0545\n"
 "PO-Revision-Date: 2026-09-01 21:00+0545\n"
 "Last-Translator: HamroNepal\n"
 "Language-Team: Nepali\n"
@@ -16,821 +16,935 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: apps/accounts/forms.py:15
 msgid "You must agree to the Terms and Privacy Policy to create an account."
 msgstr "खाता सिर्जना गर्न तपाईंले सर्तहरू र गोपनीयता नीतिमा सहमत हुनुपर्छ।"
 
-#: apps/accounts/views.py:27
 msgid "Verify your HamroNepal email"
 msgstr "आफ्नो HamroNepal इमेल प्रमाणित गर्नुहोस्"
 
-#: apps/accounts/views.py:45
 msgid "Account created. Check your email to verify your address."
 msgstr "खाता सिर्जना भयो। आफ्नो ठेगाना प्रमाणित गर्न इमेल जाँच्नुहोस्।"
 
-#: apps/accounts/views.py:63
 msgid "Your email address has been verified."
 msgstr "तपाईंको इमेल ठेगाना प्रमाणित भयो।"
 
-#: apps/accounts/views.py:65
 msgid "This verification link is invalid or has expired."
 msgstr "यो प्रमाणीकरण लिङ्क अमान्य छ वा म्याद सकिएको छ।"
 
-#: apps/accounts/views.py:75
 msgid "Your email address is already verified."
 msgstr "तपाईंको इमेल ठेगाना पहिले नै प्रमाणित भइसकेको छ।"
 
-#: apps/accounts/views.py:78
 msgid "Verification email sent. Check your inbox."
 msgstr "प्रमाणीकरण इमेल पठाइयो। आफ्नो इनबक्स जाँच्नुहोस्।"
 
-#: apps/accounts/views.py:125
 msgid "Profile updated."
 msgstr "प्रोफाइल अपडेट भयो।"
 
-#: apps/core/models.py:22 apps/processes/models.py:33 apps/tourism/models.py:69
+#, python-format
+msgid ""
+"Supported range: BS %(min_bs)s-01-01 to %(max_bs)s-12-30 / AD %(min_ad)s to "
+"%(max_ad)s"
+msgstr ""
+"समर्थित दायरा: वि.सं. %(min_bs)s-01-01 देखि %(max_bs)s-12-30 / ई.सं. "
+"%(min_ad)s देखि %(max_ad)s"
+
+msgid "Month must be between 1 and 12."
+msgstr "महिना १ देखि १२ को बीचमा हुनुपर्छ।"
+
+#, python-format
+msgid "%(month)s %(year)s BS has only %(max_day)s days."
+msgstr "%(month)s %(year)s वि.सं.मा %(max_day)s दिन मात्र छन्।"
+
 msgid "Draft"
 msgstr "मस्यौदा"
 
-#: apps/core/models.py:23 apps/processes/models.py:35 apps/tourism/models.py:70
 msgid "Published"
 msgstr "प्रकाशित"
 
-#: apps/core/models.py:36
 msgid "A published record needs a source URL and the date it was checked."
 msgstr "प्रकाशित विवरणमा स्रोत URL र जाँचिएको मिति आवश्यक छ।"
 
-#: apps/core/tests/test_seo.py:169 apps/processes/views.py:108
-#: apps/tourism/views.py:77 apps/tourism/views.py:222 apps/tourism/views.py:269
+msgid "Gold"
+msgstr "सुन"
+
+msgid "Silver"
+msgstr "चाँदी"
+
+msgid "Per 10 grams"
+msgstr "प्रति १० ग्राम"
+
+msgid "Per tola"
+msgstr "प्रति तोला"
+
 msgid "Home"
 msgstr "गृहपृष्ठ"
 
-#: apps/core/validators.py:11 apps/wallet/validators.py:38
 #, python-format
 msgid ""
 "This file is too large (%(size)s). The maximum allowed size is %(max_size)s."
-msgstr "यो फाइल धेरै ठूलो छ (%(size)s)। अधिकतम अनुमति दिइएको आकार %(max_size)s हो।"
+msgstr ""
+"यो फाइल धेरै ठूलो छ (%(size)s)। अधिकतम अनुमति दिइएको आकार %(max_size)s हो।"
 
-#: apps/core/views.py:36
 msgid "Nepal Travel Guide: Places, Permits and Itineraries | HamroNepal"
 msgstr "नेपाल यात्रा गाइड: ठाउँ, अनुमति र यात्रा तालिका | हाम्रोनेपाल"
 
-#: apps/core/views.py:38
 msgid ""
 "Plan a trip to Nepal with real destinations, visa fees, trek permits, "
 "festival dates and ready-made itineraries - every fact cited to its source "
 "and checked date."
 msgstr ""
-"वास्तविक गन्तव्यहरू, भिसा शुल्क, ट्रेक अनुमति, चाडपर्वका मितिहरू र तयार यात्रा "
-"तालिकाहरूसहित आफ्नो नेपाल यात्रा योजना बनाउनुहोस् - प्रत्येक तथ्य स्रोत र जाँचिएको "
-"मितिसहित उल्लेख गरिएको।"
+"वास्तविक गन्तव्यहरू, भिसा शुल्क, ट्रेक अनुमति, चाडपर्वका मितिहरू र तयार "
+"यात्रा तालिकाहरूसहित आफ्नो नेपाल यात्रा योजना बनाउनुहोस् - प्रत्येक तथ्य "
+"स्रोत र जाँचिएको मितिसहित उल्लेख गरिएको।"
 
-#: apps/core/views.py:65
 msgid "How HamroNepal collects, uses, and protects your information."
 msgstr "HamroNepal ले तपाईंको जानकारी कसरी सङ्कलन, प्रयोग, र सुरक्षा गर्छ।"
 
-#: apps/core/views.py:73
 msgid "The terms that govern your use of HamroNepal."
 msgstr "HamroNepal प्रयोग गर्दा लागू हुने सर्तहरू।"
 
-#: apps/core/views.py:81
 msgid "Which cookies HamroNepal uses, and why."
 msgstr "HamroNepal ले कुन कुकीहरू प्रयोग गर्छ, र किन।"
 
-#: apps/core/views.py:89
 msgid "HamroNepal's refund policy."
 msgstr "HamroNepal को फिर्ता नीति।"
 
-#: apps/dashboard/models.py:44
+msgid "What HamroNepal is, and how we check what we publish."
+msgstr "हाम्रो नेपाल के हो, र हामी के प्रकाशित गर्छौं भनेर कसरी जाँच्छौं।"
+
+msgid "How to reach HamroNepal."
+msgstr "हाम्रो नेपाललाई कसरी सम्पर्क गर्ने।"
+
+msgid "Trek Permit & Cost Calculator"
+msgstr "ट्रेक अनुमति र लागत क्यालकुलेटर"
+
+msgid "Estimate what trekking permits will cost for your group."
+msgstr "आफ्नो समूहको लागि ट्रेकिङ अनुमतिको लागत अनुमान गर्नुहोस्।"
+
+msgid "Permits"
+msgstr "अनुमतिहरू"
+
+msgid "Fees"
+msgstr "शुल्कहरू"
+
+msgid "Source + date"
+msgstr "स्रोत + मिति"
+
+msgid "Nepali Date Converter"
+msgstr "नेपाली मिति परिवर्तक"
+
+msgid "Convert any date between the Bikram Sambat and Gregorian calendars."
+msgstr ""
+"विक्रम सम्वत र ग्रेगोरियन पात्रोको बीचमा कुनै पनि मिति परिवर्तन गर्नुहोस्।"
+
+msgid "BS ⇄ AD"
+msgstr "वि.सं. ⇄ ई.सं."
+
+msgid "Today"
+msgstr "आज"
+
+msgid "Copy"
+msgstr "प्रतिलिपि"
+
+msgid "Currency Converter"
+msgstr "मुद्रा परिवर्तक"
+
+msgid ""
+"Convert foreign currency to and from Nepali Rupees at the official rate."
+msgstr ""
+"विदेशी मुद्रालाई आधिकारिक दरमा नेपाली रुपैयाँमा र नेपाली रुपैयाँबाट विदेशी "
+"मुद्रामा परिवर्तन गर्नुहोस्।"
+
+msgid "NRB rate"
+msgstr "NRB दर"
+
+msgid "22 currencies"
+msgstr "२२ मुद्राहरू"
+
+msgid "Daily"
+msgstr "दैनिक"
+
+msgid "Gold & Silver Price"
+msgstr "सुन र चाँदीको मूल्य"
+
+msgid ""
+"Today's hallmark gold and fine silver rates in Nepal, with a 7-day trend."
+msgstr "नेपालमा आजको छापावाल सुन र असली चाँदीको दर, ७ दिनको प्रवृत्तिसहित।"
+
+msgid "FENEGOSIDA rate"
+msgstr "फेनेगोसिडा दर"
+
+msgid "7-day trend"
+msgstr "७ दिनको प्रवृत्ति"
+
+msgid "Calculator"
+msgstr "क्यालकुलेटर"
+
+msgid "Visa fees"
+msgstr "भिसा शुल्क"
+
+msgid "Trek permits"
+msgstr "ट्रेक अनुमतिहरू"
+
+msgid "Best time to visit"
+msgstr "घुम्न उत्तम समय"
+
+msgid "Travel documents"
+msgstr "यात्रा कागजातहरू"
+
+msgid "Tools | HamroNepal"
+msgstr "उपकरणहरू | हाम्रोनेपाल"
+
+msgid ""
+"Free tools for planning a trip to Nepal: permit costs, date conversion, and "
+"more."
+msgstr ""
+"नेपाल भ्रमण योजना बनाउनका लागि निःशुल्क उपकरणहरू: अनुमति लागत, मिति "
+"परिवर्तन, र थप।"
+
+msgid "Enter a valid date."
+msgstr "मान्य मिति प्रविष्ट गर्नुहोस्।"
+
+msgid ""
+"Convert dates between the Bikram Sambat (BS) and Gregorian (AD) calendars."
+msgstr ""
+"विक्रम सम्वत (वि.सं.) र ग्रेगोरियन (ई.सं.) पात्रोको बीचमा मिति परिवर्तन "
+"गर्नुहोस्।"
+
+msgid "BS to AD Date Converter | HamroNepal"
+msgstr "वि.सं. देखि ई.सं. मिति परिवर्तक | हाम्रोनेपाल"
+
+msgid ""
+"Convert any date between the Nepali Bikram Sambat calendar and the Gregorian"
+" calendar, in both directions."
+msgstr ""
+"नेपाली विक्रम सम्वत पात्रो र ग्रेगोरियन पात्रोको बीचमा कुनै पनि मिति दुवै "
+"दिशामा परिवर्तन गर्नुहोस्।"
+
+msgid "That currency isn't available right now."
+msgstr "त्यो मुद्रा अहिले उपलब्ध छैन।"
+
+msgid "Enter a valid amount."
+msgstr "मान्य रकम प्रविष्ट गर्नुहोस्।"
+
+msgid "Choose a currency to convert."
+msgstr "परिवर्तन गर्न मुद्रा छान्नुहोस्।"
+
+#, python-format
+msgid "%(iso3)s to NPR currency converter | HamroNepal"
+msgstr "%(iso3)s देखि NPR मुद्रा परिवर्तक | हाम्रोनेपाल"
+
+#, python-format
+msgid ""
+"Convert %(iso3)s to Nepali Rupees at the official Nepal Rastra Bank rate, "
+"updated daily."
+msgstr ""
+"%(iso3)s लाई नेपाल राष्ट्र बैंकको आधिकारिक दरमा नेपाली रुपैयाँमा परिवर्तन "
+"गर्नुहोस्, दैनिक अद्यावधिक।"
+
+msgid "NPR Currency Converter | HamroNepal"
+msgstr "NPR मुद्रा परिवर्तक | हाम्रोनेपाल"
+
+msgid ""
+"Convert foreign currency to and from Nepali Rupees at the official Nepal "
+"Rastra Bank rate."
+msgstr ""
+"विदेशी मुद्रालाई नेपाल राष्ट्र बैंकको आधिकारिक दरमा नेपाली रुपैयाँमा र "
+"नेपाली रुपैयाँबाट परिवर्तन गर्नुहोस्।"
+
+msgid "NPR Currency Converter"
+msgstr "NPR मुद्रा परिवर्तक"
+
+msgid "Choose gold or silver."
+msgstr "सुन वा चाँदी छान्नुहोस्।"
+
+msgid "Choose a weight unit."
+msgstr "तौलको एकाइ छान्नुहोस्।"
+
+msgid "That rate isn't available right now."
+msgstr "त्यो दर अहिले उपलब्ध छैन।"
+
+msgid "Enter a valid weight."
+msgstr "मान्य तौल प्रविष्ट गर्नुहोस्।"
+
+msgid "Gold & Silver Price in Nepal"
+msgstr "नेपालमा सुन र चाँदीको मूल्य"
+
+msgid ""
+"Today's FENEGOSIDA gold and silver rates in Nepal, with a 7-day trend and a "
+"price calculator."
+msgstr ""
+"नेपालमा फेनेगोसिडाको आजको सुन र चाँदी दर, ७ दिनको प्रवृत्ति र मूल्य "
+"क्यालकुलेटरसहित।"
+
+msgid "Gold Price in Nepal Today | Sun Chandi Dar | HamroNepal"
+msgstr "नेपालमा आजको सुनको मूल्य | सुन चाँदी दर | हाम्रोनेपाल"
+
+msgid ""
+"Today's FENEGOSIDA hallmark gold and fine silver rates in Nepal, per tola "
+"and per 10 grams, with a 7-day trend and a weight calculator."
+msgstr ""
+"नेपालमा फेनेगोसिडाको आजको छापावाल सुन र असली चाँदीको दर, प्रति तोला र प्रति "
+"१० ग्राम, ७ दिनको प्रवृत्ति र तौल क्यालकुलेटरसहित।"
+
 msgid "Citizenship certificate"
 msgstr "नागरिकता प्रमाणपत्र"
 
-#: apps/dashboard/models.py:45
 msgid "Passport"
 msgstr "राहदानी"
 
-#: apps/dashboard/models.py:46 templates/core/dashboard.html:60
-#: templates/licenses/check.html:14
 msgid "Driving license"
 msgstr "सवारी चालक अनुमतिपत्र"
 
-#: apps/dashboard/models.py:47
 msgid "PAN card"
 msgstr "PAN कार्ड"
 
-#: apps/dashboard/models.py:48 apps/organizations/models.py:13
-#: apps/wallet/models.py:35
 msgid "Other"
 msgstr "अन्य"
 
-#: apps/dashboard/models.py:75
 msgid "Info"
 msgstr "जानकारी"
 
-#: apps/dashboard/models.py:76
 msgid "Warning"
 msgstr "चेतावनी"
 
-#: apps/dashboard/models.py:77
 msgid "Danger"
 msgstr "खतरा"
 
-#: apps/dashboard/models.py:80
 msgid "Document expiry"
 msgstr "कागजातको म्याद सकिने"
 
-#: apps/dashboard/models.py:81
 msgid "Wallet expiry"
 msgstr "वालेट वस्तुको म्याद"
 
-#: apps/dashboard/models.py:82
 msgid "Task due"
 msgstr "कार्यको म्याद"
 
-#: apps/dashboard/models.py:83
 msgid "Process progress"
 msgstr "प्रक्रिया प्रगति"
 
-#: apps/dashboard/models.py:84
 msgid "Process stalled"
 msgstr "प्रक्रिया रोकिएको"
 
-#: apps/dashboard/models.py:85
 msgid "Process update"
 msgstr "प्रक्रिया अपडेट"
 
-#: apps/dashboard/views.py:25
 msgid "Document added."
 msgstr "कागजात थपियो।"
 
-#: apps/dashboard/views.py:27
 msgid "Could not add document. Please check the form."
 msgstr "कागजात थप्न सकिएन। कृपया फारम जाँच्नुहोस्।"
 
-#: apps/dashboard/views.py:62
 msgid "Upcoming"
 msgstr "आगामी"
 
-#: apps/dashboard/views.py:63
 msgid "This week"
 msgstr "यस हप्ता"
 
-#: apps/dashboard/views.py:64
 msgid "This month"
 msgstr "यस महिना"
 
-#: apps/dashboard/views.py:65
 msgid "Later"
 msgstr "पछि"
 
-#: apps/dashboard/views.py:66
-#: templates/components/dashboard/deadline_item.html:25
-#: templates/components/dashboard/deadline_item.html:36
 msgid "Overdue"
 msgstr "म्याद नाघेको"
 
-#: apps/dashboard/views.py:67 apps/processes/models.py:201
-#: templates/components/dashboard/deadline_item.html:23
-#: templates/components/dashboard/deadline_item.html:33
-#: templates/components/dashboard/sidebar.html:68
-#: templates/core/dashboard.html:23 templates/core/dashboard.html:261
-#: templates/core/dashboard.html:274
 msgid "Completed"
 msgstr "सम्पन्न"
 
-#: apps/licenses/forms.py:11
 msgid "License number"
 msgstr "इजाजतपत्र नम्बर"
 
-#: apps/licenses/forms.py:27 apps/licenses/forms.py:37
 msgid "Enter a license number in the format XX-XX-XXXXXXXX."
 msgstr "इजाजतपत्र नम्बर XX-XX-XXXXXXXX ढाँचामा लेख्नुहोस्।"
 
-#: apps/licenses/views.py:54
 msgid ""
 "Check whether your Nepal smart driving license has been printed, and get an "
 "email the moment it is."
 msgstr ""
-"तपाईंको नेपाल स्मार्ट सवारी चालक अनुमतिपत्र छापियो कि छैन जाँच गर्नुहोस्, र छापिनेबित्तिकै "
-"इमेल पाउनुहोस्।"
+"तपाईंको नेपाल स्मार्ट सवारी चालक अनुमतिपत्र छापियो कि छैन जाँच गर्नुहोस्, र "
+"छापिनेबित्तिकै इमेल पाउनुहोस्।"
 
-#: apps/licenses/views.py:76
 msgid ""
 "You're set. We'll email you the moment this license is reported printed."
 msgstr ""
-"सबै तयार छ। यो इजाजतपत्र छापिएको रिपोर्ट आएको बित्तिकै हामी तपाईंलाई इमेल गर्नेछौं।"
+"सबै तयार छ। यो इजाजतपत्र छापिएको रिपोर्ट आएको बित्तिकै हामी तपाईंलाई इमेल "
+"गर्नेछौं।"
 
-#: apps/licenses/views.py:79
 msgid "That didn't look like a valid license number. Please try again."
 msgstr "त्यो मान्य इजाजतपत्र नम्बर जस्तो देखिएन। कृपया फेरि प्रयास गर्नुहोस्।"
 
-#: apps/licenses/views.py:90
 msgid "Notification cancelled."
 msgstr "सूचना रद्द गरियो।"
 
-#: apps/locations/models.py:35
 msgid "Metropolitan City"
 msgstr "महानगरपालिका"
 
-#: apps/locations/models.py:36
 msgid "Sub-Metropolitan City"
 msgstr "उपमहानगरपालिका"
 
-#: apps/locations/models.py:37
 msgid "Municipality"
 msgstr "नगरपालिका"
 
-#: apps/locations/models.py:38
 msgid "Rural Municipality"
 msgstr "गाउँपालिका"
 
-#: apps/organizations/models.py:9
 msgid "Ministry"
 msgstr "मन्त्रालय"
 
-#: apps/organizations/models.py:10
 msgid "Department"
 msgstr "विभाग"
 
-#: apps/organizations/models.py:11
 msgid "Constitutional Body"
 msgstr "संवैधानिक निकाय"
 
-#: apps/organizations/models.py:12
 msgid "Local Government"
 msgstr "स्थानीय सरकार"
 
-#: apps/processes/models.py:11 apps/wallet/services.py:144
-#: templates/processes/process_list.html:14
-#: templates/tourism/destination_list.html:25
 msgid "All"
 msgstr "सबै"
 
-#: apps/processes/models.py:12 templates/processes/process_detail.html:134
 msgid "Individual"
 msgstr "व्यक्तिगत"
 
-#: apps/processes/models.py:13 templates/processes/process_detail.html:137
 msgid "Business"
 msgstr "व्यवसाय"
 
-#: apps/processes/models.py:34
 msgid "In Review"
 msgstr "समीक्षामा"
 
-#: apps/processes/models.py:36
 msgid "Archived"
 msgstr "अभिलेखीकरण गरिएको"
 
-#: apps/processes/models.py:197
 msgid "Not Started"
 msgstr "सुरु नभएको"
 
-#: apps/processes/models.py:198
 msgid "Preparing"
 msgstr "तयारी गर्दै"
 
-#: apps/processes/models.py:199
 msgid "Applied"
 msgstr "आवेदन गरिएको"
 
-#: apps/processes/models.py:200
 msgid "Processing"
 msgstr "प्रशोधनमा"
 
-#: apps/processes/services.py:325
 msgid "I'm starting a business"
 msgstr "म व्यवसाय सुरु गर्दैछु"
 
-#: apps/processes/services.py:326
 msgid "I'm going abroad"
 msgstr "म विदेश जाँदैछु"
 
-#: apps/processes/services.py:327
 msgid "I need a tax ID"
 msgstr "मलाई कर परिचय (PAN) चाहिन्छ"
 
-#: apps/processes/services.py:328
 msgid "I'm renewing my driving license"
 msgstr "म मेरो सवारी चालक अनुमतिपत्र नवीकरण गर्दैछु"
 
-#: apps/processes/services.py:329
 msgid "I'm buying a vehicle"
 msgstr "म सवारी साधन किन्दैछु"
 
-#: apps/processes/services.py:330
 msgid "I'm renting a house"
 msgstr "म घर भाडामा लिँदैछु"
 
-#: apps/processes/views.py:52
 msgid "Search every government process on HamroNepal by name."
 msgstr "HamroNepal मा नामद्वारा कुनै पनि सरकारी प्रक्रिया खोज्नुहोस्।"
 
-#: apps/processes/views.py:75
 msgid "Browse government processes in Nepal"
 msgstr "नेपालका सरकारी प्रक्रियाहरू ब्राउज गर्नुहोस्"
 
-#: apps/processes/views.py:77
 msgid ""
 "Every government process on HamroNepal, with real steps, fees, and an "
 "official source cited for each one."
 msgstr ""
-"HamroNepal मा हरेक सरकारी प्रक्रिया, वास्तविक चरण, शुल्क, र प्रत्येकको लागि उल्लेखित "
-"आधिकारिक स्रोतसहित।"
+"HamroNepal मा हरेक सरकारी प्रक्रिया, वास्तविक चरण, शुल्क, र प्रत्येकको लागि "
+"उल्लेखित आधिकारिक स्रोतसहित।"
 
-#: apps/processes/views.py:109 templates/core/dashboard.html:117
-#: templates/processes/process_list.html:8
 msgid "Browse processes"
 msgstr "प्रक्रियाहरू ब्राउज गर्नुहोस्"
 
-#: apps/processes/views.py:147
 msgid "Please choose individual or business before starting."
 msgstr "सुरु गर्नुअघि व्यक्तिगत वा व्यवसाय छान्नुहोस्।"
 
-#: apps/processes/views.py:209
 msgid "Status updated."
 msgstr "स्थिति अपडेट भयो।"
 
-#: apps/tasks/views.py:21
 msgid "Task added."
 msgstr "कार्य थपियो।"
 
-#: apps/tasks/views.py:23
 msgid "Could not add task. Please check the form."
 msgstr "कार्य थप्न सकिएन। कृपया फारम जाँच्नुहोस्।"
 
-#: apps/tourism/models.py:42
 msgid "Autumn (Sep-Nov)"
 msgstr "शरद (सेप्टेम्बर-नोभेम्बर)"
 
-#: apps/tourism/models.py:43
 msgid "Winter (Dec-Feb)"
 msgstr "जाडो (डिसेम्बर-फेब्रुअरी)"
 
-#: apps/tourism/models.py:44
 msgid "Spring (Mar-May)"
 msgstr "बसन्त (मार्च-मे)"
 
-#: apps/tourism/models.py:45
 msgid "Monsoon (Jun-Aug)"
 msgstr "वर्षा (जुन-अगस्ट)"
 
-#: apps/tourism/models.py:114
 msgid ""
-"A published destination needs a source URL and the date it was last verified."
+"A published destination needs a source URL and the date it was last "
+"verified."
 msgstr "प्रकाशित गन्तव्यमा स्रोत URL र अन्तिम पटक जाँचिएको मिति आवश्यक छ।"
 
-#: apps/tourism/models.py:120
 msgid "Thing to do"
 msgstr "गर्नुपर्ने कुरा"
 
-#: apps/tourism/models.py:121
 msgid "Food & experience"
 msgstr "खाना र अनुभव"
 
-#: apps/tourism/models.py:122
 msgid "Where to stay"
 msgstr "बस्ने ठाउँ"
 
-#: apps/tourism/models.py:123
 msgid "Getting around"
 msgstr "यातायात"
 
-#: apps/tourism/models.py:193
 msgid "Relaxed"
 msgstr "सहज"
 
-#: apps/tourism/models.py:194
 msgid "Moderate"
 msgstr "मध्यम"
 
-#: apps/tourism/models.py:195
 msgid "Fast-paced"
 msgstr "छिटो गतिको"
 
-#: apps/tourism/views.py:46
+msgid "Per person"
+msgstr "प्रति व्यक्ति"
+
+msgid "Per person per day"
+msgstr "प्रति व्यक्ति प्रति दिन"
+
+msgid "Per group (flat fee)"
+msgstr "प्रति समूह (स्थिर शुल्क)"
+
+msgid "January"
+msgstr "जनवरी"
+
+msgid "February"
+msgstr "फेब्रुअरी"
+
+msgid "March"
+msgstr "मार्च"
+
+msgid "April"
+msgstr "अप्रिल"
+
+msgid "May"
+msgstr "मे"
+
+msgid "June"
+msgstr "जुन"
+
+msgid "July"
+msgstr "जुलाई"
+
+msgid "August"
+msgstr "अगस्ट"
+
+msgid "September"
+msgstr "सेप्टेम्बर"
+
+msgid "October"
+msgstr "अक्टोबर"
+
+msgid "November"
+msgstr "नोभेम्बर"
+
+msgid "December"
+msgstr "डिसेम्बर"
+
+msgid "Jan"
+msgstr "जन."
+
+msgid "Feb"
+msgstr "फेब्रु."
+
+msgid "Mar"
+msgstr "मार्च"
+
+msgid "Apr"
+msgstr "अप्रि."
+
+msgid "Jun"
+msgstr "जुन"
+
+msgid "Jul"
+msgstr "जुलाई"
+
+msgid "Aug"
+msgstr "अग."
+
+msgid "Sep"
+msgstr "सेप्ट."
+
+msgid "Oct"
+msgstr "अक्टो."
+
+msgid "Nov"
+msgstr "नोभे."
+
+msgid "Dec"
+msgstr "डिसे."
+
+msgid "3 days"
+msgstr "3 दिन"
+
+msgid "7 days"
+msgstr "7 दिन"
+
+msgid "14 days"
+msgstr "14 दिन"
+
 msgid "Nepal travel destinations"
 msgstr "नेपाल यात्रा गन्तव्यहरू"
 
-#: apps/tourism/views.py:48
 msgid ""
 "Real, verified travel destinations across Nepal, from heritage cities to "
 "national parks and Himalayan trekking regions."
 msgstr ""
-"नेपालभरका वास्तविक, प्रमाणित यात्रा गन्तव्यहरू, सम्पदा सहरदेखि राष्ट्रिय निकुञ्ज र हिमाली "
-"पदयात्रा क्षेत्रसम्म।"
+"नेपालभरका वास्तविक, प्रमाणित यात्रा गन्तव्यहरू, सम्पदा सहरदेखि राष्ट्रिय "
+"निकुञ्ज र हिमाली पदयात्रा क्षेत्रसम्म।"
 
-#: apps/tourism/views.py:78 templates/components/navbar.html:20
-#: templates/components/navbar.html:110
-#: templates/tourism/destination_list.html:9
 msgid "Destinations"
 msgstr "गन्तव्यहरू"
 
-#: apps/tourism/views.py:140
 msgid "Trip created."
 msgstr "यात्रा सिर्जना गरियो।"
 
-#: apps/tourism/views.py:142
 msgid "Could not create trip. Please check the form."
 msgstr "यात्रा सिर्जना गर्न सकिएन। कृपया फारम जाँच्नुहोस्।"
 
-#: apps/tourism/views.py:170
 msgid "Trip deleted."
 msgstr "यात्रा मेटाइयो।"
 
-#: apps/tourism/views.py:209
 msgid "Ready-made Nepal itineraries"
 msgstr "तयार नेपाल यात्रा तालिकाहरू"
 
-#: apps/tourism/views.py:210
 msgid ""
 "Day-by-day Nepal itineraries you can copy straight into your own trip plan."
 msgstr ""
-"दिनैपिच्छेका नेपाल यात्रा तालिकाहरू जुन तपाईं सिधै आफ्नो यात्रा योजनामा कपी गर्न सक्नुहुन्छ।"
+"दिनैपिच्छेका नेपाल यात्रा तालिकाहरू जुन तपाईं सिधै आफ्नो यात्रा योजनामा कपी "
+"गर्न सक्नुहुन्छ।"
 
-#: apps/tourism/views.py:223 templates/components/footer.html:35
-#: templates/components/home/quick_plan_bar.html:18
-#: templates/components/navbar.html:23 templates/components/navbar.html:113
 msgid "Itineraries"
 msgstr "यात्रा तालिकाहरू"
 
-#: apps/tourism/views.py:247
 msgid "Added to your trips."
 msgstr "तपाईंको ट्रिपमा थपियो।"
 
-#: apps/tourism/views.py:257
 msgid "Nepal travel guides"
 msgstr "नेपाल यात्रा गाइडहरू"
 
-#: apps/tourism/views.py:258
 msgid "Practical guides for planning a trip to Nepal."
 msgstr "नेपाल भ्रमण योजना बनाउनका लागि व्यावहारिक गाइडहरू।"
 
-#: apps/tourism/views.py:270 templates/components/footer.html:37
-#: templates/tourism/guide_list.html:7
 msgid "Guides"
 msgstr "गाइडहरू"
 
-#: apps/wallet/forms.py:15 apps/wallet/models.py:32
-#: templates/components/wallet/quick_card.html:22
-#: templates/wallet/item_detail.html:52
+msgid "Choose a trek region."
+msgstr "एउटा ट्रेक क्षेत्र छान्नुहोस्।"
+
+msgid "Choose a nationality category."
+msgstr "एउटा राष्ट्रियता वर्ग छान्नुहोस्।"
+
+msgid "Number of travellers must be between 1 and 50."
+msgstr "यात्रुको सङ्ख्या १ देखि ५० को बीचमा हुनुपर्छ।"
+
+msgid "Number of days must be between 1 and 60."
+msgstr "दिनहरूको सङ्ख्या १ देखि ६० को बीचमा हुनुपर्छ।"
+
+msgid "Enter a valid number of travellers and days."
+msgstr "यात्रु र दिनहरूको मान्य सङ्ख्या हाल्नुहोस्।"
+
+msgid "Trek Permit & Cost Calculator | HamroNepal"
+msgstr "ट्रेक अनुमति र लागत क्यालकुलेटर | हाम्रो नेपाल"
+
+msgid ""
+"Estimate Nepal trek permit costs for your group, with every fee checked "
+"against its source."
+msgstr ""
+"आफ्नो समूहको लागि नेपाल ट्रेक अनुमति लागत अनुमान गर्नुहोस्, प्रत्येक शुल्क "
+"आफ्नो स्रोतसँग जाँचिएको।"
+
+msgid "Nepal trek permits at a glance"
+msgstr "नेपाल ट्रेक अनुमतिहरू एक नजरमा"
+
+msgid ""
+"Trek permit routes and fees for Nepal, each checked against its source."
+msgstr ""
+"नेपालका ट्रेक अनुमति मार्ग र शुल्कहरू, प्रत्येक आ-आफ्नो स्रोतसँग जाँचिएको।"
+
 msgid "Reference number"
 msgstr "सन्दर्भ नम्बर"
 
-#: apps/wallet/forms.py:16
 msgid "Kept encrypted. Shown masked until you tap Show."
 msgstr "एन्क्रिप्ट गरेर राखिएको। \"देखाउनुहोस्\" थिच्नेसम्म लुकाइएको हुन्छ।"
 
-#: apps/wallet/forms.py:22
 msgid "QR code content"
 msgstr "QR कोडको सामग्री"
 
-#: apps/wallet/forms.py:23
-msgid "Paste the text or link your QR code contains and we'll draw it for you."
-msgstr "तपाईंको QR कोडमा भएको पाठ वा लिंक टाँस्नुहोस्, हामी त्यसलाई कोरिदिन्छौं।"
+msgid ""
+"Paste the text or link your QR code contains and we'll draw it for you."
+msgstr ""
+"तपाईंको QR कोडमा भएको पाठ वा लिंक टाँस्नुहोस्, हामी त्यसलाई कोरिदिन्छौं।"
 
-#: apps/wallet/forms.py:29 templates/wallet/item_detail.html:87
 msgid "Notes"
 msgstr "टिपोट"
 
-#: apps/wallet/forms.py:56
 msgid "Issued by"
 msgstr "जारी गर्ने निकाय"
 
-#: apps/wallet/forms.py:57 templates/components/wallet/quick_card.html:27
-#: templates/wallet/item_detail.html:21
 msgid "Name on item"
 msgstr "वस्तुमा भएको नाम"
 
-#: apps/wallet/forms.py:58 templates/wallet/item_form.html:109
 msgid "Show in Quick Access"
 msgstr "छिटो पहुँचमा देखाउनुहोस्"
 
-#: apps/wallet/forms.py:78 apps/wallet/views.py:178
 msgid "Your wallet is full. Delete an item before adding another."
 msgstr "तपाईंको वालेट भरिएको छ। अर्को थप्नुअघि कुनै वस्तु मेटाउनुहोस्।"
 
-#: apps/wallet/forms.py:82
 msgid "Add the QR code's content, or upload a picture of it."
 msgstr "QR कोडको सामग्री थप्नुहोस्, वा त्यसको तस्बिर अपलोड गर्नुहोस्।"
 
-#: apps/wallet/forms.py:84
 msgid "Enter the reference number you want to keep."
 msgstr "राख्न चाहनुभएको सन्दर्भ नम्बर लेख्नुहोस्।"
 
-#: apps/wallet/forms.py:86
 msgid "This is too long to fit in a QR code. Try something shorter."
 msgstr "यो QR कोडमा अट्नका लागि धेरै लामो छ। छोटो केही प्रयोग गर्नुहोस्।"
 
-#: apps/wallet/forms.py:90
 msgid "The expiry date can't be before the issue date."
 msgstr "म्याद सकिने मिति जारी मिति भन्दा अघि हुन सक्दैन।"
 
-#: apps/wallet/models.py:25
 msgid "ID & documents"
 msgstr "परिचयपत्र र कागजात"
 
-#: apps/wallet/models.py:26
 msgid "Membership"
 msgstr "सदस्यता"
 
-#: apps/wallet/models.py:27
 msgid "License"
 msgstr "इजाजतपत्र"
 
-#: apps/wallet/models.py:28
 msgid "Ticket"
 msgstr "टिकट"
 
-#: apps/wallet/models.py:29
 msgid "Certificate"
 msgstr "प्रमाणपत्र"
 
-#: apps/wallet/models.py:30
 msgid "Insurance"
 msgstr "बिमा"
 
-#: apps/wallet/models.py:31 templates/components/wallet/quick_card.html:18
-#: templates/wallet/item_detail.html:46
 msgid "QR code"
 msgstr "QR कोड"
 
-#: apps/wallet/models.py:33
 msgid "Receipt"
 msgstr "रसिद"
 
-#: apps/wallet/models.py:34
 msgid "Generated document"
 msgstr "तयार पारिएको कागजात"
 
-#: apps/wallet/services.py:207
 #, python-format
 msgid "Status: %(status)s"
 msgstr "स्थिति: %(status)s"
 
-#: apps/wallet/services.py:211 templates/processes/process_detail.html:57
-#: templates/processes/track_progress.html:41
 msgid "Steps"
 msgstr "चरणहरू"
 
-#: apps/wallet/services.py:218 templates/processes/process_detail.html:76
-#: templates/processes/track_progress.html:50
 msgid "Documents & requirements"
 msgstr "कागजातहरू र आवश्यकताहरू"
 
-#: apps/wallet/services.py:231
 #, python-format
 msgid "%(process)s checklist"
 msgstr "%(process)s को जाँचसूची"
 
-#: apps/wallet/validators.py:34
 msgid "Upload a PNG, JPG, WebP, or PDF file."
 msgstr "PNG, JPG, WebP, वा PDF फाइल अपलोड गर्नुहोस्।"
 
-#: apps/wallet/validators.py:45
 msgid "This file is not a valid PDF."
 msgstr "यो फाइल मान्य PDF होइन।"
 
-#: apps/wallet/validators.py:54
 msgid "This file is not a valid image."
 msgstr "यो फाइल मान्य तस्बिर होइन।"
 
-#: apps/wallet/validators.py:59
 msgid "This file's contents don't match its extension."
 msgstr "यो फाइलको सामग्री यसको एक्सटेन्सनसँग मेल खाँदैन।"
 
-#: apps/wallet/views.py:49 templates/components/dashboard/sidebar.html:44
-#: templates/components/navbar.html:51 templates/components/navbar.html:130
-#: templates/core/dashboard.html:33 templates/wallet/home.html:9
-#: templates/wallet/item_detail.html:9 templates/wallet/item_form.html:10
-#: templates/wallet/quick_access.html:18
 msgid "Wallet"
 msgstr "वालेट"
 
-#: apps/wallet/views.py:61 templates/components/navbar.html:36
-#: templates/components/navbar.html:124 templates/core/dashboard.html:45
-#: templates/wallet/home.html:18 templates/wallet/quick_access.html:12
 msgid "Quick Access"
 msgstr "छिटो पहुँच"
 
-#: apps/wallet/views.py:91
 msgid "Added to your wallet."
 msgstr "तपाईंको वालेटमा थपियो।"
 
-#: apps/wallet/views.py:103
 msgid "Add to wallet"
 msgstr "वालेटमा थप्नुहोस्"
 
-#: apps/wallet/views.py:119
 msgid "Wallet item updated."
 msgstr "वालेट वस्तु अपडेट भयो।"
 
-#: apps/wallet/views.py:128 templates/wallet/item_form.html:12
 msgid "Edit item"
 msgstr "वस्तु सम्पादन गर्नुहोस्"
 
-#: apps/wallet/views.py:140
 msgid "Removed from your wallet."
 msgstr "तपाईंको वालेटबाट हटाइयो।"
 
-#: apps/wallet/views.py:181
 msgid "Checklist saved to your wallet."
 msgstr "जाँचसूची तपाईंको वालेटमा सुरक्षित गरियो।"
 
-#: templates/404.html:4 templates/404.html:8
 msgid "Page not found"
 msgstr "पृष्ठ फेला परेन"
 
-#: templates/404.html:10
 msgid "The page you're looking for doesn't exist or may have moved."
 msgstr "तपाईंले खोजिरहनुभएको पृष्ठ अवस्थित छैन वा सारिएको हुन सक्छ।"
 
-#: templates/404.html:13
 msgid "Go to homepage"
 msgstr "गृहपृष्ठमा जानुहोस्"
 
-#: templates/accounts/email/password_reset_email.txt:2
 msgid ""
 "You're receiving this email because you requested a password reset for your "
 "HamroNepal account."
 msgstr ""
-"तपाईंले आफ्नो HamroNepal खाताको पासवर्ड रिसेट अनुरोध गर्नुभएकाले यो इमेल पाउनुभएको हो।"
+"तपाईंले आफ्नो HamroNepal खाताको पासवर्ड रिसेट अनुरोध गर्नुभएकाले यो इमेल "
+"पाउनुभएको हो।"
 
-#: templates/accounts/email/password_reset_email.txt:4
 msgid "Please go to the following page and choose a new password:"
 msgstr "कृपया निम्न पृष्ठमा गई नयाँ पासवर्ड छान्नुहोस्:"
 
-#: templates/accounts/email/password_reset_email.txt:7
 msgid "If you didn't request this, you can ignore this email."
-msgstr "यदि तपाईंले यो अनुरोध गर्नुभएको छैन भने, यो इमेललाई बेवास्ता गर्न सक्नुहुन्छ।"
+msgstr ""
+"यदि तपाईंले यो अनुरोध गर्नुभएको छैन भने, यो इमेललाई बेवास्ता गर्न "
+"सक्नुहुन्छ।"
 
-#: templates/accounts/email/password_reset_subject.txt:1
 msgid "Reset your HamroNepal password"
 msgstr "आफ्नो HamroNepal पासवर्ड रिसेट गर्नुहोस्"
 
-#: templates/accounts/email/verification_email.txt:1
 #, python-format
 msgid "Hi %(user)s,"
 msgstr "नमस्ते %(user)s,"
 
-#: templates/accounts/email/verification_email.txt:3
 msgid "Please verify your email address by visiting the link below:"
 msgstr "कृपया तलको लिङ्कमा गई आफ्नो इमेल ठेगाना प्रमाणित गर्नुहोस्:"
 
-#: templates/accounts/email/verification_email.txt:6
 msgid ""
 "If you didn't create an account with HamroNepal, you can ignore this email."
 msgstr ""
-"यदि तपाईंले HamroNepal मा खाता बनाउनुभएको छैन भने, यो इमेललाई बेवास्ता गर्न सक्नुहुन्छ।"
+"यदि तपाईंले HamroNepal मा खाता बनाउनुभएको छैन भने, यो इमेललाई बेवास्ता गर्न "
+"सक्नुहुन्छ।"
 
-#: templates/accounts/login.html:4 templates/accounts/login.html:14
-#: templates/accounts/login.html:28 templates/components/navbar.html:62
-#: templates/components/navbar.html:146
-#: templates/processes/process_detail.html:147
 msgid "Log in"
 msgstr "लग इन गर्नुहोस्"
 
-#: templates/accounts/login.html:15
 msgid "Welcome back. Pick up where you left off."
 msgstr "फेरि स्वागत छ। जहाँबाट छाड्नुभएको थियो त्यहींबाट जारी राख्नुहोस्।"
 
-#: templates/accounts/login.html:33
 msgid "Forgot your password?"
 msgstr "पासवर्ड बिर्सनुभयो?"
 
-#: templates/accounts/login.html:34
 msgid "Need an account? Register"
 msgstr "खाता चाहिन्छ? दर्ता गर्नुहोस्"
 
-#: templates/accounts/password_reset_complete.html:4
-#: templates/accounts/password_reset_complete.html:8
 msgid "Password changed"
 msgstr "पासवर्ड परिवर्तन भयो"
 
-#: templates/accounts/password_reset_complete.html:11
 msgid "Log in with your new password"
 msgstr "आफ्नो नयाँ पासवर्डले लग इन गर्नुहोस्"
 
-#: templates/accounts/password_reset_confirm.html:4
-#: templates/accounts/password_reset_confirm.html:8
 msgid "Set a new password"
 msgstr "नयाँ पासवर्ड सेट गर्नुहोस्"
 
-#: templates/accounts/password_reset_confirm.html:13
 msgid "Change password"
 msgstr "पासवर्ड परिवर्तन गर्नुहोस्"
 
-#: templates/accounts/password_reset_confirm.html:17
 msgid "This password reset link is invalid or has expired."
 msgstr "यो पासवर्ड रिसेट लिङ्क अमान्य छ वा म्याद सकिएको छ।"
 
-#: templates/accounts/password_reset_done.html:4
 msgid "Reset link sent"
 msgstr "रिसेट लिङ्क पठाइयो"
 
-#: templates/accounts/password_reset_done.html:8
 msgid "Check your email"
 msgstr "आफ्नो इमेल जाँच्नुहोस्"
 
-#: templates/accounts/password_reset_done.html:10
 msgid ""
 "If an account exists for that address, we've emailed instructions for "
 "resetting your password."
 msgstr ""
-"यदि त्यो ठेगानाको खाता अवस्थित छ भने, हामीले पासवर्ड रिसेट गर्ने निर्देशनहरू इमेल गरेका छौं।"
+"यदि त्यो ठेगानाको खाता अवस्थित छ भने, हामीले पासवर्ड रिसेट गर्ने निर्देशनहरू"
+" इमेल गरेका छौं।"
 
-#: templates/accounts/password_reset_form.html:4
 msgid "Reset password"
 msgstr "पासवर्ड रिसेट गर्नुहोस्"
 
-#: templates/accounts/password_reset_form.html:8
 msgid "Reset your password"
 msgstr "आफ्नो पासवर्ड रिसेट गर्नुहोस्"
 
-#: templates/accounts/password_reset_form.html:12
 msgid "Send reset link"
 msgstr "रिसेट लिङ्क पठाउनुहोस्"
 
-#: templates/accounts/profile.html:4 templates/accounts/profile.html:10
-#: templates/components/dashboard/sidebar.html:77
 msgid "Settings"
 msgstr "सेटिङ"
 
-#: templates/accounts/profile.html:11
 msgid "Manage your profile, preferences, and account."
 msgstr "आफ्नो प्रोफाइल, प्राथमिकता, र खाता व्यवस्थापन गर्नुहोस्।"
 
-#: templates/accounts/profile.html:15 templates/components/navbar.html:56
-#: templates/components/navbar.html:141
 msgid "Log out"
 msgstr "लग आउट गर्नुहोस्"
 
-#: templates/accounts/profile.html:37
 msgid "Your profile photo"
 msgstr "तपाईंको प्रोफाइल फोटो"
 
-#: templates/accounts/profile.html:48
 msgid "Change photo"
 msgstr "फोटो परिवर्तन गर्नुहोस्"
 
-#: templates/accounts/profile.html:54
 msgid "Remove photo"
 msgstr "फोटो हटाउनुहोस्"
 
-#: templates/accounts/profile.html:58
 msgid "PNG or JPG, up to 5MB."
 msgstr "PNG वा JPG, अधिकतम ५ MB सम्म।"
 
-#: templates/accounts/profile.html:75
 msgid "verified"
 msgstr "प्रमाणित"
 
-#: templates/accounts/profile.html:78
 msgid "not verified"
 msgstr "प्रमाणित छैन"
 
-#: templates/accounts/profile.html:84
 msgid "Resend verification email"
 msgstr "प्रमाणीकरण इमेल पुनः पठाउनुहोस्"
 
-#: templates/accounts/profile.html:92
 msgid "Personal information"
 msgstr "व्यक्तिगत जानकारी"
 
-#: templates/accounts/profile.html:93
 msgid "This is how your name appears across HamroNepal."
 msgstr "यसरी नै तपाईंको नाम HamroNepal भर देखिन्छ।"
 
-#: templates/accounts/profile.html:102
 msgid "Preferences"
 msgstr "प्राथमिकताहरू"
 
-#: templates/accounts/profile.html:103
 msgid "Control how HamroNepal reaches you and which language you see."
 msgstr ""
-"हाम्रोनेपालले तपाईंलाई कसरी सम्पर्क गर्छ र तपाईंले कुन भाषा देख्नुहुन्छ भन्ने नियन्त्रण गर्नुहोस्।"
+"हाम्रोनेपालले तपाईंलाई कसरी सम्पर्क गर्छ र तपाईंले कुन भाषा देख्नुहुन्छ "
+"भन्ने नियन्त्रण गर्नुहोस्।"
 
-#: templates/accounts/profile.html:111
 msgid "Save changes"
 msgstr "परिवर्तनहरू सुरक्षित गर्नुहोस्"
 
-#: templates/accounts/register.html:4 templates/accounts/register.html:51
-#: templates/components/navbar.html:65 templates/components/navbar.html:149
 msgid "Register"
 msgstr "दर्ता गर्नुहोस्"
 
-#: templates/accounts/register.html:14
 msgid "Create your account"
 msgstr "आफ्नो खाता सिर्जना गर्नुहोस्"
 
-#: templates/accounts/register.html:15
 msgid ""
 "Track processes, save documents, and get reminders before things expire."
 msgstr ""
-"प्रक्रियाहरू ट्र्याक गर्नुहोस्, कागजातहरू सुरक्षित गर्नुहोस्, र म्याद सकिनुअघि सम्झनाहरू "
-"पाउनुहोस्।"
+"प्रक्रियाहरू ट्र्याक गर्नुहोस्, कागजातहरू सुरक्षित गर्नुहोस्, र म्याद "
+"सकिनुअघि सम्झनाहरू पाउनुहोस्।"
 
-#: templates/accounts/register.html:40
 #, python-format
 msgid ""
 "I agree to the <a href=\"%(terms_url)s\" class=\"text-primary "
@@ -839,875 +953,987 @@ msgid ""
 "target=\"_blank\" rel=\"noopener\">Privacy Policy</a>."
 msgstr ""
 "म <a href=\"%(terms_url)s\" class=\"text-primary hover:underline\" "
-"target=\"_blank\" rel=\"noopener\">सर्तहरू</a> र <a href=\"%(privacy_url)s\" "
-"class=\"text-primary hover:underline\" target=\"_blank\" "
+"target=\"_blank\" rel=\"noopener\">सर्तहरू</a> र <a href=\"%(privacy_url)s\""
+" class=\"text-primary hover:underline\" target=\"_blank\" "
 "rel=\"noopener\">गोपनीयता नीति</a> मा सहमत छु।"
 
-#: templates/accounts/register.html:57
 msgid "Already have an account? Log in"
 msgstr "पहिले नै खाता छ? लग इन गर्नुहोस्"
 
-#: templates/base.html:6 templates/components/seo/meta_tags.html:3
 msgid "HamroNepal"
 msgstr "हाम्रोनेपाल"
 
-#: templates/base.html:25
 msgid "Skip to content"
 msgstr "सामग्रीमा जानुहोस्"
 
-#: templates/components/announcement_banner.html:4
 msgid "Try all features for free"
 msgstr "सबै सुविधाहरू निःशुल्क प्रयोग गर्नुहोस्"
 
-#: templates/components/announcement_banner.html:7
 msgid "Get started"
 msgstr "सुरु गर्नुहोस्"
 
-#: templates/components/dashboard/deadline_item.html:23
-#: templates/core/dashboard.html:270
+msgid "Dismiss"
+msgstr "हटाउनुहोस्"
+
 #, python-format
 msgid "Completed %(date)s"
 msgstr "%(date)s मा सम्पन्न"
 
-#: templates/components/dashboard/deadline_item.html:39
 #, python-format
 msgid "%(counter)s day left"
 msgid_plural "%(counter)s days left"
 msgstr[0] "%(counter)s दिन बाँकी"
 msgstr[1] "%(counter)s दिन बाँकी"
 
-#: templates/components/dashboard/document_item.html:19
-#: templates/components/wallet/expiry_badge.html:10
 #, python-format
 msgid "Expires %(date)s"
 msgstr "%(date)s मा म्याद सकिन्छ"
 
-#: templates/components/dashboard/document_item.html:26
-#: templates/components/wallet/expiry_badge.html:4
 msgid "Expired"
 msgstr "म्याद सकिएको"
 
-#: templates/components/dashboard/document_item.html:29
-#: templates/core/dashboard.html:21
 msgid "Expiring soon"
 msgstr "चाँडै म्याद सकिने"
 
-#: templates/components/dashboard/document_item.html:33
 msgid "Remove this document?"
 msgstr "यो कागजात हटाउने हो?"
 
-#: templates/components/dashboard/document_item.html:35
 msgid "Remove document"
 msgstr "कागजात हटाउनुहोस्"
 
-#: templates/components/dashboard/journey_card.html:12
 #, python-format
 msgid "%(percent)s%% complete"
 msgstr "%(percent)s%% पूरा"
 
-#: templates/components/dashboard/journey_card.html:15
 #, python-format
 msgid "%(completed)s of %(total)s steps"
 msgstr "%(total)s मध्ये %(completed)s चरण"
 
-#: templates/components/dashboard/notification_item.html:14
 msgid "Continue journey"
 msgstr "यात्रा जारी राख्नुहोस्"
 
-#: templates/components/dashboard/notification_item.html:16
 msgid "View task"
 msgstr "कार्य हेर्नुहोस्"
 
-#: templates/components/dashboard/notification_item.html:18
 msgid "View process"
 msgstr "प्रक्रिया हेर्नुहोस्"
 
-#: templates/components/dashboard/notification_item.html:30
 msgid "Mark read"
 msgstr "पढिएको चिन्ह लगाउनुहोस्"
 
-#: templates/components/dashboard/notification_item.html:39
-msgid "Dismiss"
-msgstr "हटाउनुहोस्"
-
-#: templates/components/dashboard/progress_ring_card.html:17
-#: templates/components/dashboard/progress_ring_card.html:29
 msgid "Overall progress"
 msgstr "समग्र प्रगति"
 
-#: templates/components/dashboard/progress_ring_card.html:19
 #, python-format
 msgid "Across %(counter)s active journey"
 msgid_plural "Across %(counter)s active journeys"
 msgstr[0] "%(counter)s सक्रिय यात्रामा"
 msgstr[1] "%(counter)s सक्रिय यात्राहरूमा"
 
-#: templates/components/dashboard/progress_ring_card.html:30
 msgid "Start your first journey"
 msgstr "आफ्नो पहिलो यात्रा सुरु गर्नुहोस्"
 
-#: templates/components/dashboard/save_button.html:7
 msgid "Unsave this process"
 msgstr "यो प्रक्रिया सुरक्षितबाट हटाउनुहोस्"
 
-#: templates/components/dashboard/save_button.html:7
 msgid "Save this process"
 msgstr "यो प्रक्रिया सुरक्षित गर्नुहोस्"
 
-#: templates/components/dashboard/sidebar.html:11
-#: templates/dashboard/_base.html:15
 msgid "My Dashboard"
 msgstr "मेरो ड्यासबोर्ड"
 
-#: templates/components/dashboard/sidebar.html:15
-#: templates/components/navbar.html:104
 msgid "Close menu"
 msgstr "मेनु बन्द गर्नुहोस्"
 
-#: templates/components/dashboard/sidebar.html:20
 msgid "Collapse sidebar"
 msgstr "साइडबार सङ्कुचन गर्नुहोस्"
 
-#: templates/components/dashboard/sidebar.html:26
-#: templates/components/dashboard/sidebar.html:29
 msgid "Overview"
 msgstr "सिंहावलोकन"
 
-#: templates/components/dashboard/sidebar.html:35
 msgid "My life"
 msgstr "मेरो जीवन"
 
-#: templates/components/dashboard/sidebar.html:38
-#: templates/core/dashboard.html:164
 msgid "Actions"
 msgstr "कार्यहरू"
 
-#: templates/components/dashboard/sidebar.html:40
-#: templates/core/dashboard.html:192
 msgid "Journeys"
 msgstr "यात्राहरू"
 
-#: templates/components/dashboard/sidebar.html:42
-#: templates/core/dashboard.html:208
 msgid "Documents"
 msgstr "कागजातहरू"
 
-#: templates/components/dashboard/sidebar.html:47
-#: templates/components/navbar.html:52 templates/components/navbar.html:133
 msgid "License status"
 msgstr "इजाजतपत्रको स्थिति"
 
-#: templates/components/dashboard/sidebar.html:50
-#: templates/dashboard/deadlines.html:4 templates/dashboard/deadlines.html:7
 msgid "Deadlines"
 msgstr "म्यादहरू"
 
-#: templates/components/dashboard/sidebar.html:57
+msgid "Tools"
+msgstr "उपकरणहरू"
+
 msgid "Activity"
 msgstr "गतिविधि"
 
-#: templates/components/dashboard/sidebar.html:61
-#: templates/components/navbar.html:42 templates/dashboard/notifications.html:4
-#: templates/dashboard/notifications.html:9
 msgid "Notifications"
 msgstr "सूचनाहरू"
 
-#: templates/components/dashboard/sidebar.html:66
-#: templates/core/dashboard.html:244 templates/tourism/_subnav.html:8
 msgid "Saved"
 msgstr "सुरक्षित गरिएका"
 
-#: templates/components/dashboard/sidebar.html:74
-#: templates/components/navbar.html:47
 msgid "Account"
 msgstr "खाता"
 
-#: templates/components/dashboard/sidebar.html:85
 msgid "Profile settings"
 msgstr "प्रोफाइल सेटिङहरू"
 
-#: templates/components/footer.html:6
+msgid ""
+"A practical guide to travel in Nepal, with every fact checked against its "
+"source."
+msgstr ""
+"नेपाल भ्रमणको लागि व्यावहारिक गाइड, प्रत्येक तथ्य आफ्नो स्रोतसँग जाँचिएको।"
+
 msgid "By province"
 msgstr "प्रदेश अनुसार"
 
-#: templates/components/footer.html:20
 msgid "By interest"
 msgstr "रुचि अनुसार"
 
-#: templates/components/footer.html:33
 msgid "Plan"
 msgstr "योजना"
 
-#: templates/components/footer.html:36
-#: templates/components/home/quick_plan_bar.html:14
-msgid "Trek permits"
-msgstr "ट्रेक अनुमतिहरू"
+msgid "Nepali date converter"
+msgstr "नेपाली मिति परिवर्तक"
 
-#: templates/components/footer.html:38
-msgid "Travel documents"
-msgstr "यात्रा कागजातहरू"
+msgid "Currency converter"
+msgstr "मुद्रा परिवर्तक"
 
-#: templates/components/footer.html:43
+msgid "Gold & silver price"
+msgstr "सुन र चाँदीको मूल्य"
+
 msgid "Legal"
 msgstr "कानुनी"
 
-#: templates/components/footer.html:45
-#: templates/core/legal/privacy_policy.html:4
-#: templates/core/legal/privacy_policy.html:5
+msgid "About"
+msgstr "हाम्रो बारे"
+
+msgid "Contact"
+msgstr "सम्पर्क"
+
 msgid "Privacy Policy"
 msgstr "गोपनीयता नीति"
 
-#: templates/components/footer.html:46 templates/core/legal/terms.html:4
-#: templates/core/legal/terms.html:5
 msgid "Terms and Conditions"
 msgstr "सर्त र नियमहरू"
 
-#: templates/components/footer.html:47
-#: templates/core/legal/cookie_policy.html:4
-#: templates/core/legal/cookie_policy.html:5
 msgid "Cookie Policy"
 msgstr "कुकी नीति"
 
-#: templates/components/footer.html:48
-#: templates/core/legal/refund_policy.html:4
-#: templates/core/legal/refund_policy.html:5
 msgid "Refund Policy"
 msgstr "फिर्ता नीति"
 
-#: templates/components/footer.html:54
 msgid "HamroNepal. Not an official government service."
 msgstr "हाम्रोनेपाल। यो आधिकारिक सरकारी सेवा होइन।"
 
-#: templates/components/home/_trek_permit_rows.html:15
+msgid ""
+"HamroNepal is an independent guide and is not affiliated with the Government"
+" of Nepal. Always confirm fees, rules and dates with the official source "
+"linked on each page."
+msgstr ""
+"हाम्रो नेपाल एक स्वतन्त्र गाइड हो र नेपाल सरकारसँग सम्बद्ध छैन। शुल्क, नियम "
+"र मितिहरू प्रत्येक पृष्ठमा लिंक गरिएको आधिकारिक स्रोतसँग सधैं पुष्टि "
+"गर्नुहोस्।"
+
+#, python-format
+msgid "Good to visit in %(month)s"
+msgstr "%(month)s मा घुम्न राम्रो"
+
+msgid "No destinations tagged for this month yet."
+msgstr "यो महिनाका लागि अहिलेसम्म कुनै गन्तव्य थपिएको छैन।"
+
+msgid "Map of Nepal by province"
+msgstr "प्रदेश अनुसार नेपालको नक्सा"
+
+msgid "Open"
+msgstr "खोल्नुहोस्"
+
 msgid "No trek permits match that search."
 msgstr "त्यो खोजसँग मिल्ने कुनै ट्रेक अनुमति भेटिएन।"
 
-#: templates/components/home/by_interest.html:4
 msgid "Explore by interest"
 msgstr "अनुभवअनुसार अन्वेषण गर्नुहोस्"
 
-#: templates/components/home/by_interest.html:15
 #, python-format
 msgid "%(counter)s place"
 msgid_plural "%(counter)s places"
 msgstr[0] "%(counter)s ठाउँ"
 msgstr[1] "%(counter)s ठाउँ"
 
-#: templates/components/home/festivals.html:4
-msgid "Festivals coming up"
+msgid "Upcoming festivals"
 msgstr "आगामी चाडपर्वहरू"
 
-#: templates/components/home/hero.html:8
-msgid "Nepal, planned properly"
-msgstr "नेपाल, राम्रोसँग योजना गरिएको"
-
-#: templates/components/home/hero.html:11
 msgid "Plan your Nepal trip without the guesswork"
 msgstr "अड्कल नलगाई आफ्नो नेपाल यात्रा योजना बनाउनुहोस्"
 
-#: templates/components/home/hero.html:14
 msgid ""
-"Real destinations, visa fees, trek permits and festival dates, each checked "
-"against its source."
+"Real destinations, visa fees and trek permits, each checked against its "
+"source."
 msgstr ""
-"वास्तविक गन्तव्यहरू, भिसा शुल्क, ट्रेक अनुमति र चाडपर्वका मितिहरू, प्रत्येक आ-आफ्नो स्रोतसँग "
-"जाँचिएको।"
+"वास्तविक गन्तव्यहरू, भिसा शुल्क र ट्रेक अनुमतिहरू, प्रत्येक आ-आफ्नो स्रोतसँग"
+" जाँचिएको।"
 
-#: templates/components/home/hero.html:19 templates/components/navbar.html:15
-#: templates/tourism/destination_list.html:12
-#: templates/tourism/destination_list.html:14
+msgid "Where"
+msgstr "कहाँ"
+
 msgid "Search destinations"
 msgstr "गन्तव्यहरू खोज्नुहोस्"
 
-#: templates/components/home/hero.html:21
-msgid "e.g. Pokhara, lakes, heritage sites"
-msgstr "जस्तै: पोखरा, तालहरू, सम्पदा स्थलहरू"
+msgid "When"
+msgstr "कहिले"
 
-#: templates/components/home/hero.html:23
-#: templates/components/search_box.html:12
-#: templates/processes/search_results.html:5
-#: templates/tourism/destination_list.html:17 templates/wallet/home.html:49
+msgid "Any month"
+msgstr "कुनै पनि महिना"
+
 msgid "Search"
 msgstr "खोज"
 
-#: templates/components/home/itineraries.html:6
-#: templates/tourism/itinerary_list.html:7
+msgid "Pokhara"
+msgstr "पोखरा"
+
+msgid "Everest"
+msgstr "एभरेस्ट"
+
+msgid "Lumbini"
+msgstr "लुम्बिनी"
+
+#, python-format
+msgid "%(destination_count)s destination"
+msgid_plural "%(destination_count)s destinations"
+msgstr[0] "%(destination_count)s गन्तव्य"
+msgstr[1] "%(destination_count)s गन्तव्यहरू"
+
+msgid "visa and permit info"
+msgstr "भिसा र अनुमति जानकारी"
+
+#, python-format
+msgid "checked %(date)s"
+msgstr "%(date)s मा जाँचिएको"
+
 msgid "Ready-made itineraries"
 msgstr "तयार यात्रा तालिकाहरू"
 
-#: templates/components/home/itineraries.html:8
 msgid "See all itineraries"
 msgstr "सबै यात्रा तालिकाहरू हेर्नुहोस्"
 
-#: templates/components/home/itineraries.html:19
-#: templates/components/process_card.html:42
-#: templates/tourism/itinerary_detail.html:9
-#: templates/tourism/itinerary_list.html:18
 #, python-format
 msgid "%(counter)s day"
 msgid_plural "%(counter)s days"
 msgstr[0] "%(counter)s दिन"
 msgstr[1] "%(counter)s दिन"
 
-#: templates/components/home/itineraries.html:26
-#: templates/components/home/itineraries.html:32
-#: templates/tourism/itinerary_detail.html:35
 msgid "Use this route"
 msgstr "यो मार्ग प्रयोग गर्नुहोस्"
 
-#: templates/components/home/permits.html:4
+msgid "Where destinations are"
+msgstr "गन्तव्यहरू कहाँ छन्"
+
+msgid ""
+"Tap a pin to open that destination. Provinces respond to hover or keyboard "
+"focus."
+msgstr ""
+"त्यो गन्तव्य खोल्न पिनमा थिच्नुहोस्। प्रदेशहरूले होभर वा किबोर्ड फोकसमा "
+"प्रतिक्रिया दिन्छन्।"
+
+msgid ""
+"Provinces: geoBoundaries / Survey Department of Nepal (CC BY 3.0 IGO). "
+"Districts: geoBoundaries / Wikimedia Commons (public domain)."
+msgstr ""
+"प्रदेशहरू: geoBoundaries / नेपाल सर्भे विभाग (CC BY 3.0 IGO)। जिल्लाहरू: "
+"geoBoundaries / विकिमिडिया कमन्स (सार्वजनिक डोमेन)।"
+
 msgid "Trek permits at a glance"
 msgstr "एक नजरमा ट्रेक अनुमतिहरू"
 
-#: templates/components/home/permits.html:5
 msgid "Filter trek permits"
 msgstr "ट्रेक अनुमतिहरू फिल्टर गर्नुहोस्"
 
-#: templates/components/home/permits.html:7
 msgid "Filter by route"
 msgstr "मार्ग अनुसार फिल्टर गर्नुहोस्"
 
-#: templates/components/home/plan_your_trip.html:3
+msgid "Plan by time"
+msgstr "समयअनुसार योजना बनाउनुहोस्"
+
+msgid "How many days do you have?"
+msgstr "तपाईंसँग कति दिन छ?"
+
+#, python-format
+msgid "%(counter)s itinerary"
+msgid_plural "%(counter)s itineraries"
+msgstr[0] "%(counter)s यात्रा योजना"
+msgstr[1] "%(counter)s यात्रा योजनाहरू"
+
 msgid "Plan your own trip"
 msgstr "आफ्नै यात्रा योजना बनाउनुहोस्"
 
-#: templates/components/home/plan_your_trip.html:5
 msgid ""
 "Save destinations, build a day-by-day route, and keep it all in one place."
-msgstr "गन्तव्यहरू सुरक्षित गर्नुहोस्, दिनैपिच्छेको मार्ग बनाउनुहोस्, र सबै एकै ठाउँमा राख्नुहोस्।"
+msgstr ""
+"गन्तव्यहरू सुरक्षित गर्नुहोस्, दिनैपिच्छेको मार्ग बनाउनुहोस्, र सबै एकै "
+"ठाउँमा राख्नुहोस्।"
 
-#: templates/components/home/plan_your_trip.html:9
 msgid "Start planning"
 msgstr "योजना सुरु गर्नुहोस्"
 
-#: templates/components/home/quick_plan_bar.html:2
 msgid "Quick plan"
 msgstr "छिटो योजना"
 
-#: templates/components/home/quick_plan_bar.html:6
 msgid "Best time"
 msgstr "उत्तम समय"
 
-#: templates/components/home/quick_plan_bar.html:10
+msgid "Months to plan around"
+msgstr "योजना बनाउने महिनाहरू"
+
 msgid "Visa"
 msgstr "भिसा"
 
-#: templates/components/home/stay_safe.html:5
+msgid "Fees for arrival visas"
+msgstr "आगमन भिसाको शुल्क"
+
+msgid "Calculate your permit cost"
+msgstr "आफ्नो अनुमति लागत गणना गर्नुहोस्"
+
+msgid "Ready-made day plans"
+msgstr "तयार दैनिक योजनाहरू"
+
 msgid "Stay safe"
 msgstr "सुरक्षित रहनुहोस्"
 
-#: templates/components/home/this_month.html:4
-msgid "Good to visit this month"
-msgstr "यस महिना घुम्न उपयुक्त"
-
-#: templates/components/home/this_month.html:5
-msgid "Chosen from each destination's best months."
-msgstr "प्रत्येक गन्तव्यको उत्तम महिनाहरूबाट छानिएको।"
-
-#: templates/components/home/visa.html:5
 msgid "Before you fly"
 msgstr "उडानअघि"
 
-#: templates/components/home/visa.html:6
 msgid "Visa on arrival fees."
 msgstr "आगमनमा भिसा शुल्क।"
 
-#: templates/components/home/visa.html:12
-#, python-format
-msgid "%(counter)s-day visa"
-msgid_plural "%(counter)s-day visa"
-msgstr[0] "%(counter)s-दिने भिसा"
-msgstr[1] "%(counter)s-दिने भिसा"
+msgid "Full visa & permit guide"
+msgstr "पूर्ण भिसा र अनुमति गाइड"
 
-#: templates/components/home/when_to_visit.html:4
+msgid "What to bring"
+msgstr "के ल्याउने"
+
+msgid "Valid passport"
+msgstr "मान्य राहदानी"
+
+msgid "Passport-sized photo"
+msgstr "पासपोर्ट साइजको फोटो"
+
+msgid "Visa fee in cash (USD)"
+msgstr "नगद (USD) मा भिसा शुल्क"
+
+msgid "Checked against official sources:"
+msgstr "आधिकारिक स्रोतहरू अनुसार जाँचिएको:"
+
+msgid "Background reference only (not an official source):"
+msgstr "पृष्ठभूमि सन्दर्भ मात्र (आधिकारिक स्रोत होइन):"
+
 msgid "When to visit"
 msgstr "कहिले जाने"
 
-#: templates/components/home/when_to_visit.html:12
-msgid "Happening now"
-msgstr "अहिले भइरहेको"
+msgid "Tap a month to see destinations for that season."
+msgstr "त्यो मौसमका गन्तव्यहरू हेर्न महिनामा थिच्नुहोस्।"
 
-#: templates/components/home/where_to_go.html:5
+msgid "Now"
+msgstr "अहिले"
+
 msgid "Where to go"
 msgstr "कहाँ जाने"
 
-#: templates/components/home/where_to_go.html:7
 msgid "See all destinations"
 msgstr "सबै गन्तव्यहरू हेर्नुहोस्"
 
-#: templates/components/navbar.html:26 templates/components/navbar.html:116
 msgid "Trekking & permits"
 msgstr "ट्रेकिङ र अनुमति"
 
-#: templates/components/navbar.html:29 templates/components/navbar.html:119
 msgid "Plan a trip"
 msgstr "यात्रा योजना बनाउनुहोस्"
 
-#: templates/components/navbar.html:50 templates/components/navbar.html:127
-#: templates/core/dashboard.html:4
 msgid "Dashboard"
 msgstr "ड्यासबोर्ड"
 
-#: templates/components/navbar.html:53 templates/components/navbar.html:136
 msgid "Profile"
 msgstr "प्रोफाइल"
 
-#: templates/components/navbar.html:75 templates/components/navbar.html:159
 msgid "Language"
 msgstr "भाषा"
 
-#: templates/components/navbar.html:88
 msgid "Menu"
 msgstr "मेनु"
 
-#: templates/components/process_card.html:12
 msgid "Verified"
 msgstr "प्रमाणित"
 
-#: templates/components/process_card.html:40
 #, python-format
 msgid "%(min)s-%(max)s days"
 msgstr "%(min)s-%(max)s दिन"
 
-#: templates/components/process_card.html:50
 #, python-format
 msgid "%(counter)s step"
 msgid_plural "%(counter)s steps"
 msgstr[0] "%(counter)s चरण"
 msgstr[1] "%(counter)s चरण"
 
-#: templates/components/process_card.html:53
 #, python-format
 msgid "%(counter)s document"
 msgid_plural "%(counter)s documents"
 msgstr[0] "%(counter)s कागजात"
 msgstr[1] "%(counter)s कागजात"
 
-#: templates/components/process_card.html:63
-#: templates/components/process_card.html:71
-#: templates/tourism/destination_detail.html:71
 #, python-format
 msgid "Last verified %(date)s"
 msgstr "पछिल्लो पटक प्रमाणित %(date)s"
 
-#: templates/components/search_box.html:3
 msgid "Search for a process"
 msgstr "प्रक्रिया खोज्नुहोस्"
 
-#: templates/components/search_box.html:6
 msgid "e.g. renew my license"
 msgstr "जस्तै: मेरो अनुमतिपत्र नवीकरण गर्नुहोस्"
 
-#: templates/components/seo/meta_tags.html:2
 msgid "Understand, prepare for, and track everyday processes in Nepal."
-msgstr "नेपालका दैनिक प्रक्रियाहरू बुझ्नुहोस्, तयारी गर्नुहोस्, र पछ्याउनुहोस्।"
+msgstr ""
+"नेपालका दैनिक प्रक्रियाहरू बुझ्नुहोस्, तयारी गर्नुहोस्, र पछ्याउनुहोस्।"
 
-#: templates/components/tourism/save_button.html:7
+#, python-format
+msgid "Latest available rate: %(date)s (older than usual)"
+msgstr "पछिल्लो उपलब्ध दर: %(date)s (सामान्यभन्दा पुरानो)"
+
+#, python-format
+msgid "Latest available rate: %(date)s"
+msgstr "पछिल्लो उपलब्ध दर: %(date)s"
+
+#, python-format
+msgid "1 %(iso3)s (per %(unit)s) ="
+msgstr "१ %(iso3)s (प्रति %(unit)s एकाइ) ="
+
+msgid "buy"
+msgstr "खरिद"
+
+msgid "sell"
+msgstr "बिक्री"
+
+msgid "Example"
+msgstr "उदाहरण"
+
+msgid "Enter an amount"
+msgstr "रकम प्रविष्ट गर्नुहोस्"
+
+msgid "Enter an amount and choose a currency to convert."
+msgstr "परिवर्तन गर्न रकम प्रविष्ट गरी मुद्रा छान्नुहोस्।"
+
+#, python-format
+msgid "Official Nepal Rastra Bank rate of %(date)s"
+msgstr "नेपाल राष्ट्र बैंकको आधिकारिक दर, %(date)s"
+
+msgid "nrb.org.np"
+msgstr "nrb.org.np"
+
+msgid ""
+"This is a reference rate. Banks and money changers quote slightly "
+"differently, so always compare before exchanging."
+msgstr ""
+"यो एक सन्दर्भ दर हो। बैंक र मुद्रा साटफेरकर्ताहरूले अलि फरक दर उल्लेख "
+"गर्छन्, त्यसैले साटासाट गर्नुअघि सधैं तुलना गर्नुहोस्।"
+
+msgid "Result"
+msgstr "नतिजा"
+
+msgid "Copied"
+msgstr "प्रतिलिपि भयो"
+
+msgid "Bikram Sambat (BS)"
+msgstr "विक्रम सम्वत (वि.सं.)"
+
+msgid "Gregorian (AD)"
+msgstr "ग्रेगोरियन (ई.सं.)"
+
+msgid "Monday"
+msgstr "सोमबार"
+
+msgid "Enter a date on either side to convert it."
+msgstr "परिवर्तन गर्न कुनै पनि एक तर्फ मिति प्रविष्ट गर्नुहोस्।"
+
+msgid "tola"
+msgstr "तोला"
+
+msgid "gram"
+msgstr "ग्राम"
+
+msgid "x 10g"
+msgstr "x १० ग्राम"
+
+msgid "2 tola of gold"
+msgstr "२ तोला सुन"
+
+msgid "Choose gold or silver"
+msgstr "सुन वा चाँदी छान्नुहोस्"
+
+msgid "Enter a weight and unit"
+msgstr "तौल र एकाइ प्रविष्ट गर्नुहोस्"
+
+msgid "See the value at today's rate"
+msgstr "आजको दरमा मूल्य हेर्नुहोस्"
+
+msgid "10 grams"
+msgstr "१० ग्राम"
+
+msgid "Up"
+msgstr "बढ्यो"
+
+msgid "Down"
+msgstr "घट्यो"
+
+msgid "No change"
+msgstr "कुनै परिवर्तन छैन"
+
+#, python-format
+msgid "Updated %(date)s"
+msgstr "%(date)s मा अद्यावधिक"
+
+msgid "Source: FENEGOSIDA"
+msgstr "स्रोत: फेनेगोसिडा"
+
+msgid "Rate not available right now."
+msgstr "दर अहिले उपलब्ध छैन।"
+
+msgid "Not enough history yet to show a trend."
+msgstr "प्रवृत्ति देखाउन पर्याप्त इतिहास अझै छैन।"
+
+msgid "View as a table"
+msgstr "तालिकाको रूपमा हेर्नुहोस्"
+
+msgid "Date"
+msgstr "मिति"
+
+msgid "Price per tola (NPR)"
+msgstr "प्रति तोला मूल्य (रु)"
+
+msgid "Breadcrumb"
+msgstr "ब्रेडक्रम्ब"
+
+msgid "Fee not verified yet"
+msgstr "शुल्क अझै प्रमाणित छैन"
+
+msgid "Lines marked Fee not verified yet are excluded from the totals below."
+msgstr "शुल्क अझै प्रमाणित छैन भनिएका लाइनहरू तलको जम्मामा समावेश गरिएको छैन।"
+
+msgid "Group total"
+msgstr "समूह जम्मा"
+
+msgid "No verified fees to total yet for this combination."
+msgstr "यो संयोजनको लागि अहिलेसम्म कुनै प्रमाणित शुल्क छैन।"
+
+msgid "Conservation area permit"
+msgstr "संरक्षण क्षेत्र अनुमति"
+
+msgid "TIMS card"
+msgstr "TIMS कार्ड"
+
+msgid ""
+"Choose a nationality category, number of travellers and days to see costs."
+msgstr "लागत हेर्न राष्ट्रियता वर्ग, यात्रुको सङ्ख्या र दिनहरू छान्नुहोस्।"
+
+msgid "Choose a trek region to get started."
+msgstr "सुरु गर्न एउटा ट्रेक क्षेत्र छान्नुहोस्।"
+
+msgid "Choose region"
+msgstr "क्षेत्र छान्नुहोस्"
+
+msgid "Choose nationality"
+msgstr "राष्ट्रियता छान्नुहोस्"
+
+msgid "See your total"
+msgstr "आफ्नो जम्मा हेर्नुहोस्"
+
+msgid "Good now"
+msgstr "अहिले उपयुक्त"
+
 msgid "Remove from saved places"
 msgstr "सुरक्षित ठाउँहरूबाट हटाउनुहोस्"
 
-#: templates/components/tourism/save_button.html:7
 msgid "Save this place"
 msgstr "यो ठाउँ सुरक्षित गर्नुहोस्"
 
-#: templates/components/tourism/trip_itinerary_section.html:4
 msgid "Itinerary"
 msgstr "यात्रा तालिका"
 
-#: templates/components/tourism/trip_itinerary_section.html:12
 msgid "Add a destination"
 msgstr "गन्तव्य थप्नुहोस्"
 
-#: templates/components/tourism/trip_itinerary_section.html:24
 msgid "Add to trip"
 msgstr "यात्रामा थप्नुहोस्"
 
-#: templates/components/tourism/trip_stop_item.html:12
-#: templates/tourism/itinerary_detail.html:20
 #, python-format
 msgid "Day %(day)s"
 msgstr "दिन %(day)s"
 
-#: templates/components/tourism/trip_stop_item.html:18
 msgid "Remove from trip"
 msgstr "यात्राबाट हटाउनुहोस्"
 
-#: templates/components/tourism/trip_stop_list.html:10
 msgid "No stops yet. Add a destination below to start your itinerary."
-msgstr "अहिलेसम्म कुनै पडाव छैन। आफ्नो यात्रा तालिका सुरु गर्न तल गन्तव्य थप्नुहोस्।"
+msgstr ""
+"अहिलेसम्म कुनै पडाव छैन। आफ्नो यात्रा तालिका सुरु गर्न तल गन्तव्य थप्नुहोस्।"
 
-#: templates/components/ui/source_receipt.html:5
 #, python-format
 msgid "Checked %(date)s"
 msgstr "%(date)s मा जाँचिएको"
 
-#: templates/components/ui/source_receipt.html:8
-#: templates/tourism/destination_detail.html:74
 msgid "Source"
 msgstr "स्रोत"
 
-#: templates/components/wallet/expiry_badge.html:7
 #, python-format
 msgid "Expires in %(counter)s day"
 msgid_plural "Expires in %(counter)s days"
 msgstr[0] "%(counter)s दिनमा म्याद सकिन्छ"
 msgstr[1] "%(counter)s दिनमा म्याद सकिन्छ"
 
-#: templates/components/wallet/item_card.html:11
-#: templates/components/wallet/item_card.html:13
 msgid "In Quick Access"
 msgstr "छिटो पहुँचमा"
 
-#: templates/components/wallet/pin_button.html:2
-#: templates/components/wallet/quick_card.html:54
 msgid "Remove from Quick Access"
 msgstr "छिटो पहुँचबाट हटाउनुहोस्"
 
-#: templates/components/wallet/pin_button.html:2
 msgid "Add to Quick Access"
 msgstr "छिटो पहुँचमा थप्नुहोस्"
 
-#: templates/components/wallet/quick_card.html:38
-#: templates/wallet/item_detail.html:76
 msgid "Open PDF"
 msgstr "PDF खोल्नुहोस्"
 
-#: templates/components/wallet/quick_card.html:44
-#: templates/wallet/item_detail.html:100
 msgid "Expires"
 msgstr "म्याद सकिन्छ"
 
-#: templates/components/wallet/quick_card.html:50
 msgid "Full details"
 msgstr "पूर्ण विवरण"
 
-#: templates/components/wallet/secret_value.html:10
 msgid "Show"
 msgstr "देखाउनुहोस्"
 
-#: templates/components/wallet/secret_value.html:11
 msgid "Hide"
 msgstr "लुकाउनुहोस्"
 
-#: templates/components/wallet/secret_value.html:18
-msgid "Copy"
-msgstr "प्रतिलिपि"
+msgid "About HamroNepal"
+msgstr "हाम्रो नेपालको बारेमा"
 
-#: templates/components/wallet/secret_value.html:19
-msgid "Copied"
-msgstr "प्रतिलिपि भयो"
+msgid ""
+"HamroNepal is a travel guide and a government process tracker for Nepal. It "
+"brings together destinations, trek permits, visa fees, festival dates and "
+"ready-made itineraries, alongside step-by-step guidance for processes like "
+"passports and business registration."
+msgstr ""
+"हाम्रो नेपाल नेपालको लागि एक यात्रा गाइड र सरकारी प्रक्रिया ट्र्याकर हो। "
+"यसले गन्तव्य, ट्रेक अनुमति, भिसा शुल्क, चाडपर्वको मिति र तयार यात्रा "
+"योजनाहरू, साथै राहदानी र व्यवसाय दर्ता जस्ता प्रक्रियाहरूको लागि चरण-दर-चरण "
+"मार्गदर्शन एकसाथ ल्याउँछ।"
 
-#: templates/core/dashboard.html:9
+msgid ""
+"Every fee, date and rule we publish carries a source link and the date it "
+"was last checked. If we can't verify something against an official source, "
+"we keep it as a draft and never show it to visitors."
+msgstr ""
+"हामीले प्रकाशित गर्ने हरेक शुल्क, मिति र नियमसँग स्रोत लिंक र अन्तिम जाँच "
+"गरिएको मिति हुन्छ। यदि हामी कुनै कुरा आधिकारिक स्रोतसँग पुष्टि गर्न सक्दैनौं"
+" भने, हामी यसलाई ड्राफ्टको रूपमा राख्छौं र आगन्तुकहरूलाई कहिल्यै "
+"देखाउँदैनौं।"
+
+msgid ""
+"HamroNepal is an independent project and is not affiliated with the "
+"Government of Nepal or any government office. Always confirm fees, rules and"
+" dates with the official source linked on each page before you rely on them."
+msgstr ""
+"हाम्रो नेपाल एक स्वतन्त्र परियोजना हो र नेपाल सरकार वा कुनै पनि सरकारी "
+"कार्यालयसँग सम्बद्ध छैन। भर पर्नुअघि शुल्क, नियम र मितिहरू प्रत्येक पृष्ठमा "
+"लिंक गरिएको आधिकारिक स्रोतसँग सधैं पुष्टि गर्नुहोस्।"
+
+#, python-format
+msgid ""
+"Questions, corrections or feedback are welcome on our <a "
+"href=\"%(contact_url)s\" class=\"text-primary hover:underline\">contact "
+"page</a>."
+msgstr ""
+"प्रश्न, सुधार वा प्रतिक्रिया हाम्रो <a href=\"%(contact_url)s\" "
+"class=\"text-primary hover:underline\">सम्पर्क पृष्ठमा</a> स्वागत छ।"
+
+msgid ""
+"Spotted a wrong fee, an outdated date, or something that doesn't look right?"
+" Let us know and we'll check it against the source."
+msgstr ""
+"गलत शुल्क, पुरानो मिति, वा केही ठीक नदेखेको फेला पार्नुभयो? हामीलाई थाहा "
+"दिनुहोस्, हामी यसलाई स्रोतसँग जाँच्नेछौं।"
+
+msgid "We read every message, though we can't always reply individually."
+msgstr "हामी हरेक सन्देश पढ्छौं, तर सधैं व्यक्तिगत रूपमा जवाफ दिन सक्दैनौं।"
+
 #, python-format
 msgid "Welcome back, %(name)s"
 msgstr "फेरि स्वागत छ, %(name)s"
 
-#: templates/core/dashboard.html:12
 #, python-format
 msgid "%(counter)s active journey"
 msgid_plural "%(counter)s active journeys"
 msgstr[0] "%(counter)s सक्रिय यात्रा"
 msgstr[1] "%(counter)s सक्रिय यात्रा"
 
-#: templates/core/dashboard.html:14
 #, python-format
 msgid "%(counter)s task needs attention"
 msgid_plural "%(counter)s tasks need attention"
 msgstr[0] "%(counter)s कार्यमा ध्यान चाहिन्छ"
 msgstr[1] "%(counter)s कार्यमा ध्यान चाहिन्छ"
 
-#: templates/core/dashboard.html:19
 msgid "Pending tasks"
 msgstr "बाँकी कार्यहरू"
 
-#: templates/core/dashboard.html:36
 #, python-format
 msgid "%(counter)s item, kept private"
 msgid_plural "%(counter)s items, kept private"
 msgstr[0] "%(counter)s वस्तु, निजी रूपमा राखिएको"
 msgstr[1] "%(counter)s वस्तु, निजी रूपमा राखिएका"
 
-#: templates/core/dashboard.html:38
 msgid "Keep your IDs, tickets, and reference numbers in one place."
 msgstr "आफ्ना परिचयपत्र, टिकट, र सन्दर्भ नम्बर एकै ठाउँमा राख्नुहोस्।"
 
-#: templates/core/dashboard.html:48
 msgid "Open wallet"
 msgstr "वालेट खोल्नुहोस्"
 
-#: templates/core/dashboard.html:63
 #, python-format
 msgid "Watching %(counter)s license for print status"
 msgid_plural "Watching %(counter)s licenses for print status"
 msgstr[0] "%(counter)s इजाजतपत्रको छपाइ स्थितिमा नजर राखिँदै"
 msgstr[1] "%(counter)s इजाजतपत्रहरूको छपाइ स्थितिमा नजर राखिँदै"
 
-#: templates/core/dashboard.html:65
 msgid ""
 "Check your smart license status and get emailed the moment it's printed."
-msgstr "तपाईंको स्मार्ट इजाजतपत्रको स्थिति जाँच गर्नुहोस् र छापिनेबित्तिकै इमेल पाउनुहोस्।"
+msgstr ""
+"तपाईंको स्मार्ट इजाजतपत्रको स्थिति जाँच गर्नुहोस् र छापिनेबित्तिकै इमेल "
+"पाउनुहोस्।"
 
-#: templates/core/dashboard.html:71 templates/licenses/check.html:25
 msgid "Check status"
 msgstr "स्थिति जाँच गर्नुहोस्"
 
-#: templates/core/dashboard.html:85 templates/wallet/item_form.html:116
 msgid "Cancel"
 msgstr "रद्द गर्नुहोस्"
 
-#: templates/core/dashboard.html:97
+msgid ""
+"Trek permit costs and BS/AD date conversion, ready whenever you need them."
+msgstr "ट्रेक अनुमति लागत र वि.सं./ई.सं. मिति परिवर्तन, जहिले पनि तयार।"
+
+msgid "Permit calculator"
+msgstr "अनुमति क्यालकुलेटर"
+
+msgid "Date converter"
+msgstr "मिति परिवर्तक"
+
 msgid "Upcoming deadlines"
 msgstr "आगामी म्यादहरू"
 
-#: templates/core/dashboard.html:99 templates/core/dashboard.html:126
 msgid "View all"
 msgstr "सबै हेर्नुहोस्"
 
-#: templates/core/dashboard.html:112
 msgid "Search a process"
 msgstr "प्रक्रिया खोज्नुहोस्"
 
-#: templates/core/dashboard.html:114
 msgid "Add a task"
 msgstr "कार्य थप्नुहोस्"
 
-#: templates/core/dashboard.html:124
 msgid "Recent notifications"
 msgstr "हालैका सूचनाहरू"
 
-#: templates/core/dashboard.html:139
 msgid "Recommended next"
 msgstr "अर्को सिफारिस"
 
-#: templates/core/dashboard.html:150
 msgid "Recently viewed"
 msgstr "भर्खरै हेरिएका"
 
-#: templates/core/dashboard.html:169
 msgid "Task title"
 msgstr "कार्यको शीर्षक"
 
-#: templates/core/dashboard.html:173
 msgid "Due date"
 msgstr "म्याद मिति"
 
-#: templates/core/dashboard.html:176
 msgid "Add task"
 msgstr "कार्य थप्नुहोस्"
 
-#: templates/core/dashboard.html:187
 msgid "Nothing needs your attention right now."
 msgstr "अहिले तपाईंको ध्यान चाहिने केही छैन।"
 
-#: templates/core/dashboard.html:201
 msgid "You're not tracking any processes yet."
 msgstr "तपाईंले अहिलेसम्म कुनै प्रक्रिया ट्र्याक गरिरहनुभएको छैन।"
 
-#: templates/core/dashboard.html:202
 msgid "Find one to get started."
 msgstr "सुरु गर्न एउटा खोज्नुहोस्।"
 
-#: templates/core/dashboard.html:213
 msgid "Document title"
 msgstr "कागजातको शीर्षक"
 
-#: templates/core/dashboard.html:217
 msgid "Document type"
 msgstr "कागजातको प्रकार"
 
-#: templates/core/dashboard.html:221
 msgid "Document image"
 msgstr "कागजातको तस्बिर"
 
-#: templates/core/dashboard.html:225
 msgid "Expiry date"
 msgstr "म्याद सकिने मिति"
 
-#: templates/core/dashboard.html:228
 msgid "Add document"
 msgstr "कागजात थप्नुहोस्"
 
-#: templates/core/dashboard.html:239
 msgid "No documents tracked yet. Add one above to get expiry reminders."
-msgstr "हालसम्म कुनै कागजात ट्र्याक गरिएको छैन। म्याद सम्झना पाउन माथि एउटा थप्नुहोस्।"
+msgstr ""
+"हालसम्म कुनै कागजात ट्र्याक गरिएको छैन। म्याद सम्झना पाउन माथि एउटा "
+"थप्नुहोस्।"
 
-#: templates/core/dashboard.html:255
 msgid "Save a process from its page to find it here later."
 msgstr "यहाँ पछि फेला पार्न कुनै प्रक्रिया यसको पृष्ठबाट सुरक्षित गर्नुहोस्।"
 
-#: templates/core/dashboard.html:280 templates/dashboard/deadlines.html:27
 msgid "Nothing completed yet."
 msgstr "हालसम्म केही सम्पन्न भएको छैन।"
 
-#: templates/core/legal/_base.html:7
 msgid "Last updated"
 msgstr "अन्तिम अपडेट"
 
-#: templates/core/legal/cookie_policy.html:9
 msgid "The short version"
 msgstr "छोटो सारांश"
 
-#: templates/core/legal/cookie_policy.html:10
 msgid ""
 "HamroNepal only uses cookies that are strictly necessary to make the site "
 "work: keeping you signed in, protecting your account, and remembering your "
-"language choice. We do not use advertising cookies, tracking cookies, or any "
-"third-party analytics, so we don't show a cookie consent banner — there is "
+"language choice. We do not use advertising cookies, tracking cookies, or any"
+" third-party analytics, so we don't show a cookie consent banner — there is "
 "nothing non-essential to ask your permission for. You can still control "
 "cookies through your browser settings at any time."
 msgstr ""
-"HamroNepal ले साइट चलाउन अत्यावश्यक कुकीहरू मात्र प्रयोग गर्छ: तपाईंलाई साइन इन राख्ने, "
-"तपाईंको खाता सुरक्षित गर्ने, र तपाईंको भाषा रोजाइ सम्झने। हामी विज्ञापन कुकी, ट्र्याकिङ "
-"कुकी, वा कुनै तेस्रो-पक्ष एनालिटिक्स प्रयोग गर्दैनौं, त्यसैले हामी कुकी सहमति ब्यानर देखाउँदैनौं "
-"— अनुमति माग्नुपर्ने गैर-अत्यावश्यक केही छैन। तपाईं जुनसुकै बेला आफ्नो ब्राउजर सेटिङबाट कुकी "
+"HamroNepal ले साइट चलाउन अत्यावश्यक कुकीहरू मात्र प्रयोग गर्छ: तपाईंलाई साइन"
+" इन राख्ने, तपाईंको खाता सुरक्षित गर्ने, र तपाईंको भाषा रोजाइ सम्झने। हामी "
+"विज्ञापन कुकी, ट्र्याकिङ कुकी, वा कुनै तेस्रो-पक्ष एनालिटिक्स प्रयोग "
+"गर्दैनौं, त्यसैले हामी कुकी सहमति ब्यानर देखाउँदैनौं — अनुमति माग्नुपर्ने "
+"गैर-अत्यावश्यक केही छैन। तपाईं जुनसुकै बेला आफ्नो ब्राउजर सेटिङबाट कुकी "
 "नियन्त्रण गर्न सक्नुहुन्छ।"
 
-#: templates/core/legal/cookie_policy.html:14
 msgid "Cookies we use"
 msgstr "हामीले प्रयोग गर्ने कुकीहरू"
 
-#: templates/core/legal/cookie_policy.html:19
 msgid "Cookie"
 msgstr "कुकी"
 
-#: templates/core/legal/cookie_policy.html:20
 msgid "Purpose"
 msgstr "उद्देश्य"
 
-#: templates/core/legal/cookie_policy.html:21
-#: templates/processes/process_detail.html:34
-#: templates/processes/process_detail.html:37
 msgid "Duration"
 msgstr "अवधि"
 
-#: templates/core/legal/cookie_policy.html:27
 msgid "Keeps you signed in between page visits."
 msgstr "तपाईंलाई पृष्ठहरू बीच साइन इन राख्छ।"
 
-#: templates/core/legal/cookie_policy.html:28
 msgid "Expires when your browser session ends."
 msgstr "तपाईंको ब्राउजर सत्र समाप्त हुँदा समाप्त हुन्छ।"
 
-#: templates/core/legal/cookie_policy.html:32
 msgid "Protects your account and forms from cross-site request forgery."
-msgstr "तपाईंको खाता र फारमहरूलाई क्रस-साइट रिक्वेस्ट फोर्जरीबाट सुरक्षा गर्छ।"
+msgstr ""
+"तपाईंको खाता र फारमहरूलाई क्रस-साइट रिक्वेस्ट फोर्जरीबाट सुरक्षा गर्छ।"
 
-#: templates/core/legal/cookie_policy.html:33
-#: templates/core/legal/cookie_policy.html:38
 msgid "About one year."
 msgstr "लगभग एक वर्ष।"
 
-#: templates/core/legal/cookie_policy.html:37
 msgid "Remembers whether you chose English or Nepali."
 msgstr "तपाईंले अङ्ग्रेजी वा नेपाली मध्ये कुन रोज्नुभयो भनी सम्झन्छ।"
 
-#: templates/core/legal/cookie_policy.html:46
 msgid "What we don't use"
 msgstr "हामीले प्रयोग नगर्ने कुराहरू"
 
-#: templates/core/legal/cookie_policy.html:47
 msgid ""
 "We don't run Google Analytics, advertising pixels, or any other third-party "
 "tracking script. Fonts and other assets on this site are hosted by us "
 "directly, not loaded from a third-party CDN, so visiting HamroNepal doesn't "
 "send your browser data to outside companies."
 msgstr ""
-"हामी Google Analytics, विज्ञापन पिक्सेल, वा अन्य कुनै तेस्रो-पक्ष ट्र्याकिङ स्क्रिप्ट "
-"चलाउँदैनौं। यस साइटका फन्ट र अन्य एसेटहरू हामी आफैंले होस्ट गर्छौं, तेस्रो-पक्ष CDN बाट लोड "
-"गरिँदैन, त्यसैले HamroNepal भ्रमण गर्दा तपाईंको ब्राउजर डेटा बाहिरी कम्पनीहरूमा जाँदैन।"
+"हामी Google Analytics, विज्ञापन पिक्सेल, वा अन्य कुनै तेस्रो-पक्ष ट्र्याकिङ "
+"स्क्रिप्ट चलाउँदैनौं। यस साइटका फन्ट र अन्य एसेटहरू हामी आफैंले होस्ट "
+"गर्छौं, तेस्रो-पक्ष CDN बाट लोड गरिँदैन, त्यसैले HamroNepal भ्रमण गर्दा "
+"तपाईंको ब्राउजर डेटा बाहिरी कम्पनीहरूमा जाँदैन।"
 
-#: templates/core/legal/cookie_policy.html:51
 msgid "Controlling cookies"
 msgstr "कुकी नियन्त्रण गर्ने"
 
-#: templates/core/legal/cookie_policy.html:52
 msgid ""
 "Every browser lets you block or delete cookies in its settings. Since our "
 "cookies are what keep you signed in, blocking them will sign you out and "
 "stop the language preference from being remembered, but the public parts of "
 "the site will still work."
 msgstr ""
-"हरेक ब्राउजरले आफ्नो सेटिङमा कुकी ब्लक वा मेटाउन दिन्छ। हाम्रा कुकीहरूले नै तपाईंलाई साइन "
-"इन राख्ने भएकाले, तिनलाई ब्लक गर्दा तपाईं साइन आउट हुनुहुनेछ र भाषा रोजाइ सम्झिने छैन, तर "
-"साइटका सार्वजनिक भागहरू भने चलिरहनेछन्।"
+"हरेक ब्राउजरले आफ्नो सेटिङमा कुकी ब्लक वा मेटाउन दिन्छ। हाम्रा कुकीहरूले नै "
+"तपाईंलाई साइन इन राख्ने भएकाले, तिनलाई ब्लक गर्दा तपाईं साइन आउट हुनुहुनेछ र"
+" भाषा रोजाइ सम्झिने छैन, तर साइटका सार्वजनिक भागहरू भने चलिरहनेछन्।"
 
-#: templates/core/legal/cookie_policy.html:56
-#: templates/core/legal/privacy_policy.html:97
-#: templates/core/legal/refund_policy.html:24
-#: templates/core/legal/terms.html:74
 msgid "Contact us"
 msgstr "हामीलाई सम्पर्क गर्नुहोस्"
 
-#: templates/core/legal/cookie_policy.html:57
-#: templates/core/legal/refund_policy.html:25
 msgid "Questions about this policy can be sent to"
 msgstr "यो नीतिका बारेमा प्रश्नहरू यहाँ पठाउन सकिन्छ"
 
-#: templates/core/legal/privacy_policy.html:10
 msgid ""
-"HamroNepal is currently run by an individual operator. A formal legal entity "
-"name has not yet been confirmed for this policy."
+"HamroNepal is currently run by an individual operator. A formal legal entity"
+" name has not yet been confirmed for this policy."
 msgstr ""
-"HamroNepal हाल एक व्यक्तिगत सञ्चालकद्वारा चलाइन्छ। यस नीतिका लागि औपचारिक कानूनी "
-"संस्थाको नाम अझै पुष्टि गरिएको छैन।"
+"HamroNepal हाल एक व्यक्तिगत सञ्चालकद्वारा चलाइन्छ। यस नीतिका लागि औपचारिक "
+"कानूनी संस्थाको नाम अझै पुष्टि गरिएको छैन।"
 
-#: templates/core/legal/privacy_policy.html:15
 msgid "Who this policy covers"
 msgstr "यो नीतिले के समेट्छ"
 
-#: templates/core/legal/privacy_policy.html:17
 msgid ""
 "HamroNepal (\"we\", \"us\") is an independent, unofficial resource that "
-"helps people in Nepal understand and track government processes, and explore "
-"travel destinations. This policy explains what information we collect "
+"helps people in Nepal understand and track government processes, and explore"
+" travel destinations. This policy explains what information we collect "
 "through hamronepal.com, why we collect it, and what choices you have. "
 "HamroNepal is not a government office, and using this site does not create "
 "any relationship with the Government of Nepal."
 msgstr ""
-"HamroNepal (\"हामी\") नेपालका मानिसहरूलाई सरकारी प्रक्रियाहरू बुझ्न र ट्र्याक गर्न, र "
-"यात्रा गन्तव्यहरू अन्वेषण गर्न मद्दत गर्ने एक स्वतन्त्र, अनौपचारिक स्रोत हो। यस नीतिले "
-"hamronepal.com मार्फत हामीले सङ्कलन गर्ने जानकारी, किन सङ्कलन गर्छौं, र तपाईंसँग के "
-"विकल्पहरू छन् भनी व्याख्या गर्छ। HamroNepal कुनै सरकारी कार्यालय होइन, र यो साइट "
-"प्रयोग गर्दा नेपाल सरकारसँग कुनै सम्बन्ध स्थापित हुँदैन।"
+"HamroNepal (\"हामी\") नेपालका मानिसहरूलाई सरकारी प्रक्रियाहरू बुझ्न र "
+"ट्र्याक गर्न, र यात्रा गन्तव्यहरू अन्वेषण गर्न मद्दत गर्ने एक स्वतन्त्र, "
+"अनौपचारिक स्रोत हो। यस नीतिले hamronepal.com मार्फत हामीले सङ्कलन गर्ने "
+"जानकारी, किन सङ्कलन गर्छौं, र तपाईंसँग के विकल्पहरू छन् भनी व्याख्या गर्छ। "
+"HamroNepal कुनै सरकारी कार्यालय होइन, र यो साइट प्रयोग गर्दा नेपाल सरकारसँग "
+"कुनै सम्बन्ध स्थापित हुँदैन।"
 
-#: templates/core/legal/privacy_policy.html:22
 msgid "Information we collect"
 msgstr "हामीले सङ्कलन गर्ने जानकारी"
 
-#: templates/core/legal/privacy_policy.html:23
 msgid ""
-"We only collect information you give us directly, or that is created by your "
-"own use of the site:"
+"We only collect information you give us directly, or that is created by your"
+" own use of the site:"
 msgstr ""
-"हामी तपाईंले सिधै हामीलाई दिनुभएको, वा तपाईंको आफ्नै साइट प्रयोगबाट सिर्जना भएको "
-"जानकारी मात्र सङ्कलन गर्छौं:"
+"हामी तपाईंले सिधै हामीलाई दिनुभएको, वा तपाईंको आफ्नै साइट प्रयोगबाट सिर्जना "
+"भएको जानकारी मात्र सङ्कलन गर्छौं:"
 
-#: templates/core/legal/privacy_policy.html:25
 msgid ""
 "Account information: your email address and password (stored as a secure "
 "hash, never in plain text). A phone number is optional."
 msgstr ""
-"खाता जानकारी: तपाईंको इमेल ठेगाना र पासवर्ड (सुरक्षित ह्यासको रूपमा राखिन्छ, कहिल्यै "
-"सादा पाठमा होइन)। फोन नम्बर वैकल्पिक हो।"
+"खाता जानकारी: तपाईंको इमेल ठेगाना र पासवर्ड (सुरक्षित ह्यासको रूपमा राखिन्छ,"
+" कहिल्यै सादा पाठमा होइन)। फोन नम्बर वैकल्पिक हो।"
 
-#: templates/core/legal/privacy_policy.html:26
 msgid ""
 "Profile information you choose to add: a display name, a short bio, a "
 "profile photo, and your municipality."
 msgstr ""
-"तपाईंले थप्ने प्रोफाइल जानकारी: प्रदर्शन नाम, छोटो परिचय, प्रोफाइल फोटो, र तपाईंको "
-"नगरपालिका।"
+"तपाईंले थप्ने प्रोफाइल जानकारी: प्रदर्शन नाम, छोटो परिचय, प्रोफाइल फोटो, र "
+"तपाईंको नगरपालिका।"
 
-#: templates/core/legal/privacy_policy.html:27
 msgid ""
-"Documents you choose to upload to your dashboard (for example, scans used to "
-"track a process). These are stored privately and are never made public or "
+"Documents you choose to upload to your dashboard (for example, scans used to"
+" track a process). These are stored privately and are never made public or "
 "shared."
 msgstr ""
-"तपाईंले आफ्नो ड्यासबोर्डमा अपलोड गर्ने कागजातहरू (जस्तै, प्रक्रिया ट्र्याक गर्न प्रयोग हुने "
-"स्क्यानहरू)। यी निजी रूपमा भण्डारण गरिन्छन् र कहिल्यै सार्वजनिक वा साझा गरिँदैनन्।"
+"तपाईंले आफ्नो ड्यासबोर्डमा अपलोड गर्ने कागजातहरू (जस्तै, प्रक्रिया ट्र्याक "
+"गर्न प्रयोग हुने स्क्यानहरू)। यी निजी रूपमा भण्डारण गरिन्छन् र कहिल्यै "
+"सार्वजनिक वा साझा गरिँदैनन्।"
 
-#: templates/core/legal/privacy_policy.html:28
 msgid ""
 "Items you choose to keep in your Wallet: a title, who issued it, optional "
 "reference numbers, QR code content, notes, dates, and an optional photo, "
@@ -1715,44 +1941,41 @@ msgid ""
 "they are saved, and files are stored privately. None of it is ever made "
 "public or shared."
 msgstr ""
-"तपाईंले आफ्नो वालेटमा राख्न रोज्ने वस्तुहरू: शीर्षक, जारी गर्ने निकाय, ऐच्छिक सन्दर्भ नम्बर, "
-"QR कोडको सामग्री, टिपोट, मितिहरू, र ऐच्छिक फोटो, स्क्यान, वा PDF। सन्दर्भ नम्बर, QR "
-"सामग्री, र टिपोट सुरक्षित गर्नुअघि एन्क्रिप्ट गरिन्छ, र फाइलहरू निजी रूपमा भण्डारण "
-"गरिन्छ। यी कुनै पनि कहिल्यै सार्वजनिक वा साझा गरिँदैनन्।"
+"तपाईंले आफ्नो वालेटमा राख्न रोज्ने वस्तुहरू: शीर्षक, जारी गर्ने निकाय, "
+"ऐच्छिक सन्दर्भ नम्बर, QR कोडको सामग्री, टिपोट, मितिहरू, र ऐच्छिक फोटो, "
+"स्क्यान, वा PDF। सन्दर्भ नम्बर, QR सामग्री, र टिपोट सुरक्षित गर्नुअघि "
+"एन्क्रिप्ट गरिन्छ, र फाइलहरू निजी रूपमा भण्डारण गरिन्छ। यी कुनै पनि कहिल्यै "
+"सार्वजनिक वा साझा गरिँदैनन्।"
 
-#: templates/core/legal/privacy_policy.html:29
 msgid ""
-"Your own activity on the site: tasks and deadlines you create, processes and "
-"destinations you save, and trips you plan."
+"Your own activity on the site: tasks and deadlines you create, processes and"
+" destinations you save, and trips you plan."
 msgstr ""
-"साइटमा तपाईंको आफ्नै गतिविधि: तपाईंले सिर्जना गर्ने कार्य र समयसीमा, तपाईंले सुरक्षित गर्ने "
-"प्रक्रिया र गन्तव्यहरू, र तपाईंले योजना बनाउने यात्राहरू।"
+"साइटमा तपाईंको आफ्नै गतिविधि: तपाईंले सिर्जना गर्ने कार्य र समयसीमा, तपाईंले"
+" सुरक्षित गर्ने प्रक्रिया र गन्तव्यहरू, र तपाईंले योजना बनाउने यात्राहरू।"
 
-#: templates/core/legal/privacy_policy.html:30
 msgid ""
 "Basic technical data every web server logs, such as your IP address and "
 "browser type, kept only in standard server logs."
 msgstr ""
-"हरेक वेब सर्भरले लग गर्ने आधारभूत प्राविधिक डेटा, जस्तै तपाईंको IP ठेगाना र ब्राउजर प्रकार, "
-"केवल मानक सर्भर लगमा राखिन्छ।"
+"हरेक वेब सर्भरले लग गर्ने आधारभूत प्राविधिक डेटा, जस्तै तपाईंको IP ठेगाना र "
+"ब्राउजर प्रकार, केवल मानक सर्भर लगमा राखिन्छ।"
 
-#: templates/core/legal/privacy_policy.html:32
 msgid ""
 "You never need to give us your citizenship number, passport number, or any "
-"government login credentials to use HamroNepal. Everything in your Wallet is "
-"optional. If you choose to keep an ID reference number there, it is "
+"government login credentials to use HamroNepal. Everything in your Wallet is"
+" optional. If you choose to keep an ID reference number there, it is "
 "encrypted, but please do not store passwords or government portal logins."
 msgstr ""
-"HamroNepal प्रयोग गर्न तपाईंले हामीलाई आफ्नो नागरिकता नम्बर, राहदानी नम्बर, वा कुनै "
-"सरकारी लगइन विवरण दिनु पर्दैन। वालेटमा राख्ने सबै कुरा ऐच्छिक हो। यदि तपाईंले त्यहाँ "
-"परिचयपत्रको सन्दर्भ नम्बर राख्न रोज्नुभयो भने त्यो एन्क्रिप्ट गरिन्छ, तर कृपया पासवर्ड वा "
-"सरकारी पोर्टलको लगइन विवरण नराख्नुहोस्।"
+"HamroNepal प्रयोग गर्न तपाईंले हामीलाई आफ्नो नागरिकता नम्बर, राहदानी नम्बर, "
+"वा कुनै सरकारी लगइन विवरण दिनु पर्दैन। वालेटमा राख्ने सबै कुरा ऐच्छिक हो। "
+"यदि तपाईंले त्यहाँ परिचयपत्रको सन्दर्भ नम्बर राख्न रोज्नुभयो भने त्यो "
+"एन्क्रिप्ट गरिन्छ, तर कृपया पासवर्ड वा सरकारी पोर्टलको लगइन विवरण "
+"नराख्नुहोस्।"
 
-#: templates/core/legal/privacy_policy.html:36
 msgid "Cookies"
 msgstr "कुकीहरू"
 
-#: templates/core/legal/privacy_policy.html:39
 #, python-format
 msgid ""
 "We use a small number of strictly necessary cookies to keep you signed in, "
@@ -1761,330 +1984,296 @@ msgid ""
 "See our <a href=\"%(cookie_policy_url)s\">Cookie Policy</a> for the full "
 "list."
 msgstr ""
-"हामी तपाईंलाई साइन इन राख्न, तपाईंको खाता सुरक्षित गर्न, र तपाईंको भाषा रोजाइ सम्झन "
-"थोरै अत्यावश्यक कुकीहरू मात्र प्रयोग गर्छौं। हामी विज्ञापन वा ट्र्याकिङ कुकी प्रयोग गर्दैनौं, "
-"र कुनै एनालिटिक्स स्क्रिप्ट पनि चलाउँदैनौं। पूरा सूचीका लागि हाम्रो <a "
-"href=\"%(cookie_policy_url)s\">कुकी नीति</a> हेर्नुहोस्।"
+"हामी तपाईंलाई साइन इन राख्न, तपाईंको खाता सुरक्षित गर्न, र तपाईंको भाषा "
+"रोजाइ सम्झन थोरै अत्यावश्यक कुकीहरू मात्र प्रयोग गर्छौं। हामी विज्ञापन वा "
+"ट्र्याकिङ कुकी प्रयोग गर्दैनौं, र कुनै एनालिटिक्स स्क्रिप्ट पनि चलाउँदैनौं। "
+"पूरा सूचीका लागि हाम्रो <a href=\"%(cookie_policy_url)s\">कुकी नीति</a> "
+"हेर्नुहोस्।"
 
-#: templates/core/legal/privacy_policy.html:44
 msgid "How we use your information"
 msgstr "हामी तपाईंको जानकारी कसरी प्रयोग गर्छौं"
 
-#: templates/core/legal/privacy_policy.html:46
 msgid "To create and secure your account, and to sign you in."
 msgstr "तपाईंको खाता सिर्जना र सुरक्षित गर्न, र तपाईंलाई साइन इन गराउन।"
 
-#: templates/core/legal/privacy_policy.html:47
 msgid ""
 "To operate the features you use: tracking processes, storing your documents "
 "and wallet items, reminding you before deadlines, and planning trips."
 msgstr ""
-"तपाईंले प्रयोग गर्ने सुविधाहरू सञ्चालन गर्न: प्रक्रिया ट्र्याक गर्ने, तपाईंका कागजात र वालेट "
-"वस्तुहरू भण्डारण गर्ने, समयसीमा अघि सम्झाउने, र यात्रा योजना बनाउने।"
+"तपाईंले प्रयोग गर्ने सुविधाहरू सञ्चालन गर्न: प्रक्रिया ट्र्याक गर्ने, "
+"तपाईंका कागजात र वालेट वस्तुहरू भण्डारण गर्ने, समयसीमा अघि सम्झाउने, र "
+"यात्रा योजना बनाउने।"
 
-#: templates/core/legal/privacy_policy.html:48
 msgid ""
-"To send account-related emails: verifying your address, password resets, and "
-"deadline reminders you can control from your dashboard."
+"To send account-related emails: verifying your address, password resets, and"
+" deadline reminders you can control from your dashboard."
 msgstr ""
-"खातासँग सम्बन्धित इमेलहरू पठाउन: तपाईंको ठेगाना प्रमाणीकरण, पासवर्ड रिसेट, र तपाईंले "
-"आफ्नो ड्यासबोर्डबाट नियन्त्रण गर्न सक्ने समयसीमा सम्झना।"
+"खातासँग सम्बन्धित इमेलहरू पठाउन: तपाईंको ठेगाना प्रमाणीकरण, पासवर्ड रिसेट, र"
+" तपाईंले आफ्नो ड्यासबोर्डबाट नियन्त्रण गर्न सक्ने समयसीमा सम्झना।"
 
-#: templates/core/legal/privacy_policy.html:49
 msgid "To keep the site secure and prevent abuse."
 msgstr "साइटलाई सुरक्षित राख्न र दुरुपयोग रोक्न।"
 
-#: templates/core/legal/privacy_policy.html:51
 msgid ""
 "We do not use your information for advertising, and we do not build "
 "behavioral profiles about you."
 msgstr ""
-"हामी तपाईंको जानकारी विज्ञापनका लागि प्रयोग गर्दैनौं, र तपाईंको बारेमा व्यवहारगत "
-"प्रोफाइल पनि बनाउँदैनौं।"
+"हामी तपाईंको जानकारी विज्ञापनका लागि प्रयोग गर्दैनौं, र तपाईंको बारेमा "
+"व्यवहारगत प्रोफाइल पनि बनाउँदैनौं।"
 
-#: templates/core/legal/privacy_policy.html:55
 msgid "How we share your information"
 msgstr "हामी तपाईंको जानकारी कसरी साझा गर्छौं"
 
-#: templates/core/legal/privacy_policy.html:57
 msgid ""
 "We do not sell your information, and we do not share it with advertisers or "
 "data brokers. We share information only with the service providers strictly "
-"necessary to run the site, such as our email delivery provider (used only to "
-"send you the account emails described above), and our hosting provider. We "
+"necessary to run the site, such as our email delivery provider (used only to"
+" send you the account emails described above), and our hosting provider. We "
 "may disclose information if required by law or to protect the security of "
 "the site and its users."
 msgstr ""
-"हामी तपाईंको जानकारी बेच्दैनौं, र विज्ञापनदाता वा डेटा ब्रोकरहरूसँग साझा गर्दैनौं। हामी "
-"साइट चलाउन अत्यावश्यक सेवा प्रदायकहरूसँग मात्र जानकारी साझा गर्छौं, जस्तै हाम्रो इमेल "
-"डेलिभरी प्रदायक (माथि उल्लेखित खाता इमेलहरू पठाउन मात्र प्रयोग हुने), र हाम्रो होस्टिङ "
-"प्रदायक। कानूनद्वारा आवश्यक भएमा वा साइट र प्रयोगकर्ताहरूको सुरक्षाका लागि हामीले "
-"जानकारी खुलासा गर्न सक्छौं।"
+"हामी तपाईंको जानकारी बेच्दैनौं, र विज्ञापनदाता वा डेटा ब्रोकरहरूसँग साझा "
+"गर्दैनौं। हामी साइट चलाउन अत्यावश्यक सेवा प्रदायकहरूसँग मात्र जानकारी साझा "
+"गर्छौं, जस्तै हाम्रो इमेल डेलिभरी प्रदायक (माथि उल्लेखित खाता इमेलहरू पठाउन "
+"मात्र प्रयोग हुने), र हाम्रो होस्टिङ प्रदायक। कानूनद्वारा आवश्यक भएमा वा "
+"साइट र प्रयोगकर्ताहरूको सुरक्षाका लागि हामीले जानकारी खुलासा गर्न सक्छौं।"
 
-#: templates/core/legal/privacy_policy.html:62
 msgid "Data security"
 msgstr "डेटा सुरक्षा"
 
-#: templates/core/legal/privacy_policy.html:64
 msgid "Passwords are never stored in plain text."
 msgstr "पासवर्डहरू कहिल्यै सादा पाठमा भण्डारण गरिँदैनन्।"
 
-#: templates/core/legal/privacy_policy.html:65
 msgid ""
 "The site is served over HTTPS, and session and login cookies are marked "
 "secure."
-msgstr "साइट HTTPS मार्फत सेवा गरिन्छ, र सत्र र लगइन कुकीहरू सुरक्षित चिन्हित छन्।"
+msgstr ""
+"साइट HTTPS मार्फत सेवा गरिन्छ, र सत्र र लगइन कुकीहरू सुरक्षित चिन्हित छन्।"
 
-#: templates/core/legal/privacy_policy.html:66
 msgid ""
 "Documents you upload are stored in private storage that only your own "
 "account can access, not a public folder."
 msgstr ""
-"तपाईंले अपलोड गर्ने कागजातहरू निजी भण्डारणमा राखिन्छन् जुन तपाईंको आफ्नै खाताले मात्र पहुँच "
-"गर्न सक्छ, कुनै सार्वजनिक फोल्डरमा होइन।"
+"तपाईंले अपलोड गर्ने कागजातहरू निजी भण्डारणमा राखिन्छन् जुन तपाईंको आफ्नै "
+"खाताले मात्र पहुँच गर्न सक्छ, कुनै सार्वजनिक फोल्डरमा होइन।"
 
-#: templates/core/legal/privacy_policy.html:67
 msgid ""
 "Wallet reference numbers, QR code content, and notes are encrypted before "
 "they are written to our database, and Wallet pages are never cached by your "
 "browser."
 msgstr ""
-"वालेटका सन्दर्भ नम्बर, QR कोडको सामग्री, र टिपोट हाम्रो डाटाबेसमा लेखिनुअघि एन्क्रिप्ट "
-"गरिन्छ, र वालेटका पृष्ठहरू तपाईंको ब्राउजरले कहिल्यै क्यास गर्दैन।"
+"वालेटका सन्दर्भ नम्बर, QR कोडको सामग्री, र टिपोट हाम्रो डाटाबेसमा लेखिनुअघि "
+"एन्क्रिप्ट गरिन्छ, र वालेटका पृष्ठहरू तपाईंको ब्राउजरले कहिल्यै क्यास "
+"गर्दैन।"
 
-#: templates/core/legal/privacy_policy.html:69
 msgid ""
 "No system is perfectly secure, and we cannot guarantee absolute security, "
 "but we take reasonable, real technical steps to protect your information."
 msgstr ""
-"कुनै पनि प्रणाली पूर्णतया सुरक्षित हुँदैन, र हामी पूर्ण सुरक्षाको ग्यारेन्टी दिन सक्दैनौं, तर "
-"तपाईंको जानकारी सुरक्षित गर्न हामी उचित, वास्तविक प्राविधिक कदमहरू चाल्छौं।"
+"कुनै पनि प्रणाली पूर्णतया सुरक्षित हुँदैन, र हामी पूर्ण सुरक्षाको ग्यारेन्टी"
+" दिन सक्दैनौं, तर तपाईंको जानकारी सुरक्षित गर्न हामी उचित, वास्तविक "
+"प्राविधिक कदमहरू चाल्छौं।"
 
-#: templates/core/legal/privacy_policy.html:73
 msgid "How long we keep your information"
 msgstr "हामी तपाईंको जानकारी कति समय राख्छौं"
 
-#: templates/core/legal/privacy_policy.html:74
 msgid ""
 "We keep your account information for as long as your account is active. If "
 "you ask us to delete your account, we will delete your personal information "
 "within a reasonable time, except where we are required to keep certain "
 "records by law."
 msgstr ""
-"तपाईंको खाता सक्रिय रहेसम्म हामी तपाईंको खाता जानकारी राख्छौं। यदि तपाईंले हामीलाई "
-"आफ्नो खाता मेटाउन भन्नुभयो भने, कानूनले केही अभिलेख राख्न आवश्यक पारेको अवस्था बाहेक, हामी "
-"तपाईंको व्यक्तिगत जानकारी उचित समयभित्र मेटाउँछौं।"
+"तपाईंको खाता सक्रिय रहेसम्म हामी तपाईंको खाता जानकारी राख्छौं। यदि तपाईंले "
+"हामीलाई आफ्नो खाता मेटाउन भन्नुभयो भने, कानूनले केही अभिलेख राख्न आवश्यक "
+"पारेको अवस्था बाहेक, हामी तपाईंको व्यक्तिगत जानकारी उचित समयभित्र मेटाउँछौं।"
 
-#: templates/core/legal/privacy_policy.html:78
 msgid "Your rights and choices"
 msgstr "तपाईंका अधिकार र विकल्पहरू"
 
-#: templates/core/legal/privacy_policy.html:80
 msgid ""
 "You can view and update your profile information at any time from your "
 "account settings."
 msgstr ""
-"तपाईं जुनसुकै बेला आफ्नो खाता सेटिङबाट प्रोफाइल जानकारी हेर्न र अद्यावधिक गर्न सक्नुहुन्छ।"
+"तपाईं जुनसुकै बेला आफ्नो खाता सेटिङबाट प्रोफाइल जानकारी हेर्न र अद्यावधिक "
+"गर्न सक्नुहुन्छ।"
 
-#: templates/core/legal/privacy_policy.html:81
 msgid ""
 "You can delete individual documents, wallet items, tasks, saved places, and "
 "trips yourself from your dashboard."
 msgstr ""
-"तपाईं आफ्नो ड्यासबोर्डबाट व्यक्तिगत कागजात, वालेट वस्तु, कार्य, सुरक्षित ठाउँ, र यात्राहरू "
-"आफैं मेटाउन सक्नुहुन्छ।"
+"तपाईं आफ्नो ड्यासबोर्डबाट व्यक्तिगत कागजात, वालेट वस्तु, कार्य, सुरक्षित "
+"ठाउँ, र यात्राहरू आफैं मेटाउन सक्नुहुन्छ।"
 
-#: templates/core/legal/privacy_policy.html:82
 msgid ""
-"To request a copy of your data, or to delete your account entirely, email us "
-"at"
+"To request a copy of your data, or to delete your account entirely, email us"
+" at"
 msgstr ""
-"आफ्नो डेटाको प्रतिलिपि माग्न, वा आफ्नो खाता पूर्ण रूपमा मेटाउन, हामीलाई यहाँ इमेल गर्नुहोस्"
+"आफ्नो डेटाको प्रतिलिपि माग्न, वा आफ्नो खाता पूर्ण रूपमा मेटाउन, हामीलाई यहाँ"
+" इमेल गर्नुहोस्"
 
-#: templates/core/legal/privacy_policy.html:82
 msgid "and we will handle your request promptly."
 msgstr "र हामी तपाईंको अनुरोध चाँडै सम्बोधन गर्नेछौं।"
 
-#: templates/core/legal/privacy_policy.html:87
 msgid "Children's privacy"
 msgstr "बालबालिकाको गोपनीयता"
 
-#: templates/core/legal/privacy_policy.html:88
 msgid ""
 "HamroNepal is not directed at children, and you must be at least 16 years "
 "old to create an account. We do not knowingly collect information from "
 "children under 16."
 msgstr ""
-"HamroNepal बालबालिकाका लागि लक्षित छैन, र खाता सिर्जना गर्न तपाईं कम्तीमा १६ वर्ष "
-"उमेरको हुनुपर्छ। हामी जानीजानी १६ वर्षभन्दा कम उमेरका बालबालिकाबाट जानकारी सङ्कलन "
-"गर्दैनौं।"
+"HamroNepal बालबालिकाका लागि लक्षित छैन, र खाता सिर्जना गर्न तपाईं कम्तीमा १६"
+" वर्ष उमेरको हुनुपर्छ। हामी जानीजानी १६ वर्षभन्दा कम उमेरका बालबालिकाबाट "
+"जानकारी सङ्कलन गर्दैनौं।"
 
-#: templates/core/legal/privacy_policy.html:92
 msgid "Changes to this policy"
 msgstr "यस नीतिमा परिवर्तन"
 
-#: templates/core/legal/privacy_policy.html:93
 msgid ""
 "If we make a meaningful change to this policy, we will update the date at "
 "the top of this page."
 msgstr ""
-"यदि हामीले यस नीतिमा महत्त्वपूर्ण परिवर्तन गर्यौं भने, हामी यस पृष्ठको माथिको मिति "
-"अद्यावधिक गर्नेछौं।"
+"यदि हामीले यस नीतिमा महत्त्वपूर्ण परिवर्तन गर्यौं भने, हामी यस पृष्ठको "
+"माथिको मिति अद्यावधिक गर्नेछौं।"
 
-#: templates/core/legal/privacy_policy.html:98
 msgid ""
 "Questions about this policy, or requests about your data, can be sent to"
-msgstr "यस नीतिका बारेमा प्रश्नहरू, वा तपाईंको डेटाका बारेमा अनुरोधहरू, यहाँ पठाउन सकिन्छ"
+msgstr ""
+"यस नीतिका बारेमा प्रश्नहरू, वा तपाईंको डेटाका बारेमा अनुरोधहरू, यहाँ पठाउन "
+"सकिन्छ"
 
-#: templates/core/legal/refund_policy.html:9
 msgid "HamroNepal does not charge for anything"
 msgstr "HamroNepal ले कुनै पनि कुराको शुल्क लिँदैन"
 
-#: templates/core/legal/refund_policy.html:10
 msgid ""
 "Every feature on HamroNepal, from tracking a government process to planning "
-"a trip, is free to use. We do not sell subscriptions, one-time purchases, or "
-"any paid feature, so there is no payment made to HamroNepal to refund."
+"a trip, is free to use. We do not sell subscriptions, one-time purchases, or"
+" any paid feature, so there is no payment made to HamroNepal to refund."
 msgstr ""
-"सरकारी प्रक्रिया ट्र्याक गर्नेदेखि यात्रा योजना बनाउनेसम्म, HamroNepal का हरेक सुविधा "
-"प्रयोग गर्न निःशुल्क छन्। हामी सदस्यता, एकल खरिद, वा कुनै पनि सशुल्क सुविधा बेच्दैनौं, त्यसैले "
-"HamroNepal लाई फिर्ता गर्नुपर्ने कुनै भुक्तानी हुँदैन।"
+"सरकारी प्रक्रिया ट्र्याक गर्नेदेखि यात्रा योजना बनाउनेसम्म, HamroNepal का "
+"हरेक सुविधा प्रयोग गर्न निःशुल्क छन्। हामी सदस्यता, एकल खरिद, वा कुनै पनि "
+"सशुल्क सुविधा बेच्दैनौं, त्यसैले HamroNepal लाई फिर्ता गर्नुपर्ने कुनै "
+"भुक्तानी हुँदैन।"
 
-#: templates/core/legal/refund_policy.html:14
 msgid "Government fees"
 msgstr "सरकारी शुल्क"
 
-#: templates/core/legal/refund_policy.html:15
 msgid ""
 "Some government processes shown on HamroNepal involve an official fee. That "
 "fee is always paid directly to the relevant government office or its own "
 "payment system, not to HamroNepal, and we never see or handle that payment. "
 "Refunds for a government fee are decided entirely by that government office "
-"under its own rules — HamroNepal has no ability to issue or influence such a "
-"refund."
+"under its own rules — HamroNepal has no ability to issue or influence such a"
+" refund."
 msgstr ""
-"HamroNepal मा देखाइएका केही सरकारी प्रक्रियाहरूमा आधिकारिक शुल्क लाग्छ। त्यो शुल्क सधैं "
-"सम्बन्धित सरकारी कार्यालय वा त्यसको आफ्नै भुक्तानी प्रणालीमा सिधै तिरिन्छ, HamroNepal "
-"लाई होइन, र हामी त्यो भुक्तानी कहिल्यै देख्दैनौं वा ह्यान्डल गर्दैनौं। सरकारी शुल्कको फिर्ता "
-"पूर्ण रूपमा त्यो सरकारी कार्यालयले आफ्नै नियमअन्तर्गत निर्णय गर्छ — HamroNepal सँग त्यस्तो "
-"फिर्ता जारी वा प्रभाव पार्ने कुनै क्षमता छैन।"
+"HamroNepal मा देखाइएका केही सरकारी प्रक्रियाहरूमा आधिकारिक शुल्क लाग्छ। त्यो"
+" शुल्क सधैं सम्बन्धित सरकारी कार्यालय वा त्यसको आफ्नै भुक्तानी प्रणालीमा "
+"सिधै तिरिन्छ, HamroNepal लाई होइन, र हामी त्यो भुक्तानी कहिल्यै देख्दैनौं वा"
+" ह्यान्डल गर्दैनौं। सरकारी शुल्कको फिर्ता पूर्ण रूपमा त्यो सरकारी कार्यालयले"
+" आफ्नै नियमअन्तर्गत निर्णय गर्छ — HamroNepal सँग त्यस्तो फिर्ता जारी वा "
+"प्रभाव पार्ने कुनै क्षमता छैन।"
 
-#: templates/core/legal/refund_policy.html:19
 msgid "If this changes"
 msgstr "यदि यो परिवर्तन भयो भने"
 
-#: templates/core/legal/refund_policy.html:20
 msgid ""
 "If we ever introduce a paid feature in the future, we will publish a real "
 "refund policy for it here before it launches."
 msgstr ""
-"यदि भविष्यमा हामीले कुनै सशुल्क सुविधा ल्यायौं भने, त्यो सुरु हुनुअघि हामी यहाँ त्यसको लागि "
-"वास्तविक फिर्ता नीति प्रकाशित गर्नेछौं।"
+"यदि भविष्यमा हामीले कुनै सशुल्क सुविधा ल्यायौं भने, त्यो सुरु हुनुअघि हामी "
+"यहाँ त्यसको लागि वास्तविक फिर्ता नीति प्रकाशित गर्नेछौं।"
 
-#: templates/core/legal/terms.html:9
 msgid "Acceptance of these terms"
 msgstr "यी सर्तहरूको स्वीकृति"
 
-#: templates/core/legal/terms.html:10
 msgid ""
-"By creating an account or using HamroNepal, you agree to these terms. If you "
-"do not agree, please do not use the site."
+"By creating an account or using HamroNepal, you agree to these terms. If you"
+" do not agree, please do not use the site."
 msgstr ""
-"खाता सिर्जना गरेर वा HamroNepal प्रयोग गरेर, तपाईं यी सर्तहरूमा सहमत हुनुहुन्छ। यदि "
-"तपाईं सहमत हुनुहुन्न भने, कृपया साइट प्रयोग नगर्नुहोस्।"
+"खाता सिर्जना गरेर वा HamroNepal प्रयोग गरेर, तपाईं यी सर्तहरूमा सहमत "
+"हुनुहुन्छ। यदि तपाईं सहमत हुनुहुन्न भने, कृपया साइट प्रयोग नगर्नुहोस्।"
 
-#: templates/core/legal/terms.html:14
 msgid "What HamroNepal is"
 msgstr "HamroNepal के हो"
 
-#: templates/core/legal/terms.html:15
 msgid ""
 "HamroNepal is a free, independent, unofficial resource that explains "
 "government processes in Nepal and lets you track your own progress through "
 "them, and a separate section for exploring travel destinations in Nepal. "
-"HamroNepal is not a government office, is not affiliated with the Government "
-"of Nepal, and does not submit applications, collect government fees, or make "
-"decisions on your behalf. Every process page links to the relevant official "
-"government source, which is always the final authority."
+"HamroNepal is not a government office, is not affiliated with the Government"
+" of Nepal, and does not submit applications, collect government fees, or "
+"make decisions on your behalf. Every process page links to the relevant "
+"official government source, which is always the final authority."
 msgstr ""
-"HamroNepal नेपालका सरकारी प्रक्रियाहरू व्याख्या गर्ने र तपाईंलाई तिनीहरूमा आफ्नै प्रगति "
-"ट्र्याक गर्न दिने एक निःशुल्क, स्वतन्त्र, अनौपचारिक स्रोत हो, र नेपालका यात्रा गन्तव्यहरू "
-"अन्वेषण गर्नका लागि छुट्टै खण्ड पनि हो। HamroNepal कुनै सरकारी कार्यालय होइन, नेपाल "
-"सरकारसँग सम्बद्ध छैन, र तपाईंको तर्फबाट आवेदन पेस गर्दैन, सरकारी शुल्क सङ्कलन गर्दैन, वा "
-"निर्णय लिँदैन। हरेक प्रक्रिया पृष्ठले सम्बन्धित आधिकारिक सरकारी स्रोतमा लिङ्क गर्छ, जुन सधैं "
+"HamroNepal नेपालका सरकारी प्रक्रियाहरू व्याख्या गर्ने र तपाईंलाई तिनीहरूमा "
+"आफ्नै प्रगति ट्र्याक गर्न दिने एक निःशुल्क, स्वतन्त्र, अनौपचारिक स्रोत हो, र"
+" नेपालका यात्रा गन्तव्यहरू अन्वेषण गर्नका लागि छुट्टै खण्ड पनि हो। "
+"HamroNepal कुनै सरकारी कार्यालय होइन, नेपाल सरकारसँग सम्बद्ध छैन, र तपाईंको "
+"तर्फबाट आवेदन पेस गर्दैन, सरकारी शुल्क सङ्कलन गर्दैन, वा निर्णय लिँदैन। हरेक"
+" प्रक्रिया पृष्ठले सम्बन्धित आधिकारिक सरकारी स्रोतमा लिङ्क गर्छ, जुन सधैं "
 "अन्तिम आधिकारिक स्रोत हो।"
 
-#: templates/core/legal/terms.html:19
 msgid "No fees for using this site"
 msgstr "यो साइट प्रयोग गर्न कुनै शुल्क छैन"
 
-#: templates/core/legal/terms.html:20
 msgid ""
 "HamroNepal does not charge you anything to use the site. If a government "
 "process involves an official fee, you pay that fee directly to the relevant "
 "government office or its own payment system, never through HamroNepal."
 msgstr ""
-"HamroNepal ले साइट प्रयोग गर्न तपाईंसँग कुनै शुल्क लिँदैन। यदि कुनै सरकारी प्रक्रियामा "
-"आधिकारिक शुल्क लाग्छ भने, तपाईंले त्यो शुल्क सम्बन्धित सरकारी कार्यालय वा त्यसको आफ्नै "
-"भुक्तानी प्रणालीमा सिधै तिर्नुहुन्छ, कहिल्यै HamroNepal मार्फत होइन।"
+"HamroNepal ले साइट प्रयोग गर्न तपाईंसँग कुनै शुल्क लिँदैन। यदि कुनै सरकारी "
+"प्रक्रियामा आधिकारिक शुल्क लाग्छ भने, तपाईंले त्यो शुल्क सम्बन्धित सरकारी "
+"कार्यालय वा त्यसको आफ्नै भुक्तानी प्रणालीमा सिधै तिर्नुहुन्छ, कहिल्यै "
+"HamroNepal मार्फत होइन।"
 
-#: templates/core/legal/terms.html:24
 msgid "Your account"
 msgstr "तपाईंको खाता"
 
-#: templates/core/legal/terms.html:26
 msgid "You must be at least 16 years old to create an account."
 msgstr "खाता सिर्जना गर्न तपाईं कम्तीमा १६ वर्ष उमेरको हुनुपर्छ।"
 
-#: templates/core/legal/terms.html:27
 msgid ""
 "You are responsible for keeping your password secure and for all activity "
 "under your account."
 msgstr ""
-"आफ्नो पासवर्ड सुरक्षित राख्ने र आफ्नो खाताअन्तर्गत हुने सबै गतिविधिको जिम्मेवारी तपाईंको हो।"
+"आफ्नो पासवर्ड सुरक्षित राख्ने र आफ्नो खाताअन्तर्गत हुने सबै गतिविधिको "
+"जिम्मेवारी तपाईंको हो।"
 
-#: templates/core/legal/terms.html:28
 msgid ""
 "You must give us an accurate email address, since it is used to verify your "
 "account and for password resets."
 msgstr ""
-"तपाईंले हामीलाई सही इमेल ठेगाना दिनुपर्छ, किनभने यो तपाईंको खाता प्रमाणीकरण र पासवर्ड "
-"रिसेटका लागि प्रयोग हुन्छ।"
+"तपाईंले हामीलाई सही इमेल ठेगाना दिनुपर्छ, किनभने यो तपाईंको खाता प्रमाणीकरण "
+"र पासवर्ड रिसेटका लागि प्रयोग हुन्छ।"
 
-#: templates/core/legal/terms.html:33
 msgid "Acceptable use"
 msgstr "स्वीकार्य प्रयोग"
 
-#: templates/core/legal/terms.html:34
 msgid "You agree not to:"
 msgstr "तपाईं निम्न नगर्न सहमत हुनुहुन्छ:"
 
-#: templates/core/legal/terms.html:36
 msgid "Use the site for any unlawful purpose."
 msgstr "साइटलाई कुनै गैरकानूनी उद्देश्यका लागि प्रयोग गर्नु।"
 
-#: templates/core/legal/terms.html:37
 msgid "Attempt to gain unauthorized access to another user's account or data."
-msgstr "अर्को प्रयोगकर्ताको खाता वा डेटामा अनधिकृत पहुँच प्राप्त गर्ने प्रयास गर्नु।"
+msgstr ""
+"अर्को प्रयोगकर्ताको खाता वा डेटामा अनधिकृत पहुँच प्राप्त गर्ने प्रयास गर्नु।"
 
-#: templates/core/legal/terms.html:38
 msgid ""
-"Upload content that is unlawful, or that you do not have the right to upload."
+"Upload content that is unlawful, or that you do not have the right to "
+"upload."
 msgstr "गैरकानूनी सामग्री, वा अपलोड गर्ने अधिकार नभएको सामग्री अपलोड गर्नु।"
 
-#: templates/core/legal/terms.html:39
 msgid ""
-"Interfere with the normal operation of the site, including through automated "
-"scraping at a scale that disrupts the service."
+"Interfere with the normal operation of the site, including through automated"
+" scraping at a scale that disrupts the service."
 msgstr ""
-"साइटको सामान्य सञ्चालनमा हस्तक्षेप गर्नु, सेवामा अवरोध पुर्याउने हदसम्मको स्वचालित "
-"स्क्र्यापिङ सहित।"
+"साइटको सामान्य सञ्चालनमा हस्तक्षेप गर्नु, सेवामा अवरोध पुर्याउने हदसम्मको "
+"स्वचालित स्क्र्यापिङ सहित।"
 
-#: templates/core/legal/terms.html:44
 msgid "Content you submit"
 msgstr "तपाईंले पेस गर्ने सामग्री"
 
-#: templates/core/legal/terms.html:45
 msgid ""
 "Documents and Wallet items you add to your own account remain yours; they "
 "are private to your account and are never published. If you submit a public "
@@ -2092,36 +2281,34 @@ msgid ""
 "write, and we may remove content that is false, abusive, or unlawful. "
 "Published experiences require our review before they appear publicly."
 msgstr ""
-"तपाईंले आफ्नो खातामा थप्ने कागजात र वालेट वस्तुहरू तपाईंकै रहन्छन्; ती तपाईंको खातामा निजी "
-"हुन्छन् र कहिल्यै प्रकाशित गरिँदैनन्। यदि तपाईंले कुनै प्रक्रियाबारे सार्वजनिक अनुभव वा टिप्पणी "
-"पेश गर्नुभयो भने, तपाईंले लेखेको कुराको जिम्मेवारी तपाईंकै हुन्छ, र हामी गलत, अपमानजनक, वा "
-"गैरकानुनी सामग्री हटाउन सक्छौं। प्रकाशित अनुभवहरू सार्वजनिक रूपमा देखिनुअघि हाम्रो समीक्षा "
+"तपाईंले आफ्नो खातामा थप्ने कागजात र वालेट वस्तुहरू तपाईंकै रहन्छन्; ती "
+"तपाईंको खातामा निजी हुन्छन् र कहिल्यै प्रकाशित गरिँदैनन्। यदि तपाईंले कुनै "
+"प्रक्रियाबारे सार्वजनिक अनुभव वा टिप्पणी पेश गर्नुभयो भने, तपाईंले लेखेको "
+"कुराको जिम्मेवारी तपाईंकै हुन्छ, र हामी गलत, अपमानजनक, वा गैरकानुनी सामग्री "
+"हटाउन सक्छौं। प्रकाशित अनुभवहरू सार्वजनिक रूपमा देखिनुअघि हाम्रो समीक्षा "
 "आवश्यक पर्छ।"
 
-#: templates/core/legal/terms.html:49
 msgid "No warranty"
 msgstr "कुनै वारेन्टी छैन"
 
-#: templates/core/legal/terms.html:50
 msgid ""
 "We work to keep process information accurate and cite an official source "
 "with a verification date on every process, but government requirements, "
 "fees, and procedures can change without notice. HamroNepal is provided “as "
 "is”, without warranty of any kind, and you should always confirm current "
-"requirements with the official government source linked on each process page "
-"before relying on them."
+"requirements with the official government source linked on each process page"
+" before relying on them."
 msgstr ""
-"हामी प्रक्रिया जानकारी सही राख्न र हरेक प्रक्रियामा प्रमाणीकरण मितिसहित आधिकारिक "
-"स्रोत उल्लेख गर्न काम गर्छौं, तर सरकारी आवश्यकता, शुल्क, र प्रक्रियाहरू सूचनाविना परिवर्तन "
-"हुन सक्छन्। HamroNepal कुनै पनि किसिमको वारेन्टीविना, “जस्तो छ त्यस्तै” उपलब्ध गराइन्छ, र "
-"भर पर्नुअघि तपाईंले सधैं हरेक प्रक्रिया पृष्ठमा लिङ्क गरिएको आधिकारिक सरकारी स्रोतसँग "
-"हालको आवश्यकता पुष्टि गर्नुपर्छ।"
+"हामी प्रक्रिया जानकारी सही राख्न र हरेक प्रक्रियामा प्रमाणीकरण मितिसहित "
+"आधिकारिक स्रोत उल्लेख गर्न काम गर्छौं, तर सरकारी आवश्यकता, शुल्क, र "
+"प्रक्रियाहरू सूचनाविना परिवर्तन हुन सक्छन्। HamroNepal कुनै पनि किसिमको "
+"वारेन्टीविना, “जस्तो छ त्यस्तै” उपलब्ध गराइन्छ, र भर पर्नुअघि तपाईंले सधैं "
+"हरेक प्रक्रिया पृष्ठमा लिङ्क गरिएको आधिकारिक सरकारी स्रोतसँग हालको आवश्यकता "
+"पुष्टि गर्नुपर्छ।"
 
-#: templates/core/legal/terms.html:54
 msgid "Limitation of liability"
 msgstr "दायित्वको सीमितता"
 
-#: templates/core/legal/terms.html:55
 msgid ""
 "To the fullest extent permitted by law, HamroNepal and its operator are not "
 "liable for any loss or damage arising from your use of the site, including "
@@ -2129,730 +2316,832 @@ msgid ""
 "Nothing in these terms limits liability that cannot be limited under "
 "applicable law."
 msgstr ""
-"कानूनले अनुमति दिने हदसम्म, तपाईंको साइट प्रयोगबाट उत्पन्न हुने कुनै पनि हानि वा "
-"नोक्सानीका लागि, पछि पुरानो वा गलत साबित हुने जानकारीमा भर परेकोसमेत, HamroNepal र "
-"यसको सञ्चालक जिम्मेवार हुनेछैनन्। यी सर्तहरूमा कुनै पनि कुराले लागू कानूनअन्तर्गत सीमित गर्न "
-"नमिल्ने दायित्व सीमित गर्दैन।"
+"कानूनले अनुमति दिने हदसम्म, तपाईंको साइट प्रयोगबाट उत्पन्न हुने कुनै पनि "
+"हानि वा नोक्सानीका लागि, पछि पुरानो वा गलत साबित हुने जानकारीमा भर "
+"परेकोसमेत, HamroNepal र यसको सञ्चालक जिम्मेवार हुनेछैनन्। यी सर्तहरूमा कुनै "
+"पनि कुराले लागू कानूनअन्तर्गत सीमित गर्न नमिल्ने दायित्व सीमित गर्दैन।"
 
-#: templates/core/legal/terms.html:59
 msgid "Suspending or ending accounts"
 msgstr "खाता निलम्बन वा अन्त्य गर्ने"
 
-#: templates/core/legal/terms.html:60
 msgid ""
 "We may suspend or terminate an account that violates these terms. You may "
 "stop using the site, or ask us to delete your account, at any time."
 msgstr ""
-"यी सर्तहरू उल्लङ्घन गर्ने खातालाई हामीले निलम्बन वा अन्त्य गर्न सक्छौं। तपाईं जुनसुकै बेला "
-"साइट प्रयोग रोक्न, वा हामीलाई आफ्नो खाता मेटाउन भन्न सक्नुहुन्छ।"
+"यी सर्तहरू उल्लङ्घन गर्ने खातालाई हामीले निलम्बन वा अन्त्य गर्न सक्छौं। "
+"तपाईं जुनसुकै बेला साइट प्रयोग रोक्न, वा हामीलाई आफ्नो खाता मेटाउन भन्न "
+"सक्नुहुन्छ।"
 
-#: templates/core/legal/terms.html:64
 msgid "Changes to these terms"
 msgstr "यी सर्तहरूमा परिवर्तन"
 
-#: templates/core/legal/terms.html:65
 msgid ""
 "If we make a meaningful change to these terms, we will update the date at "
 "the top of this page."
 msgstr ""
-"यदि हामीले यी सर्तहरूमा महत्त्वपूर्ण परिवर्तन गर्यौं भने, हामी यस पृष्ठको माथिको मिति "
-"अद्यावधिक गर्नेछौं।"
+"यदि हामीले यी सर्तहरूमा महत्त्वपूर्ण परिवर्तन गर्यौं भने, हामी यस पृष्ठको "
+"माथिको मिति अद्यावधिक गर्नेछौं।"
 
-#: templates/core/legal/terms.html:69
 msgid "Governing law"
 msgstr "लागू हुने कानून"
 
-#: templates/core/legal/terms.html:70
 msgid "These terms are governed by the laws of Nepal."
 msgstr "यी सर्तहरू नेपालको कानूनद्वारा नियन्त्रित हुन्छन्।"
 
-#: templates/core/legal/terms.html:75
 msgid "Questions about these terms can be sent to"
 msgstr "यी सर्तहरूका बारेमा प्रश्नहरू यहाँ पठाउन सकिन्छ"
 
-#: templates/dashboard/_base.html:13
 msgid "Open menu"
 msgstr "मेनु खोल्नुहोस्"
 
-#: templates/dashboard/deadlines.html:9
 msgid "Every task and document deadline in one place."
 msgstr "सबै कार्य र कागजातका म्यादहरू एकै ठाउँमा।"
 
-#: templates/dashboard/deadlines.html:25
 msgid "Nothing overdue. You're on top of things."
 msgstr "कुनै पनि म्याद नाघेको छैन। तपाईं सबै कुरामा अगाडि हुनुहुन्छ।"
 
-#: templates/dashboard/deadlines.html:29
 msgid "Nothing due this week."
 msgstr "यस हप्ता कुनै म्याद छैन।"
 
-#: templates/dashboard/deadlines.html:31
 msgid "Nothing due this month."
 msgstr "यस महिना कुनै म्याद छैन।"
 
-#: templates/dashboard/deadlines.html:33
 msgid "Nothing further out yet."
 msgstr "हाल पछिको कुनै म्याद छैन।"
 
-#: templates/dashboard/deadlines.html:35
 msgid "Nothing upcoming. Add a task or document to get reminders here."
 msgstr "हाल कुनै आगामी म्याद छैन। यहाँ सम्झना पाउन कार्य वा कागजात थप्नुहोस्।"
 
-#: templates/dashboard/notifications.html:11
 msgid "Deadlines, journey progress, and updates to processes you follow."
-msgstr "म्यादहरू, यात्रा प्रगति, र तपाईंले पछ्याइरहनुभएका प्रक्रियाहरूका अपडेटहरू।"
+msgstr ""
+"म्यादहरू, यात्रा प्रगति, र तपाईंले पछ्याइरहनुभएका प्रक्रियाहरूका अपडेटहरू।"
 
-#: templates/dashboard/notifications.html:17
 msgid "Mark all read"
 msgstr "सबै पढिएको चिन्ह लगाउनुहोस्"
 
-#: templates/dashboard/notifications.html:30
 msgid "You're all caught up."
 msgstr "तपाईं सबै कुरामा अद्यावधिक हुनुहुन्छ।"
 
-#: templates/licenses/check.html:4
 msgid "Check your driving license status"
 msgstr "तपाईंको सवारी चालक अनुमतिपत्रको स्थिति जाँच गर्नुहोस्"
 
-#: templates/licenses/check.html:17
 msgid "Is my smart license printed yet?"
 msgstr "के मेरो स्मार्ट इजाजतपत्र छापियो?"
 
-#: templates/licenses/check.html:20
 msgid ""
 "Check your Nepal smart driving license print status without scrolling "
 "through DOTM's published lists. If it isn't ready, we'll email you the "
 "moment it is."
 msgstr ""
-"DOTM ले प्रकाशित गरेको सूचीहरू स्क्रोल नगरीकनै तपाईंको नेपाल स्मार्ट सवारी चालक "
-"अनुमतिपत्रको छपाइ स्थिति जाँच गर्नुहोस्। तयार नभएमा, तयार भएको बित्तिकै हामी तपाईंलाई "
-"इमेल गर्नेछौं।"
+"DOTM ले प्रकाशित गरेको सूचीहरू स्क्रोल नगरीकनै तपाईंको नेपाल स्मार्ट सवारी "
+"चालक अनुमतिपत्रको छपाइ स्थिति जाँच गर्नुहोस्। तयार नभएमा, तयार भएको बित्तिकै"
+" हामी तपाईंलाई इमेल गर्नेछौं।"
 
-#: templates/licenses/check.html:41
 msgid "License Printed!"
 msgstr "इजाजतपत्र छापियो!"
 
-#: templates/licenses/check.html:42
 msgid "This license is printed and ready for pickup."
 msgstr "यो इजाजतपत्र छापिएको र लिन तयार छ।"
 
-#: templates/licenses/check.html:48 templates/licenses/check.html:100
 msgid "Searched license number"
 msgstr "खोजिएको इजाजतपत्र नम्बर"
 
-#: templates/licenses/check.html:53 templates/licenses/check.html:105
 msgid "Current printing status"
 msgstr "हालको छपाइ स्थिति"
 
-#: templates/licenses/check.html:56
 msgid "Printed / ready for pickup"
 msgstr "छापिएको / लिन तयार"
 
-#: templates/licenses/check.html:63
 msgid "Name"
 msgstr "नाम"
 
-#: templates/licenses/check.html:69
 msgid "Collection office"
 msgstr "संकलन कार्यालय"
 
-#: templates/licenses/check.html:75
-#: templates/tourism/destination_detail.html:26
 msgid "Category"
 msgstr "श्रेणी"
 
-#: templates/licenses/check.html:82
-#: templates/licenses/email/license_ready.txt:6
 msgid ""
 "This is based on records mirrored from the Department of Transport "
 "Management (DOTM) and is not an official source. Please confirm with your "
 "local transport office before visiting."
 msgstr ""
 "यो यातायात व्यवस्था विभाग (DOTM) बाट मिरर गरिएको रेकर्डमा आधारित हो र यो "
-"आधिकारिक स्रोत होइन। जानुअघि कृपया आफ्नो स्थानीय यातायात कार्यालयमा सुनिश्चित गर्नुहोस्।"
+"आधिकारिक स्रोत होइन। जानुअघि कृपया आफ्नो स्थानीय यातायात कार्यालयमा "
+"सुनिश्चित गर्नुहोस्।"
 
-#: templates/licenses/check.html:93
 msgid "Not Printed Yet"
 msgstr "अहिलेसम्म नछापिएको"
 
-#: templates/licenses/check.html:94
 msgid ""
 "This license number was not found in the latest printed smart card batches."
-msgstr "यो इजाजतपत्र नम्बर पछिल्लो छापिएको स्मार्ट कार्ड ब्याचहरूमा फेला परेन।"
+msgstr ""
+"यो इजाजतपत्र नम्बर पछिल्लो छापिएको स्मार्ट कार्ड ब्याचहरूमा फेला परेन।"
 
-#: templates/licenses/check.html:108
 msgid "Not printed / in queue"
 msgstr "नछापिएको / पालोमा"
 
-#: templates/licenses/check.html:119
 msgid "You're on the list"
 msgstr "तपाईं सूचीमा हुनुहुन्छ"
 
-#: templates/licenses/check.html:121
 #, python-format
 msgid "We'll email %(email)s the moment this license is reported printed."
-msgstr "यो इजाजतपत्र छापिएको रिपोर्ट आएको बित्तिकै हामी %(email)s मा इमेल गर्नेछौं।"
+msgstr ""
+"यो इजाजतपत्र छापिएको रिपोर्ट आएको बित्तिकै हामी %(email)s मा इमेल गर्नेछौं।"
 
-#: templates/licenses/check.html:133
 msgid "Get notified when it's printed"
 msgstr "छापिएपछि सूचना पाउनुहोस्"
 
-#: templates/licenses/check.html:135
 #, python-format
 msgid ""
 "Never keep checking manually. We'll notify %(email)s automatically the "
 "moment DOTM publishes your printed license record."
 msgstr ""
-"बारम्बार आफैं जाँच नगर्नुहोस्। DOTM ले तपाईंको छापिएको इजाजतपत्र रेकर्ड प्रकाशित गरेको "
-"बित्तिकै हामी स्वतः %(email)s लाई सूचित गर्नेछौं।"
+"बारम्बार आफैं जाँच नगर्नुहोस्। DOTM ले तपाईंको छापिएको इजाजतपत्र रेकर्ड "
+"प्रकाशित गरेको बित्तिकै हामी स्वतः %(email)s लाई सूचित गर्नेछौं।"
 
-#: templates/licenses/check.html:141
 msgid "Next scheduled sync"
 msgstr "अर्को तोकिएको सिंक"
 
-#: templates/licenses/check.html:143
 msgid "in"
 msgstr "भित्र"
 
-#: templates/licenses/check.html:150
 msgid "Notify me via email"
 msgstr "इमेलमार्फत सूचित गर्नुहोस्"
 
-#: templates/licenses/check.html:154
 msgid ""
 "Zero spam. We'll only email you once, the moment your license card is "
 "printed."
 msgstr ""
-"कुनै स्प्याम छैन। तपाईंको इजाजतपत्र कार्ड छापिएको क्षण मात्र हामी तपाईंलाई एकपटक इमेल "
-"गर्नेछौं।"
+"कुनै स्प्याम छैन। तपाईंको इजाजतपत्र कार्ड छापिएको क्षण मात्र हामी तपाईंलाई "
+"एकपटक इमेल गर्नेछौं।"
 
-#: templates/licenses/check.html:162
 msgid "Why is my license not ready yet?"
 msgstr "मेरो इजाजतपत्र अझै किन तयार भएन?"
 
-#: templates/licenses/check.html:164
 msgid "Your smart card may still be in the DOTM printing backlog."
 msgstr "तपाईंको स्मार्ट कार्ड अझै DOTM को छपाइ ब्याकलगमा हुन सक्छ।"
 
-#: templates/licenses/check.html:165
 msgid ""
 "The transport office may have printed the card but not yet published the "
 "list online."
 msgstr ""
-"यातायात कार्यालयले कार्ड छापिसकेको हुन सक्छ तर अझै अनलाइन सूची प्रकाशित गरेको छैन।"
+"यातायात कार्यालयले कार्ड छापिसकेको हुन सक्छ तर अझै अनलाइन सूची प्रकाशित "
+"गरेको छैन।"
 
-#: templates/licenses/check.html:166
 msgid "Double-check your 12-digit number against your receipt or old license."
-msgstr "आफ्नो १२-अंकको नम्बर रसिद वा पुरानो इजाजतपत्रसँग दोहोर्याएर जाँच गर्नुहोस्।"
+msgstr ""
+"आफ्नो १२-अंकको नम्बर रसिद वा पुरानो इजाजतपत्रसँग दोहोर्याएर जाँच गर्नुहोस्।"
 
-#: templates/licenses/check.html:167
 msgid ""
 "Recently passed your exam? It can take several months due to the nationwide "
 "smart card shortage."
 msgstr ""
-"भर्खरै परीक्षा पास गर्नुभयो? राष्ट्रव्यापी स्मार्ट कार्ड अभावका कारण यसमा धेरै महिना लाग्न "
-"सक्छ।"
+"भर्खरै परीक्षा पास गर्नुभयो? राष्ट्रव्यापी स्मार्ट कार्ड अभावका कारण यसमा "
+"धेरै महिना लाग्न सक्छ।"
 
-#: templates/licenses/check.html:172
 msgid ""
 "Check back in a few days. You can also view published PDF lists directly at"
 msgstr ""
-"केही दिनपछि फेरि जाँच गर्नुहोस्। तपाईं प्रकाशित PDF सूचीहरू सिधै यहाँ पनि हेर्न सक्नुहुन्छ"
+"केही दिनपछि फेरि जाँच गर्नुहोस्। तपाईं प्रकाशित PDF सूचीहरू सिधै यहाँ पनि "
+"हेर्न सक्नुहुन्छ"
 
-#: templates/licenses/check.html:179
 msgid "Check another license number"
 msgstr "अर्को इजाजतपत्र नम्बर जाँच गर्नुहोस्"
 
-#: templates/licenses/check.html:192
 msgid ""
 "Data is mirrored from the Department of Transport Management (DOTM) and is "
 "not an official source. Always confirm with your local transport office "
 "before visiting."
 msgstr ""
-"डाटा यातायात व्यवस्था विभाग (DOTM) बाट मिरर गरिएको हो र यो आधिकारिक स्रोत होइन। "
-"जानुअघि सधैं आफ्नो स्थानीय यातायात कार्यालयमा सुनिश्चित गर्नुहोस्।"
+"डाटा यातायात व्यवस्था विभाग (DOTM) बाट मिरर गरिएको हो र यो आधिकारिक स्रोत "
+"होइन। जानुअघि सधैं आफ्नो स्थानीय यातायात कार्यालयमा सुनिश्चित गर्नुहोस्।"
 
-#: templates/licenses/email/license_ready.txt:1
 #, python-format
 msgid "Good news — your driving license %(number)s has been reported printed."
-msgstr "शुभ समाचार — तपाईंको ड्राइभिङ लाइसेन्स %(number)s छापिएको रिपोर्ट गरिएको छ।"
+msgstr ""
+"शुभ समाचार — तपाईंको ड्राइभिङ लाइसेन्स %(number)s छापिएको रिपोर्ट गरिएको छ।"
 
-#: templates/licenses/email/license_ready.txt:3
 #, python-format
 msgid "Collection office: %(office)s"
 msgstr "संकलन कार्यालय: %(office)s"
 
-#: templates/licenses/email/license_ready.txt:4
 #, python-format
 msgid "Name on record: %(name)s"
 msgstr "रेकर्डमा रहेको नाम: %(name)s"
 
-#: templates/processes/partials/_requirement_item.html:7
-#: templates/processes/partials/_step_item.html:7
-#: templates/tasks/partials/_task_item.html:5
 msgid "Toggle complete"
 msgstr "पूरा भएको टगल गर्नुहोस्"
 
-#: templates/processes/partials/_requirement_item.html:21
-#: templates/processes/process_detail.html:81
 msgid "optional"
 msgstr "वैकल्पिक"
 
-#: templates/processes/partials/_search_results.html:10
 #, python-format
 msgid "No processes found for \"%(query)s\" yet."
 msgstr "\"%(query)s\" का लागि हालसम्म कुनै प्रक्रिया फेला परेन।"
 
-#: templates/processes/partials/_search_results.html:14
 msgid "No processes published yet."
 msgstr "हालसम्म कुनै प्रक्रिया प्रकाशित छैन।"
 
-#: templates/processes/partials/_step_item.html:26
-#: templates/processes/process_detail.html:65
 msgid "Fee"
 msgstr "शुल्क"
 
-#: templates/processes/process_detail.html:17
 #, python-format
 msgid "Verified %(date)s"
 msgstr "%(date)s मा प्रमाणित"
 
-#: templates/processes/process_detail.html:31
 msgid "Authority"
 msgstr "निकाय"
 
-#: templates/processes/process_detail.html:39
-#: templates/processes/process_detail.html:41
 msgid "days"
 msgstr "दिन"
 
-#: templates/processes/process_detail.html:45
-msgid "Fees"
-msgstr "शुल्कहरू"
-
-#: templates/processes/process_detail.html:50
 msgid "Eligibility"
 msgstr "योग्यता"
 
-#: templates/processes/process_detail.html:91
 msgid "Frequently asked questions"
 msgstr "बारम्बार सोधिने प्रश्नहरू"
 
-#: templates/processes/process_detail.html:105
 msgid "Official sources"
 msgstr "आधिकारिक स्रोतहरू"
 
-#: templates/processes/process_detail.html:111
 #, python-format
 msgid "verified %(date)s"
 msgstr "%(date)s मा प्रमाणित"
 
-#: templates/processes/process_detail.html:122
 #, python-format
 msgid "You're tracking this process. Status: %(status)s"
 msgstr "तपाईं यो प्रक्रिया ट्र्याक गरिरहनुभएको छ। स्थिति: %(status)s"
 
-#: templates/processes/process_detail.html:125
 msgid "Continue tracking"
 msgstr "ट्र्याकिङ जारी राख्नुहोस्"
 
-#: templates/processes/process_detail.html:131
 msgid "Are you applying as an individual or a business?"
 msgstr "के तपाईं व्यक्तिगत रूपमा वा व्यवसायको रूपमा आवेदन गर्दै हुनुहुन्छ?"
 
-#: templates/processes/process_detail.html:141
 msgid "Start tracking"
 msgstr "ट्र्याकिङ सुरु गर्नुहोस्"
 
-#: templates/processes/process_detail.html:149
 msgid "to save this process and track your progress."
 msgstr "यो प्रक्रिया सुरक्षित गर्न र आफ्नो प्रगति ट्र्याक गर्न।"
 
-#: templates/processes/process_list.html:29
 msgid "No processes published in this category yet."
 msgstr "यस श्रेणीमा हालसम्म कुनै प्रक्रिया प्रकाशित छैन।"
 
-#: templates/processes/search_results.html:5
 #, python-format
 msgid "Search: %(query)s"
 msgstr "खोज: %(query)s"
 
-#: templates/processes/track_progress.html:4
 msgid "Tracking"
 msgstr "ट्र्याकिङ"
 
-#: templates/processes/track_progress.html:11
 msgid "Your progress"
 msgstr "तपाईंको प्रगति"
 
-#: templates/processes/track_progress.html:15
 msgid "of checklist items complete"
 msgstr "जाँचसूची वस्तुहरू पूरा भयो"
 
-#: templates/processes/track_progress.html:19
 msgid "Status"
 msgstr "स्थिति"
 
-#: templates/processes/track_progress.html:27
 msgid "Update status"
 msgstr "स्थिति अपडेट गर्नुहोस्"
 
-#: templates/processes/track_progress.html:36
 msgid "Save checklist to Wallet"
 msgstr "जाँचसूची वालेटमा सुरक्षित गर्नुहोस्"
 
-#: templates/tasks/partials/_task_item.html:20
 msgid "Due"
 msgstr "म्याद"
 
-#: templates/tasks/partials/_task_item.html:24
 msgid "Delete this task?"
 msgstr "यो कार्य मेटाउने हो?"
 
-#: templates/tasks/partials/_task_item.html:26
 msgid "Delete task"
 msgstr "कार्य मेटाउनुहोस्"
 
-#: templates/tourism/_subnav.html:4
+#, python-format
+msgid "%(iso3)s to NPR"
+msgstr "%(iso3)s देखि NPR"
+
+msgid "Amount"
+msgstr "रकम"
+
+msgid "Currency"
+msgstr "मुद्रा"
+
+msgid "Swap"
+msgstr "साटासाट"
+
+msgid "Convert"
+msgstr "परिवर्तन गर्नुहोस्"
+
+msgid "Rates today"
+msgstr "आजका दरहरू"
+
+msgid "Buy"
+msgstr "खरिद"
+
+msgid "Sell"
+msgstr "बिक्री"
+
+msgid ""
+"Rates are NPR per unit shown (not per 1), per the Nepal Rastra Bank's "
+"published unit for each currency."
+msgstr ""
+"दरहरू देखाइएको एकाइ अनुसार (प्रति १ होइन) रुपैयाँमा हुन्, नेपाल राष्ट्र "
+"बैंकले हरेक मुद्राको लागि प्रकाशित गरेको एकाइ अनुसार।"
+
+msgid ""
+"Convert any date between the Bikram Sambat (BS) and Gregorian (AD) "
+"calendars, both ways."
+msgstr ""
+"विक्रम सम्वत (वि.सं.) र ग्रेगोरियन (ई.सं.) पात्रोको बीचमा कुनै पनि मिति, "
+"दुवै तर्फ, परिवर्तन गर्नुहोस्।"
+
+msgid "BS to AD"
+msgstr "वि.सं. देखि ई.सं."
+
+msgid "AD to BS"
+msgstr "ई.सं. देखि वि.सं."
+
+msgid "Year"
+msgstr "वर्ष"
+
+msgid "Month"
+msgstr "महिना"
+
+msgid "Day"
+msgstr "दिन"
+
+#, python-format
+msgid "Supported range: BS %(min_year)s–%(max_year)s"
+msgstr "समर्थित दायरा: वि.सं. %(min_year)s–%(max_year)s"
+
+#, python-format
+msgid "Supported range: AD %(min_date)s to %(max_date)s"
+msgstr "समर्थित दायरा: ई.सं. %(min_date)s देखि %(max_date)s सम्म"
+
+msgid "What is Bikram Sambat (BS)?"
+msgstr "विक्रम सम्वत (वि.सं.) के हो?"
+
+msgid ""
+"Bikram Sambat is Nepal's official calendar, used for government records, "
+"holidays and most everyday dates within Nepal."
+msgstr ""
+"विक्रम सम्वत नेपालको आधिकारिक पात्रो हो, जुन सरकारी अभिलेख, बिदाहरू र "
+"नेपालभित्रका अधिकांश दैनिक मितिहरूका लागि प्रयोग हुन्छ।"
+
+msgid "How far ahead is BS from AD?"
+msgstr "वि.सं. ई.सं. भन्दा कति वर्ष अगाडि छ?"
+
+msgid ""
+"BS is currently 56 or 57 years ahead of AD. The gap changes by one year in "
+"mid-April, since the BS new year falls then rather than on January 1."
+msgstr ""
+"वि.सं. हाल ई.सं. भन्दा ५६ वा ५७ वर्ष अगाडि छ। यो अन्तर मध्य-अप्रिलमा एक "
+"वर्षले परिवर्तन हुन्छ, किनभने वि.सं. को नयाँ वर्ष जनवरी १ को सट्टा त्यतिबेला"
+" सुरु हुन्छ।"
+
+msgid "Why do Nepali month lengths vary?"
+msgstr "नेपाली महिनाहरूको लम्बाइ किन फरक हुन्छ?"
+
+msgid ""
+"Unlike the Gregorian calendar's fixed month lengths, each BS month's length "
+"(29 to 32 days) is set individually so the calendar stays aligned with the "
+"solar year, and can differ from one year to the next."
+msgstr ""
+"ग्रेगोरियन पात्रोका स्थिर महिना लम्बाइहरूको विपरीत, प्रत्येक वि.सं. महिनाको "
+"लम्बाइ (२९ देखि ३२ दिनसम्म) छुट्टाछुट्टै तोकिन्छ ताकि पात्रो सौर्य वर्षसँग "
+"मिलिरहोस्, र यो वर्षैपिच्छे फरक हुन सक्छ।"
+
+msgid "Which years does this converter support?"
+msgstr "यो परिवर्तकले कुन वर्षहरू समर्थन गर्छ?"
+
+#, python-format
+msgid "BS %(min_year)s to %(max_year)s"
+msgstr "वि.सं. %(min_year)s देखि %(max_year)s सम्म"
+
+#, python-format
+msgid "AD %(min_date)s to %(max_date)s"
+msgstr "ई.सं. %(min_date)s देखि %(max_date)s सम्म"
+
+msgid ""
+"Today's FENEGOSIDA hallmark gold and fine silver rates, with a 7-day trend "
+"and a weight calculator."
+msgstr ""
+"फेनेगोसिडाको आजको छापावाल सुन र असली चाँदीको दर, ७ दिनको प्रवृत्ति र तौल "
+"क्यालकुलेटरसहित।"
+
+#, python-format
+msgid ""
+"The latest stored rate is from %(date)s, more than 3 days ago. Prices may "
+"have changed since."
+msgstr ""
+"पछिल्लो सुरक्षित दर %(date)s को हो, जुन ३ दिनभन्दा बढी पुरानो छ। मूल्यहरू "
+"परिवर्तन भएको हुन सक्छ।"
+
+msgid "Gold (hallmark)"
+msgstr "सुन (छापावाल)"
+
+msgid "Gold price over the last 7 days"
+msgstr "विगत ७ दिनको सुनको मूल्य"
+
+msgid "Silver (fine)"
+msgstr "चाँदी (असली)"
+
+msgid "Silver price over the last 7 days"
+msgstr "विगत ७ दिनको चाँदीको मूल्य"
+
+msgid ""
+"Rates are set daily by FENEGOSIDA and exclude making charges and taxes. "
+"Local jewellers may quote slightly differently."
+msgstr ""
+"दरहरू फेनेगोसिडाले दैनिक रूपमा तोक्छ र यसमा ज्यालादारी तथा कर समावेश हुँदैन।"
+" स्थानीय सुनारहरूले फरक दर भन्न सक्छन्।"
+
+msgid "Calculate the value of your gold or silver"
+msgstr "आफ्नो सुन वा चाँदीको मूल्य गणना गर्नुहोस्"
+
+msgid "Metal"
+msgstr "धातु"
+
+msgid "Weight"
+msgstr "तौल"
+
+msgid "Unit"
+msgstr "एकाइ"
+
+msgid "Tola"
+msgstr "तोला"
+
+msgid "Gram"
+msgstr "ग्राम"
+
+msgid "Calculate"
+msgstr "गणना गर्नुहोस्"
+
+msgid "A few facts"
+msgstr "केही तथ्यहरू"
+
+msgid "Who sets the gold and silver rate in Nepal?"
+msgstr "नेपालमा सुन र चाँदीको दर कसले तोक्छ?"
+
+msgid ""
+"FENEGOSIDA, the Federation of Nepal Gold and Silver Dealers' Association, "
+"publishes the daily hallmark gold and fine silver rate that jewellers across"
+" Nepal follow."
+msgstr ""
+"फेनेगोसिडा (नेपाल सुनचाँदी व्यवसायी महासंघ) ले दैनिक रूपमा छापावाल सुन र "
+"असली चाँदीको दर सार्वजनिक गर्छ, जुन नेपालभरका सुनारहरूले पालना गर्छन्।"
+
+msgid "What is a tola?"
+msgstr "तोला भनेको के हो?"
+
+msgid ""
+"A tola is a traditional South Asian unit of weight, about 11.66 grams, still"
+" the standard unit gold and silver are priced and sold in across Nepal."
+msgstr ""
+"तोला दक्षिण एसियाको परम्परागत तौलको एकाइ हो, लगभग ११.६६ ग्राम बराबर, जुन अझै"
+" पनि नेपालभर सुन र चाँदीको मूल्य तथा बिक्रीको मानक एकाइ हो।"
+
+msgid "How often does the rate change?"
+msgstr "दर कति पटक परिवर्तन हुन्छ?"
+
+msgid ""
+"FENEGOSIDA can revise the rate more than once a day; this page checks for a "
+"new rate automatically whenever it's more than a few hours old."
+msgstr ""
+"फेनेगोसिडाले दिनमा एकभन्दा बढी पटक दर परिमार्जन गर्न सक्छ; यो पृष्ठले दर "
+"केही घण्टाभन्दा पुरानो भएमा स्वतः नयाँ दर जाँच गर्छ।"
+
+msgid "Free tools for planning a trip to Nepal."
+msgstr "नेपाल भ्रमण योजना बनाउनका लागि निःशुल्क उपकरणहरू।"
+
+msgid "Open tool"
+msgstr "उपकरण खोल्नुहोस्"
+
+msgid "More helpful pages"
+msgstr "थप उपयोगी पृष्ठहरू"
+
+msgid ""
+"Estimate what trekking permits will cost for your group, with every fee "
+"checked against its source."
+msgstr ""
+"आफ्नो समूहको लागि ट्रेकिङ अनुमतिको लागत अनुमान गर्नुहोस्, प्रत्येक शुल्क "
+"आफ्नो स्रोतसँग जाँचिएको।"
+
+msgid "Trek region"
+msgstr "ट्रेक क्षेत्र"
+
+msgid "Choose a region"
+msgstr "क्षेत्र छान्नुहोस्"
+
+msgid "Nationality category"
+msgstr "राष्ट्रियता वर्ग"
+
+msgid "Choose a category"
+msgstr "वर्ग छान्नुहोस्"
+
+msgid "Travellers"
+msgstr "यात्रुहरू"
+
+msgid "Decrease travellers"
+msgstr "यात्रु घटाउनुहोस्"
+
+msgid "Increase travellers"
+msgstr "यात्रु बढाउनुहोस्"
+
+msgid "Days"
+msgstr "दिनहरू"
+
+msgid "Decrease days"
+msgstr "दिन घटाउनुहोस्"
+
+msgid "Increase days"
+msgstr "दिन बढाउनुहोस्"
+
 msgid "Explore"
 msgstr "अन्वेषण"
 
-#: templates/tourism/_subnav.html:11 templates/tourism/trip_list.html:4
-#: templates/tourism/trip_list.html:9
 msgid "My Trips"
 msgstr "मेरा यात्राहरू"
 
-#: templates/tourism/destination_detail.html:27
+msgid "Save to trip"
+msgstr "यात्रामा थप्नुहोस्"
+
 msgid "Best season"
 msgstr "उत्तम मौसम"
 
-#: templates/tourism/destination_detail.html:28
 msgid "Budget"
 msgstr "बजेट"
 
-#: templates/tourism/destination_detail.html:39
+msgid "Altitude"
+msgstr "उचाइ"
+
+msgid "How to reach"
+msgstr "कसरी पुग्ने"
+
 msgid "Things to do"
 msgstr "गर्नुपर्ने कुराहरू"
 
-#: templates/tourism/destination_detail.html:55
 msgid "Travel requirements"
 msgstr "यात्रा आवश्यकताहरू"
 
-#: templates/tourism/destination_detail.html:56
 msgid "What you may need to arrange before you go."
 msgstr "जानुअघि तपाईंले मिलाउनुपर्ने कुराहरू।"
 
-#: templates/tourism/destination_detail.html:83
 msgid "Add to a trip"
 msgstr "यात्रामा थप्नुहोस्"
 
-#: templates/tourism/destination_detail.html:96
 msgid "You don't have a trip yet."
 msgstr "तपाईंसँग अहिलेसम्म कुनै यात्रा छैन।"
 
-#: templates/tourism/destination_detail.html:97
 msgid "Start one"
 msgstr "एउटा सुरु गर्नुहोस्"
 
-#: templates/tourism/destination_list.html:40
+msgid "Related destinations"
+msgstr "सम्बन्धित गन्तव्यहरू"
+
 msgid "No destinations found."
 msgstr "कुनै गन्तव्य फेला परेन।"
 
-#: templates/tourism/guide_detail.html:11 templates/tourism/guide_list.html:15
-#, python-format
-msgid "Updated %(date)s"
-msgstr "%(date)s मा अद्यावधिक"
-
-#: templates/tourism/guide_detail.html:21
 msgid "Related guides"
 msgstr "सम्बन्धित गाइडहरू"
 
-#: templates/tourism/guide_list.html:19
 msgid "No guides published yet."
 msgstr "हालसम्म कुनै गाइड प्रकाशित छैन।"
 
-#: templates/tourism/itinerary_detail.html:22
 #, python-format
 msgid "Days %(start)s-%(end)s"
 msgstr "दिन %(start)s-%(end)s"
 
-#: templates/tourism/itinerary_detail.html:41
 msgid "Log in to use this route"
 msgstr "यो मार्ग प्रयोग गर्न लग इन गर्नुहोस्"
 
-#: templates/tourism/itinerary_list.html:9
 msgid "Day-by-day routes you can copy straight into your own trip plan."
-msgstr "दिनैपिच्छेका मार्गहरू जुन तपाईं सिधै आफ्नो यात्रा योजनामा कपी गर्न सक्नुहुन्छ।"
+msgstr ""
+"दिनैपिच्छेका मार्गहरू जुन तपाईं सिधै आफ्नो यात्रा योजनामा कपी गर्न "
+"सक्नुहुन्छ।"
 
-#: templates/tourism/itinerary_list.html:24
 msgid "No itineraries published yet."
 msgstr "हालसम्म कुनै यात्रा तालिका प्रकाशित छैन।"
 
-#: templates/tourism/saved_places.html:4 templates/tourism/saved_places.html:9
 msgid "Saved places"
 msgstr "सुरक्षित ठाउँहरू"
 
-#: templates/tourism/saved_places.html:20
 msgid "Nothing saved yet."
 msgstr "अहिलेसम्म केही सुरक्षित गरिएको छैन।"
 
-#: templates/tourism/saved_places.html:21
 msgid "Browse destinations."
 msgstr "गन्तव्यहरू ब्राउज गर्नुहोस्।"
 
-#: templates/tourism/trip_detail.html:16
+msgid ""
+"Permit names and fees for Nepal's major trekking routes, each checked "
+"against its source."
+msgstr ""
+"नेपालका प्रमुख पदयात्रा मार्गहरूका अनुमतिको नाम र शुल्कहरू, प्रत्येक आ-आफ्नो"
+" स्रोतसँग जाँचिएको।"
+
 msgid "Delete this trip?"
 msgstr "यो यात्रा मेटाउने हो?"
 
-#: templates/tourism/trip_detail.html:19
 msgid "Delete trip"
 msgstr "यात्रा मेटाउनुहोस्"
 
-#: templates/tourism/trip_list.html:18
+msgid ""
+"Try it out below. You'll be asked to log in when you save your first trip."
+msgstr "तल प्रयास गर्नुहोस्। आफ्नो पहिलो यात्रा बचत गर्दा लग इन गर्न सोधिनेछ।"
+
 msgid "Create trip"
 msgstr "यात्रा सिर्जना गर्नुहोस्"
 
-#: templates/tourism/trip_list.html:29
 #, python-format
 msgid "%(counter)s stop"
 msgid_plural "%(counter)s stops"
 msgstr[0] "%(counter)s गन्तव्य"
 msgstr[1] "%(counter)s गन्तव्य"
 
-#: templates/tourism/trip_list.html:36
 msgid "No trips yet. Create one above to start planning."
-msgstr "अहिलेसम्म कुनै यात्रा छैन। योजना सुरु गर्न माथि एउटा सिर्जना गर्नुहोस्।"
+msgstr ""
+"अहिलेसम्म कुनै यात्रा छैन। योजना सुरु गर्न माथि एउटा सिर्जना गर्नुहोस्।"
 
-#: templates/wallet/home.html:11
 msgid ""
 "Your IDs, tickets, memberships, and reference numbers in one private place. "
 "Pin what you need most and it's one tap away."
 msgstr ""
-"तपाईंका परिचयपत्र, टिकट, सदस्यता, र सन्दर्भ नम्बर एकै निजी ठाउँमा। सबैभन्दा धेरै चाहिने "
-"कुरा पिन गर्नुहोस्, त्यो एक ट्यापमै भेटिन्छ।"
+"तपाईंका परिचयपत्र, टिकट, सदस्यता, र सन्दर्भ नम्बर एकै निजी ठाउँमा। सबैभन्दा "
+"धेरै चाहिने कुरा पिन गर्नुहोस्, त्यो एक ट्यापमै भेटिन्छ।"
 
-#: templates/wallet/home.html:23
 msgid "Add item"
 msgstr "वस्तु थप्नुहोस्"
 
-#: templates/wallet/home.html:30
 #, python-format
 msgid "%(counter)s item"
 msgid_plural "%(counter)s items"
 msgstr[0] "%(counter)s वस्तु"
 msgstr[1] "%(counter)s वस्तु"
 
-#: templates/wallet/home.html:34
 #, python-format
 msgid "%(counter)s expiring soon"
 msgid_plural "%(counter)s expiring soon"
 msgstr[0] "%(counter)s को म्याद चाँडै सकिँदै"
 msgstr[1] "%(counter)s को म्याद चाँडै सकिँदै"
 
-#: templates/wallet/home.html:41
 msgid "Search your wallet"
 msgstr "आफ्नो वालेटमा खोज्नुहोस्"
 
-#: templates/wallet/home.html:46
 msgid "Search by title or issuer"
 msgstr "शीर्षक वा जारी गर्ने निकायबाट खोज्नुहोस्"
 
-#: templates/wallet/home.html:53
 msgid "Filter by type"
 msgstr "प्रकार अनुसार छान्नुहोस्"
 
-#: templates/wallet/home.html:76
 msgid "Nothing matches that."
 msgstr "त्यससँग मिल्ने केही भेटिएन।"
 
-#: templates/wallet/home.html:77
 msgid "Clear filters"
 msgstr "फिल्टर हटाउनुहोस्"
 
-#: templates/wallet/home.html:86
 msgid "Nothing in your wallet yet"
 msgstr "तपाईंको वालेटमा अहिलेसम्म केही छैन"
 
-#: templates/wallet/home.html:88
 msgid ""
 "Start with the things you're always digging for. Everything you add stays "
 "private to you, and sensitive details are encrypted."
 msgstr ""
-"बारम्बार खोज्नुपर्ने कुराहरूबाट सुरु गर्नुहोस्। तपाईंले थप्ने सबै कुरा तपाईंका लागि मात्र निजी "
-"रहन्छ, र संवेदनशील विवरण एन्क्रिप्ट गरिन्छ।"
+"बारम्बार खोज्नुपर्ने कुराहरूबाट सुरु गर्नुहोस्। तपाईंले थप्ने सबै कुरा "
+"तपाईंका लागि मात्र निजी रहन्छ, र संवेदनशील विवरण एन्क्रिप्ट गरिन्छ।"
 
-#: templates/wallet/home.html:95
 msgid "A copy of your ID"
 msgstr "तपाईंको परिचयपत्रको प्रति"
 
-#: templates/wallet/home.html:95
 msgid "Citizenship, passport, or voter card"
 msgstr "नागरिकता, राहदानी, वा मतदाता परिचयपत्र"
 
-#: templates/wallet/home.html:101
 msgid "A license"
 msgstr "इजाजतपत्र"
 
-#: templates/wallet/home.html:101
 msgid "Driving license, with an expiry reminder"
 msgstr "सवारी चालक अनुमतिपत्र, म्याद सकिने सम्झनासहित"
 
-#: templates/wallet/home.html:107
 msgid "A ticket or QR code"
 msgstr "टिकट वा QR कोड"
 
-#: templates/wallet/home.html:107
 msgid "Paste its content and we'll draw the code"
 msgstr "यसको सामग्री टाँस्नुहोस्, हामी कोड कोरिदिन्छौं"
 
-#: templates/wallet/home.html:113
 msgid "An insurance policy"
 msgstr "बिमा पोलिसी"
 
-#: templates/wallet/home.html:113
 msgid "Policy number and renewal date"
 msgstr "पोलिसी नम्बर र नवीकरण मिति"
 
-#: templates/wallet/item_detail.html:30
 msgid "Edit"
 msgstr "सम्पादन गर्नुहोस्"
 
-#: templates/wallet/item_detail.html:32
 msgid "Remove this item from your wallet?"
 msgstr "यो वस्तु तपाईंको वालेटबाट हटाउने हो?"
 
-#: templates/wallet/item_detail.html:38
 msgid "Delete"
 msgstr "मेटाउनुहोस्"
 
-#: templates/wallet/item_detail.html:47
 msgid "Hold your screen steady and let the scanner read this code."
 msgstr "आफ्नो स्क्रिन स्थिर राख्नुहोस् र स्क्यानरलाई यो कोड पढ्न दिनुहोस्।"
 
-#: templates/wallet/item_detail.html:62
 msgid "Open full size"
 msgstr "पूरा आकारमा खोल्नुहोस्"
 
-#: templates/wallet/item_detail.html:65 templates/wallet/item_detail.html:79
 msgid "Download"
 msgstr "डाउनलोड"
 
-#: templates/wallet/item_detail.html:73
 msgid "PDF document"
 msgstr "PDF कागजात"
 
-#: templates/wallet/item_detail.html:93 templates/wallet/item_form.html:43
 msgid "Details"
 msgstr "विवरण"
 
-#: templates/wallet/item_detail.html:96
 msgid "Issued"
 msgstr "जारी भएको"
 
-#: templates/wallet/item_detail.html:104
 msgid "Added"
 msgstr "थपिएको"
 
-#: templates/wallet/item_detail.html:107
 msgid "Related process"
 msgstr "सम्बन्धित प्रक्रिया"
 
-#: templates/wallet/item_detail.html:113
 msgid "Add an expiry date and we'll remind you before it runs out."
 msgstr "म्याद सकिने मिति थप्नुहोस्, म्याद सकिनुअघि हामी तपाईंलाई सम्झाउँछौं।"
 
-#: templates/wallet/item_form.html:12
 msgid "Add to your wallet"
 msgstr "आफ्नो वालेटमा थप्नुहोस्"
 
-#: templates/wallet/item_form.html:13
 msgid ""
 "Only the title is required. Reference numbers, QR content, and notes are "
 "encrypted before they're saved."
 msgstr ""
-"शीर्षक मात्र अनिवार्य छ। सन्दर्भ नम्बर, QR सामग्री, र टिपोट सुरक्षित गर्नुअघि एन्क्रिप्ट "
-"गरिन्छ।"
+"शीर्षक मात्र अनिवार्य छ। सन्दर्भ नम्बर, QR सामग्री, र टिपोट सुरक्षित "
+"गर्नुअघि एन्क्रिप्ट गरिन्छ।"
 
-#: templates/wallet/item_form.html:24
 msgid "What is it?"
 msgstr "यो के हो?"
 
-#: templates/wallet/item_form.html:56
 msgid "Numbers & codes"
 msgstr "नम्बर र कोड"
 
-#: templates/wallet/item_form.html:65
 msgid "A copy of it"
 msgstr "यसको प्रति"
 
-#: templates/wallet/item_form.html:66
 msgid "A photo, scan, or PDF. Stored privately, up to 10MB."
 msgstr "फोटो, स्क्यान, वा PDF। निजी रूपमा भण्डारण गरिन्छ, १०MB सम्म।"
 
-#: templates/wallet/item_form.html:71
 msgid "Replace file"
 msgstr "फाइल बदल्नुहोस्"
 
-#: templates/wallet/item_form.html:71
 msgid "Choose file"
 msgstr "फाइल छान्नुहोस्"
 
-#: templates/wallet/item_form.html:77
 msgid "Remove current file"
 msgstr "हालको फाइल हटाउनुहोस्"
 
-#: templates/wallet/item_form.html:82
 msgid "A file is attached."
 msgstr "एउटा फाइल जोडिएको छ।"
 
-#: templates/wallet/item_form.html:82
 msgid "No file chosen."
 msgstr "कुनै फाइल छानिएको छैन।"
 
-#: templates/wallet/item_form.html:90
 msgid "Dates"
 msgstr "मितिहरू"
 
-#: templates/wallet/item_form.html:91
 msgid "Set an expiry date and we'll remind you before it runs out."
 msgstr "म्याद सकिने मिति राख्नुहोस्, म्याद सकिनुअघि हामी तपाईंलाई सम्झाउँछौं।"
 
-#: templates/wallet/item_form.html:99
 msgid "Anything else worth remembering?"
 msgstr "सम्झन लायक अरू केही?"
 
-#: templates/wallet/item_form.html:110
 msgid "Pinned items open in one tap from the lightning icon in the header."
 msgstr "पिन गरिएका वस्तुहरू हेडरको बिजुली चिह्नबाट एक ट्यापमै खुल्छन्।"
 
-#: templates/wallet/item_form.html:117
 msgid "Save"
 msgstr "सुरक्षित गर्नुहोस्"
 
-#: templates/wallet/quick_access.html:14
 msgid "Everything you need, one tap away"
 msgstr "तपाईंलाई चाहिने सबै कुरा, एक ट्यापमै"
 
-#: templates/wallet/quick_access.html:15
 msgid "Tap a card to open it. Codes and numbers appear right away."
 msgstr "खोल्न कार्डमा ट्याप गर्नुहोस्। कोड र नम्बर तुरुन्तै देखिन्छन्।"
 
-#: templates/wallet/quick_access.html:33
 msgid "Pin the things you reach for most"
 msgstr "सबैभन्दा धेरै चाहिने कुरा पिन गर्नुहोस्"
 
-#: templates/wallet/quick_access.html:34
 msgid ""
-"Pinned wallet items live here, so you can pull up a ticket, ID, or reference "
-"number in seconds."
+"Pinned wallet items live here, so you can pull up a ticket, ID, or reference"
+" number in seconds."
 msgstr ""
-"पिन गरिएका वालेट वस्तुहरू यहाँ रहन्छन्, ताकि तपाईं टिकट, परिचयपत्र, वा सन्दर्भ नम्बर "
-"सेकेन्डमै निकाल्न सक्नुहुन्छ।"
+"पिन गरिएका वालेट वस्तुहरू यहाँ रहन्छन्, ताकि तपाईं टिकट, परिचयपत्र, वा "
+"सन्दर्भ नम्बर सेकेन्डमै निकाल्न सक्नुहुन्छ।"
 
-#: templates/wallet/quick_access.html:54
 msgid "Add your first item"
 msgstr "आफ्नो पहिलो वस्तु थप्नुहोस्"
 
-#: templates/wallet/quick_access.html:62
 msgid "Recently added"
 msgstr "भर्खरै थपिएका"

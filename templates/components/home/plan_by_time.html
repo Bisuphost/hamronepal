@@ -1,0 +1,19 @@
+{% load i18n %}
+{% if itinerary_duration_cards %}
+<section id="plan-by-time" class="relative left-1/2 w-screen -translate-x-1/2 scroll-mt-24 border-t border-border bg-ink/[0.025] py-12 lg:py-[72px]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Plan by time" %}</h2>
+        <p class="mt-1 text-sm text-ink-muted">{% translate "How many days do you have?" %}</p>
+        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {% for card in itinerary_duration_cards %}
+            <a href="{{ card.url }}" class="rounded-2xl border border-border bg-surface p-5 text-center transition hover:-translate-y-0.5 hover:shadow-md focus-visible:focus-ring">
+                <p class="text-2xl font-bold text-ink">{{ card.label }}</p>
+                <p class="mt-1 text-sm text-ink-muted">
+                    {% blocktranslate count counter=card.count %}{{ counter }} itinerary{% plural %}{{ counter }} itineraries{% endblocktranslate %}
+                </p>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}

@@ -1,0 +1,59 @@
+{% load i18n date_convert_tags %}
+{# Usage: {% include "components/tools/_gold_silver_price_card.html" with metal_label=... rate=... change=... icon_template=... icon_class=... chart_label=... chart_points=... chart_history=... stroke_class=... %} (no "only": needs LANGUAGE_CODE from the parent context) #}
+<div class="rounded-2xl border border-border bg-surface p-5 shadow-lg sm:p-6">
+    <div class="flex items-center gap-2.5">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl {{ icon_class }}">
+            {% include icon_template with extra_class="h-5 w-5" only %}
+        </span>
+        <h2 class="font-semibold text-ink">{{ metal_label }}</h2>
+    </div>
+
+    {% if rate %}
+    <p class="mt-4 text-3xl font-bold text-ink sm:text-4xl">
+        {% if LANGUAGE_CODE == "np" %}रु {{ rate.price_tola|floatformat:2|nepali_numeral }}{% else %}NPR {{ rate.price_tola|floatformat:2 }}{% endif %}
+        <span class="text-base font-normal text-ink-muted">/ {% translate "tola" %}</span>
+    </p>
+    <p class="mt-1 text-sm text-ink-muted">
+        {% if LANGUAGE_CODE == "np" %}रु {{ rate.price_g10|floatformat:2|nepali_numeral }}{% else %}NPR {{ rate.price_g10|floatformat:2 }}{% endif %}
+        / {% translate "10 grams" %}
+    </p>
+
+    {% if change %}
+    <p class="mt-2.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-sm font-semibold
+              {% if change.direction == 'up' %}bg-success/10 text-success{% elif change.direction == 'down' %}bg-accent/10 text-accent{% else %}bg-canvas text-ink-muted{% endif %}">
+        {% if change.direction == 'up' %}
+        {% include "components/icons/chart-line-up.html" with extra_class="h-4 w-4" only %}
+        {% translate "Up" %}
+        {% elif change.direction == 'down' %}
+        {% include "components/icons/chart-line-up.html" with extra_class="h-4 w-4 -scale-y-100" only %}
+        {% translate "Down" %}
+        {% else %}
+        {% translate "No change" %}
+        {% endif %}
+        {% if LANGUAGE_CODE == "np" %}
+        रु {{ change.abs_change|floatformat:2|nepali_numeral }} ({{ change.pct_change|floatformat:2|nepali_numeral }}%)
+        {% else %}
+        NPR {{ change.abs_change|floatformat:2 }} ({{ change.pct_change|floatformat:2 }}%)
+        {% endif %}
+    </p>
+    {% endif %}
+
+    <p class="mt-4 flex flex-wrap items-center gap-1.5 text-xs text-ink-muted">
+        {% include "components/icons/receipt.html" with extra_class="h-3.5 w-3.5 shrink-0" only %}
+        {% blocktranslate with date=rate.rate_date %}Updated {{ date }}{% endblocktranslate %}
+        <span aria-hidden="true">&middot;</span>
+        <a href="https://www.fenegosida.org" target="_blank" rel="noopener" class="font-medium text-primary hover:underline">
+            {% translate "Source: FENEGOSIDA" %}
+        </a>
+    </p>
+
+    <div class="mt-5 border-t border-border pt-4">
+        <h3 class="text-xs font-semibold text-ink-muted">{% translate "7-day trend" %}</h3>
+        <div class="mt-2">
+            {% include "components/tools/_gold_silver_trend_chart.html" with label=chart_label history=chart_history points=chart_points stroke_class=stroke_class %}
+        </div>
+    </div>
+    {% else %}
+    <p class="mt-4 text-sm text-ink-muted">{% translate "Rate not available right now." %}</p>
+    {% endif %}
+</div>

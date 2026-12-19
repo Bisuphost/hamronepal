@@ -3,6 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_POST
 
@@ -10,10 +11,10 @@ from apps.core.seo import build_breadcrumb_json_ld, to_json_ld_script
 from apps.core.translation_audit import noindex_for_untranslated
 from apps.processes.models import Process
 
-from . import services
+from . import permit_cost, services
 from .forms import TripForm
 from .models import Destination, DestinationCategory, Guide, Itinerary, Trip, TripDestination
-from .seo import build_guide_article_json_ld, build_tourist_destination_json_ld
+from .seo import build_guide_article_json_ld, build_permit_calculator_json_ld, build_tourist_destination_json_ld
 
 
 def tourism_home_view(request):
@@ -28,8 +29,9 @@ def destination_list_view(request):
     season = request.GET.get("season", "").strip()
     interest_slug = request.GET.get("interest", "").strip()
     province_code = request.GET.get("province", "").strip()
+    month = request.GET.get("month", "").strip()
     results = services.annotate_tints(
-        services.search_destinations(query, category_slug, season, interest_slug, province_code)
+        services.search_destinations(query, category_slug, season, interest_slug, province_code, month)
     )
     return render(
         request,
@@ -40,6 +42,7 @@ def destination_list_view(request):
             "season": season,
             "interest_slug": interest_slug,
             "province_code": province_code,
+            "month": month,
             "categories": DestinationCategory.objects.all(),
             "results": results,
             "saved_destination_ids": services.get_saved_destination_ids(request.user),
@@ -55,12 +58,15 @@ def destination_list_view(request):
 
 def destination_detail_view(request, slug):
     destination = get_object_or_404(
-        Destination.objects.select_related("category").prefetch_related("highlights", "related_processes"),
+        Destination.objects.select_related("category").prefetch_related(
+            "highlights", "related_processes", "trek_permits"
+        ),
         slug=slug,
         status=Destination.Status.PUBLISHED,
     )
     highlights = list(destination.highlights.order_by("kind", "order"))
     related_processes = list(destination.related_processes.filter(status=Process.Status.PUBLISHED))
+    trek_permits = list(destination.trek_permits.all())
 
     is_saved = False
     user_trips = []
@@ -88,8 +94,12 @@ def destination_detail_view(request, slug):
             "destination": destination,
             "highlights": highlights,
             "related_processes": related_processes,
+            "trek_permits": trek_permits,
+            "related_destinations": services.get_related_destinations(destination),
             "is_saved": is_saved,
             "user_trips": user_trips,
+            "current_month": timezone.localdate().month,
+            "saved_destination_ids": services.get_saved_destination_ids(request.user),
             "destination_json_ld": destination_json_ld,
             "breadcrumb_json_ld": breadcrumb_json_ld,
             "tint": services.get_category_tint(destination.category.slug),
@@ -123,9 +133,8 @@ def saved_places_view(request):
     return render(request, "tourism/saved_places.html", {"saved_places": saved})
 
 
-@login_required
 def trip_list_view(request):
-    trips = services.get_user_trips(request.user)
+    trips = services.get_user_trips(request.user) if request.user.is_authenticated else []
     return render(request, "tourism/trip_list.html", {"trips": trips, "trip_form": TripForm()})
 
 
@@ -201,13 +210,18 @@ def trip_remove_destination_view(request, trip_pk, pk):
 
 
 def itinerary_list_view(request):
+    itineraries = services.get_published_itineraries()
+    duration = request.GET.get("duration", "").strip()
+    if duration:
+        itineraries = services.filter_itineraries_by_duration(itineraries, duration)
     return render(
         request,
         "tourism/itinerary_list.html",
         {
-            "itineraries": services.get_published_itineraries(),
+            "itineraries": itineraries,
             "page_title": _("Ready-made Nepal itineraries"),
             "meta_description": _("Day-by-day Nepal itineraries you can copy straight into your own trip plan."),
+            "noindex": not services.get_published_itineraries().exists(),
         },
     )
 
@@ -286,9 +300,97 @@ def guide_detail_view(request, slug):
     )
 
 
+def month_destinations_partial_view(request):
+    raw_month = request.GET.get("month", "").strip()
+    month = int(raw_month) if raw_month.isdigit() and 1 <= int(raw_month) <= 12 else None
+    return render(
+        request,
+        "components/home/_month_destinations.html",
+        {"month_result": services.get_destinations_for_month(month)},
+    )
+
+
 def trek_permits_partial_view(request):
     query = request.GET.get("q", "").strip()
     permits = services.get_published_trek_permits()
     if query:
         permits = permits.filter(route__icontains=query)
     return render(request, "components/home/_trek_permit_rows.html", {"trek_permits": permits})
+
+
+def _build_permit_calculator_context(request):
+    region_slug = request.GET.get("region", "").strip()
+    nationality = request.GET.get("nat", "").strip()
+    people_raw = request.GET.get("people", "").strip()
+    days_raw = request.GET.get("days", "").strip()
+
+    regions = services.get_calculator_regions()
+    nationalities = services.get_calculator_nationalities()
+    selected_region = regions.filter(slug=region_slug).first() if region_slug else None
+
+    error = None
+    result = None
+    can_calculate = bool(region_slug and nationality and people_raw and days_raw)
+
+    if can_calculate:
+        try:
+            people = int(people_raw)
+            days = int(days_raw)
+            if selected_region is None:
+                raise ValueError(_("Choose a trek region."))
+            if nationality not in nationalities:
+                raise ValueError(_("Choose a nationality category."))
+            if not (1 <= people <= 50):
+                raise ValueError(_("Number of travellers must be between 1 and 50."))
+            if not (1 <= days <= 60):
+                raise ValueError(_("Number of days must be between 1 and 60."))
+        except ValueError as exc:
+            error = str(exc) or _("Enter a valid number of travellers and days.")
+        else:
+            fee_lines = services.get_permit_fee_lines(selected_region, nationality)
+            result = permit_cost.calculate_permit_cost(fee_lines, people, days)
+
+    return {
+        "regions": regions,
+        "nationalities": nationalities,
+        "selected_region": selected_region,
+        "selected_nationality": nationality,
+        "people": people_raw or "2",
+        "days": days_raw or "1",
+        "result": result,
+        "error": error,
+    }
+
+
+def permit_calculator_view(request):
+    context = _build_permit_calculator_context(request)
+    if request.htmx:
+        # The form's hx-get targets this same URL, so the address bar (hx-push-url)
+        # ends up on the real, shareable page URL rather than a partial-only endpoint.
+        return render(request, "components/tools/_permit_calculator_results.html", context)
+
+    context.update(
+        {
+            "webapp_json_ld": to_json_ld_script(
+                build_permit_calculator_json_ld(request.build_absolute_uri(request.path))
+            ),
+            "page_title": _("Trek Permit & Cost Calculator | HamroNepal"),
+            "meta_description": _(
+                "Estimate Nepal trek permit costs for your group, with every fee checked against its source."
+            ),
+            "noindex": bool(request.GET),
+        }
+    )
+    return render(request, "tools/permit_calculator.html", context)
+
+
+def trek_permit_list_view(request):
+    return render(
+        request,
+        "tourism/trek_permit_list.html",
+        {
+            "trek_permits": services.get_published_trek_permits(),
+            "page_title": _("Nepal trek permits at a glance"),
+            "meta_description": _("Trek permit routes and fees for Nepal, each checked against its source."),
+        },
+    )

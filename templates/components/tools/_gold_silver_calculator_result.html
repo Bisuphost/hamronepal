@@ -1,0 +1,41 @@
+{% load i18n date_convert_tags %}
+<div id="gold-silver-calculator-result" class="rounded-2xl border border-border bg-surface p-5 sm:p-6" aria-live="polite">
+    {% if calc_error %}
+    <p class="flex items-start gap-2 rounded-xl bg-accent/10 p-4 text-sm font-medium text-accent">
+        {% include "components/icons/shield-warning.html" with extra_class="mt-0.5 h-5 w-5 shrink-0" only %}
+        {{ calc_error }}
+    </p>
+    {% elif calc_result %}
+    <div data-gold-silver-result-value="{{ calc_result.value|floatformat:2 }}">
+        {% if LANGUAGE_CODE == "np" %}
+        <p class="text-3xl font-bold text-ink sm:text-4xl">रु {{ calc_result.value|floatformat:2|nepali_numeral }}</p>
+        <p class="mt-1 text-ink-muted">
+            {% if calc_result.metal == "gold" %}{% translate "Gold" %}{% else %}{% translate "Silver" %}{% endif %}
+            &middot; {{ calc_result.weight|nepali_numeral }}
+            {% if calc_result.unit == "tola" %}{% translate "tola" %}{% elif calc_result.unit == "gram" %}{% translate "gram" %}{% else %}{% translate "x 10g" %}{% endif %}
+        </p>
+        {% else %}
+        <p class="text-3xl font-bold text-ink sm:text-4xl">NPR {{ calc_result.value|floatformat:2 }}</p>
+        <p class="mt-1 text-ink-muted">
+            {% if calc_result.metal == "gold" %}{% translate "Gold" %}{% else %}{% translate "Silver" %}{% endif %}
+            &middot; {{ calc_result.weight }}
+            {% if calc_result.unit == "tola" %}{% translate "tola" %}{% elif calc_result.unit == "gram" %}{% translate "gram" %}{% else %}{% translate "x 10g" %}{% endif %}
+        </p>
+        {% endif %}
+    </div>
+    {% else %}
+    <div>
+        <p class="flex items-center gap-1.5 text-xs font-semibold text-ink-muted">
+            {% include "components/icons/medal.html" with extra_class="h-3.5 w-3.5 shrink-0" only %}
+            {% translate "Example" %}
+        </p>
+        <p class="mt-2 text-2xl font-bold text-ink opacity-60 sm:text-3xl">NPR &mdash;</p>
+        <p class="mt-1 text-ink-muted opacity-60">{% translate "2 tola of gold" %}</p>
+        <ol class="mt-4 space-y-1.5 text-sm text-ink-muted">
+            <li>1. {% translate "Choose gold or silver" %}</li>
+            <li>2. {% translate "Enter a weight and unit" %}</li>
+            <li>3. {% translate "See the value at today's rate" %}</li>
+        </ol>
+    </div>
+    {% endif %}
+</div>

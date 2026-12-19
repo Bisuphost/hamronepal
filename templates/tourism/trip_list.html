@@ -8,6 +8,12 @@
 
 <h1 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "My Trips" %}</h1>
 
+{% if not request.user.is_authenticated %}
+<p class="mt-2 max-w-md text-sm text-ink-muted">
+    {% translate "Try it out below. You'll be asked to log in when you save your first trip." %}
+</p>
+{% endif %}
+
 <form method="post" action="{% url 'tourism:trip_create' %}" class="mt-6 max-w-md space-y-3 rounded-2xl border border-border bg-surface p-5">
     {% csrf_token %}
     {% include "components/ui/form_field.html" with field=trip_form.title %}

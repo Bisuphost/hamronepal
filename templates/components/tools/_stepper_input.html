@@ -1,0 +1,12 @@
+{# Usage: {% include "components/tools/_stepper_input.html" with input_id=... input_name=... min=... max=... value=... dec_label=... inc_label=... only %} #}
+<div class="flex h-12 items-stretch overflow-hidden rounded-xl border border-outline bg-surface" data-stepper>
+    <button type="button" aria-label="{{ dec_label }}"
+            class="flex w-11 shrink-0 items-center justify-center text-lg font-semibold text-ink-muted transition hover:bg-canvas hover:text-ink focus-visible:focus-ring"
+            data-stepper-dec>&minus;</button>
+    <input type="number" id="{{ input_id }}" name="{{ input_name }}" min="{{ min }}" max="{{ max }}" value="{{ value }}" required
+           class="min-w-0 flex-1 border-x border-outline bg-surface px-2 text-center text-base focus:outline-none focus:ring-1 focus:ring-primary"
+           data-stepper-input>
+    <button type="button" aria-label="{{ inc_label }}"
+            class="flex w-11 shrink-0 items-center justify-center text-lg font-semibold text-ink-muted transition hover:bg-canvas hover:text-ink focus-visible:focus-ring"
+            data-stepper-inc>+</button>
+</div>

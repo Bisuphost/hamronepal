@@ -53,6 +53,17 @@ SEASON_MONTHS = {
 }
 
 
+class SeasonNote(TimeStampedModel):
+    season = models.CharField(max_length=20, choices=Season.choices, unique=True)
+    note = models.CharField(max_length=255, blank=True)
+
+    class Meta:
+        ordering = ["season"]
+
+    def __str__(self):
+        return self.get_season_display()
+
+
 class InterestTag(TimeStampedModel):
     name = models.CharField(max_length=80)
     slug = models.SlugField(max_length=100, unique=True)
@@ -88,8 +99,18 @@ class Destination(TimeStampedModel):
         help_text="Months (1-12) this destination is best visited, independent of the broader season.",
     )
     budget_note = models.CharField(max_length=255, blank=True)
+    altitude_note = models.CharField(max_length=120, blank=True, help_text="e.g. '1,400-2,850 m'.")
+    how_to_reach_note = models.CharField(max_length=255, blank=True)
+    latitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
+    longitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
     image = models.ImageField(
         upload_to=destination_image_upload_path, blank=True, validators=[validate_image_file_size]
+    )
+    image_alt = models.CharField(
+        max_length=255, blank=True, help_text="Falls back to the destination title if left blank."
+    )
+    image_credit = models.CharField(
+        max_length=255, blank=True, help_text="Photo credit line, e.g. 'Photo: Jane Doe / Unsplash'."
     )
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.DRAFT)
     source_url = models.URLField(blank=True)
@@ -230,12 +251,36 @@ class TrekPermit(PublishableSourcedModel, TimeStampedModel):
     permit_names = models.CharField(max_length=255, blank=True)
     fee_note = models.CharField(max_length=255, blank=True)
     guide_rule = models.TextField(blank=True)
+    related_destinations = models.ManyToManyField(Destination, blank=True, related_name="trek_permits")
 
     class Meta:
         ordering = ["route"]
 
     def __str__(self):
         return self.route
+
+
+class TrekPermitFee(PublishableSourcedModel, TimeStampedModel):
+    class Unit(models.TextChoices):
+        PER_PERSON = "per_person", _("Per person")
+        PER_PERSON_PER_DAY = "per_person_per_day", _("Per person per day")
+        PER_GROUP = "per_group", _("Per group (flat fee)")
+
+    trek_permit = models.ForeignKey(TrekPermit, on_delete=models.CASCADE, related_name="fees")
+    name = models.CharField(max_length=220, help_text="e.g. 'TIMS card', 'National park entry permit'.")
+    amount = models.DecimalField(max_digits=10, decimal_places=2)
+    currency = models.CharField(max_length=3, default="USD")
+    unit = models.CharField(max_length=30, choices=Unit.choices)
+    applies_to = models.CharField(
+        max_length=80, help_text="Who this rate applies to, e.g. 'Foreign nationals', 'SAARC nationals'."
+    )
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ["trek_permit", "order", "name"]
+
+    def __str__(self):
+        return f"{self.name} ({self.trek_permit.route})"
 
 
 class VisaFee(PublishableSourcedModel, TimeStampedModel):
@@ -288,3 +333,26 @@ class Guide(PublishableSourcedModel, TimeStampedModel):
 
     def __str__(self):
         return self.title
+
+
+def feature_band_image_upload_path(instance, filename):
+    extension = os.path.splitext(filename)[1].lower()
+    return f"feature-bands/{instance.pk or 'new'}{extension}"
+
+
+class FeatureBand(TimeStampedModel):
+    headline = models.CharField(max_length=220)
+    button_label = models.CharField(max_length=80, blank=True)
+    button_url = models.CharField(max_length=255, blank=True)
+    image = models.ImageField(
+        upload_to=feature_band_image_upload_path, blank=True, validators=[validate_image_file_size]
+    )
+    image_alt = models.CharField(max_length=255, blank=True)
+    is_active = models.BooleanField(default=True)
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ["order", "-created_at"]
+
+    def __str__(self):
+        return self.headline

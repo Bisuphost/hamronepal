@@ -1,0 +1,41 @@
+{% load i18n date_convert_tags %}
+{# Usage: {% include "components/tools/_gold_silver_trend_chart.html" with label=... history=... points=... stroke_class=... only %} #}
+{% if points %}
+<svg viewBox="0 0 100 40" class="h-16 w-full {{ stroke_class }}" preserveAspectRatio="none" role="img" aria-label="{{ label }}">
+    <polyline fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"
+              points="{% for p in points %}{{ p.x }},{{ p.y }} {% endfor %}"></polyline>
+    {% for p in points %}
+    <circle cx="{{ p.x }}" cy="{{ p.y }}" r="1.6" fill="currentColor">
+        <title>
+            {% if LANGUAGE_CODE == "np" %}{{ p.date }}: {{ p.price|nepali_numeral }} NPR
+            {% else %}{{ p.date }}: {{ p.price }} NPR{% endif %}
+        </title>
+    </circle>
+    {% endfor %}
+</svg>
+{% else %}
+<p class="text-xs text-ink-muted">{% translate "Not enough history yet to show a trend." %}</p>
+{% endif %}
+
+<details class="mt-2">
+    <summary class="cursor-pointer text-xs font-medium text-ink-muted hover:text-primary">{% translate "View as a table" %}</summary>
+    <table class="mt-2 w-full text-left text-xs">
+        <caption class="sr-only">{{ label }}</caption>
+        <thead>
+            <tr class="text-ink-muted">
+                <th scope="col" class="py-1 pr-3 font-semibold">{% translate "Date" %}</th>
+                <th scope="col" class="py-1 font-semibold">{% translate "Price per tola (NPR)" %}</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-border">
+            {% for row in history %}
+            <tr>
+                <td class="py-1 pr-3 text-ink">{{ row.rate_date }}</td>
+                <td class="py-1 text-ink">
+                    {% if LANGUAGE_CODE == "np" %}{{ row.price|nepali_numeral }}{% else %}{{ row.price }}{% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</details>

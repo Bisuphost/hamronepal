@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Contact" %}{% endblock %}
+
+{% block content %}
+<article class="mx-auto max-w-3xl">
+    <h1 class="text-3xl font-bold text-ink">{% translate "Contact" %}</h1>
+    <div class="mt-6 space-y-6 text-sm leading-relaxed text-ink-muted">
+        <p>
+            {% translate "Spotted a wrong fee, an outdated date, or something that doesn't look right? Let us know and we'll check it against the source." %}
+        </p>
+        <p>
+            <a href="mailto:contact@hamronepal.com" class="text-lg font-semibold text-primary hover:underline">contact@hamronepal.com</a>
+        </p>
+        <p>
+            {% translate "We read every message, though we can't always reply individually." %}
+        </p>
+    </div>
+</article>
+{% endblock %}

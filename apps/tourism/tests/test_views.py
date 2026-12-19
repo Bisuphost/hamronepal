@@ -1,7 +1,7 @@
 from django.test import TestCase
 
 from apps.accounts.tests.factories import UserFactory
-from apps.tourism.models import SavedPlace, Trip, TripDestination
+from apps.tourism.models import Itinerary, SavedPlace, Trip, TrekPermit, TrekPermitFee, TripDestination
 
 from .factories import DestinationFactory
 
@@ -98,10 +98,10 @@ class SavedPlacesViewTests(TestCase):
 
 
 class TripListViewTests(TestCase):
-    def test_requires_login(self):
+    def test_anonymous_visitor_can_preview_the_planner(self):
         response = self.client.get("/en/tourism/trips/")
-        self.assertEqual(response.status_code, 302)
-        self.assertIn("/login/", response.url)
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Create trip")
 
     def test_never_shows_another_users_trip(self):
         user = UserFactory()
@@ -190,3 +190,149 @@ class TripOwnershipIsolationTests(TestCase):
         response = self.client.post(f"/en/tourism/trips/{self.trip.pk}/remove/{stop.pk}/")
 
         self.assertContains(response, f"/add/{self.destination.slug}/")
+
+
+class ItineraryVisibilityTests(TestCase):
+    def test_itinerary_link_hidden_from_nav_and_footer_when_none_published(self):
+        response = self.client.get("/en/")
+        self.assertNotContains(response, "/tourism/itineraries/")
+
+    def test_itinerary_link_shown_once_one_is_published(self):
+        Itinerary.objects.create(
+            title="A trip",
+            slug="a-trip",
+            days=3,
+            status=Itinerary.Status.PUBLISHED,
+            source_url="https://example.com",
+            checked_on="2026-01-01",
+        )
+        response = self.client.get("/en/")
+        self.assertContains(response, "/tourism/itineraries/")
+
+    def test_empty_itinerary_list_is_noindexed(self):
+        response = self.client.get("/en/tourism/itineraries/")
+        self.assertContains(response, '<meta name="robots" content="noindex, nofollow">')
+
+    def test_itinerary_list_is_indexed_once_one_is_published(self):
+        Itinerary.objects.create(
+            title="A trip",
+            slug="a-trip",
+            days=3,
+            status=Itinerary.Status.PUBLISHED,
+            source_url="https://example.com",
+            checked_on="2026-01-01",
+        )
+        response = self.client.get("/en/tourism/itineraries/")
+        self.assertNotContains(response, '<meta name="robots" content="noindex, nofollow">')
+
+
+class MonthDestinationsPartialViewTests(TestCase):
+    def test_filters_by_requested_month(self):
+        DestinationFactory(title="April pick", best_months=[4])
+        DestinationFactory(title="Other month", best_months=[9])
+
+        response = self.client.get("/en/tourism/by-month/?month=4")
+
+        self.assertContains(response, "April pick")
+        self.assertNotContains(response, "Other month")
+
+    def test_invalid_month_falls_back_to_current_month(self):
+        response = self.client.get("/en/tourism/by-month/?month=nonsense")
+        self.assertEqual(response.status_code, 200)
+
+
+class PermitCalculatorViewTests(TestCase):
+    def setUp(self):
+        self.permit = TrekPermit.objects.create(route="Everest Base Camp", slug="everest-base-camp")
+
+    def test_empty_state_with_no_params(self):
+        response = self.client.get("/en/tools/trek-permit-calculator/")
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Choose a trek region to get started.")
+
+    def test_computes_total_for_verified_fee(self):
+        TrekPermitFee.objects.create(
+            trek_permit=self.permit,
+            name="Park entry",
+            amount=30,
+            currency="USD",
+            unit=TrekPermitFee.Unit.PER_PERSON,
+            applies_to="Foreign nationals",
+            status=TrekPermitFee.Status.PUBLISHED,
+            source_url="https://example.com",
+            checked_on="2026-01-01",
+        )
+
+        response = self.client.get(
+            "/en/tools/trek-permit-calculator/",
+            {"region": "everest-base-camp", "nat": "Foreign nationals", "people": "2", "days": "1"},
+        )
+
+        self.assertContains(response, "USD 60.00")
+
+    def test_unverified_fee_is_excluded_with_note(self):
+        TrekPermitFee.objects.create(
+            trek_permit=self.permit,
+            name="Park entry",
+            amount=30,
+            currency="USD",
+            unit=TrekPermitFee.Unit.PER_PERSON,
+            applies_to="Foreign nationals",
+            status=TrekPermitFee.Status.DRAFT,
+        )
+
+        response = self.client.get(
+            "/en/tools/trek-permit-calculator/",
+            {"region": "everest-base-camp", "nat": "Foreign nationals", "people": "2", "days": "1"},
+        )
+
+        self.assertContains(response, "Fee not verified yet")
+        self.assertContains(response, "No verified fees to total yet for this combination.")
+
+    def test_invalid_people_shows_clear_error(self):
+        TrekPermitFee.objects.create(
+            trek_permit=self.permit, name="Park entry", amount=30, unit=TrekPermitFee.Unit.PER_PERSON,
+            applies_to="Foreign nationals", status=TrekPermitFee.Status.PUBLISHED,
+            source_url="https://example.com", checked_on="2026-01-01",
+        )
+
+        response = self.client.get(
+            "/en/tools/trek-permit-calculator/",
+            {"region": "everest-base-camp", "nat": "Foreign nationals", "people": "0", "days": "1"},
+        )
+
+        self.assertContains(response, "Number of travellers must be between 1 and 50.")
+
+    def test_clean_url_is_indexed_but_query_params_are_not(self):
+        clean = self.client.get("/en/tools/trek-permit-calculator/")
+        self.assertNotContains(clean, '<meta name="robots" content="noindex, nofollow">')
+
+        with_params = self.client.get("/en/tools/trek-permit-calculator/", {"region": "everest-base-camp"})
+        self.assertContains(with_params, '<meta name="robots" content="noindex, nofollow">')
+
+    def test_htmx_request_returns_only_the_results_fragment(self):
+        response = self.client.get(
+            "/en/tools/trek-permit-calculator/",
+            {"region": "everest-base-camp", "nat": "Foreign nationals", "people": "2", "days": "1"},
+            HTTP_HX_REQUEST="true",
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'id="permit-calculator-results"')
+        self.assertNotContains(response, "<form")
+
+    def test_plain_request_returns_the_full_page(self):
+        response = self.client.get(
+            "/en/tools/trek-permit-calculator/",
+            {"region": "everest-base-camp", "nat": "Foreign nationals", "people": "2", "days": "1"},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'id="permit-calculator-results"')
+        self.assertContains(response, "<form")
+
+    def test_calculator_link_shown_on_linked_destination_page(self):
+        destination = DestinationFactory(slug="everest-khumbu-region", title="Everest / Khumbu Region")
+        self.permit.related_destinations.add(destination)
+
+        response = self.client.get(f"/en/tourism/destinations/{destination.slug}/")
+
+        self.assertContains(response, "/tools/trek-permit-calculator/?region=everest-base-camp")

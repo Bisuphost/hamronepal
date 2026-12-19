@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "About HamroNepal" %}{% endblock %}
+
+{% block content %}
+<article class="mx-auto max-w-3xl">
+    <h1 class="text-3xl font-bold text-ink">{% translate "About HamroNepal" %}</h1>
+    <div class="mt-6 space-y-6 text-sm leading-relaxed text-ink-muted">
+        <p>
+            {% translate "HamroNepal is a travel guide and a government process tracker for Nepal. It brings together destinations, trek permits, visa fees, festival dates and ready-made itineraries, alongside step-by-step guidance for processes like passports and business registration." %}
+        </p>
+        <p>
+            {% translate "Every fee, date and rule we publish carries a source link and the date it was last checked. If we can't verify something against an official source, we keep it as a draft and never show it to visitors." %}
+        </p>
+        <p>
+            {% translate "HamroNepal is an independent project and is not affiliated with the Government of Nepal or any government office. Always confirm fees, rules and dates with the official source linked on each page before you rely on them." %}
+        </p>
+        <p>
+            {% url 'core:contact' as contact_url %}
+            {% blocktranslate %}Questions, corrections or feedback are welcome on our <a href="{{ contact_url }}" class="text-primary hover:underline">contact page</a>.{% endblocktranslate %}
+        </p>
+    </div>
+</article>
+{% endblock %}

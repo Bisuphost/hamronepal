@@ -1,0 +1,3 @@
+{% for day in bs_day_options %}
+<option value="{{ day }}" {% if selected_day == day|stringformat:"s" %}selected{% endif %}>{{ day }}</option>
+{% endfor %}

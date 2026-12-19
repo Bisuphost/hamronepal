@@ -1,0 +1,75 @@
+{% load i18n static %}
+{% if map_pins %}
+<section id="map" class="mt-16 scroll-mt-24">
+    <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Where destinations are" %}</h2>
+    <p class="mt-1 max-w-xl text-sm text-ink-muted">
+        {% translate "Tap a pin to open that destination. Provinces respond to hover or keyboard focus." %}
+    </p>
+
+    {# Phones and tablets: a single map, no margin labels (not enough width to hold them). #}
+    <div class="relative mx-auto mt-5 max-w-[900px] lg:hidden">
+        {% include "components/home/_nepal_map_box.html" %}
+    </div>
+
+    {% comment %}
+    Desktop: the map widens to fill a 1100px frame, with destination names moved into the
+    left/right margins and joined to their pin by a thin leader line, so no label ever
+    sits on top of a province name or another label.
+    {% endcomment %}
+    <div class="relative mx-auto mt-5 hidden max-w-[1100px] lg:flex lg:items-stretch">
+        <div class="relative hidden w-[16%] shrink-0 lg:block">
+            {% for pin in map_pins %}
+            {% if pin.side == "left" %}
+            <a href="{{ pin.url }}"
+               class="absolute right-0 flex max-w-full -translate-y-1/2 items-center justify-end rounded-full border border-border bg-surface px-3 py-1.5 text-right text-[13px] font-semibold text-ink shadow-sm transition hover:-translate-y-[calc(50%+2px)] hover:shadow-md focus-visible:focus-ring"
+               style="top: {{ pin.label_top_pct }}%;">
+                {{ pin.title }}
+            </a>
+            {% endif %}
+            {% endfor %}
+        </div>
+        <div class="relative w-[68%] shrink-0">
+            {% include "components/home/_nepal_map_box.html" %}
+        </div>
+        <div class="relative hidden w-[16%] shrink-0 lg:block">
+            {% for pin in map_pins %}
+            {% if pin.side == "right" %}
+            <a href="{{ pin.url }}"
+               class="absolute left-0 flex max-w-full -translate-y-1/2 items-center justify-start rounded-full border border-border bg-surface px-3 py-1.5 text-left text-[13px] font-semibold text-ink shadow-sm transition hover:-translate-y-[calc(50%+2px)] hover:shadow-md focus-visible:focus-ring"
+               style="top: {{ pin.label_top_pct }}%;">
+                {{ pin.title }}
+            </a>
+            {% endif %}
+            {% endfor %}
+        </div>
+        <svg class="pointer-events-none absolute inset-0 hidden h-full w-full lg:block" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            {% for pin in map_pins %}
+            <line x1="{{ pin.leader_x1 }}" y1="{{ pin.leader_y1 }}" x2="{{ pin.leader_x2 }}" y2="{{ pin.leader_y2 }}"
+                  class="stroke-ink/25" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+            {% endfor %}
+        </svg>
+    </div>
+
+    <p class="mx-auto mt-2 max-w-[900px] text-xs text-ink-muted lg:max-w-[1100px]">
+        {% translate "Provinces: geoBoundaries / Survey Department of Nepal (CC BY 3.0 IGO). Districts: geoBoundaries / Wikimedia Commons (public domain)." %}
+    </p>
+    <ul class="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 lg:hidden">
+        {% for province in province_boundaries %}
+        <li class="flex items-center gap-1.5 text-xs text-ink-muted">
+            <span class="h-2.5 w-2.5 shrink-0 rounded-full border border-ink/10" style="background-color: {{ province.tint }};" aria-hidden="true"></span>
+            {{ province.name }}
+        </li>
+        {% endfor %}
+    </ul>
+    <ul class="mt-4 grid grid-cols-2 gap-2 lg:hidden">
+        {% for pin in map_pins %}
+        <li>
+            <a href="{{ pin.url }}" class="flex min-h-11 items-center rounded-xl border border-border bg-surface px-3 py-2 text-sm font-medium text-ink focus-visible:focus-ring">
+                {{ pin.title }}
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+<script src="{% static 'js/nepal_map.js' %}" defer></script>
+{% endif %}

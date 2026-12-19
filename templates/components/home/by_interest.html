@@ -1,27 +1,24 @@
 {% load i18n %}
-{% if interest_tags %}
-<section id="by-interest" class="mt-16 scroll-mt-24">
-    <div class="flex items-center gap-3">
-        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-success text-white">
-            {% include "components/icons/compass.html" with extra_class="h-5 w-5" only %}
-        </span>
+{% if interest_tags|length >= 3 %}
+<section id="by-interest" class="relative left-1/2 w-screen -translate-x-1/2 scroll-mt-24 border-t border-border bg-ink/[0.025] py-12 lg:py-[72px]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
         <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Explore by interest" %}</h2>
-    </div>
-    <div class="-mx-4 mt-5 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6">
-        {% for entry in interest_tags %}
-        <a href="{{ entry.url }}"
-           class="flex w-[72%] shrink-0 snap-start flex-col justify-between gap-6 rounded-3xl border border-border bg-surface p-5 transition hover:-translate-y-0.5 hover:shadow-md focus-visible:focus-ring sm:w-56">
-            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white">
-                {% include "components/icons/map-pin.html" with extra_class="h-5 w-5" only %}
-            </span>
-            <div>
-                <p class="text-lg font-semibold text-ink">{{ entry.tag.name }}</p>
-                <p class="mt-1 text-sm text-ink-muted">
-                    {% blocktranslate count counter=entry.count %}{{ counter }} place{% plural %}{{ counter }} places{% endblocktranslate %}
-                </p>
-            </div>
-        </a>
-        {% endfor %}
+        <div class="-mx-4 mt-5 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6">
+            {% for entry in interest_tags %}
+            <a href="{{ entry.url }}"
+               class="flex w-[72%] shrink-0 snap-start flex-col justify-between gap-6 rounded-3xl border border-border bg-surface p-5 transition hover:-translate-y-0.5 hover:shadow-md focus-visible:focus-ring sm:w-56">
+                <span class="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white">
+                    {% include "components/icons/map-pin.html" with extra_class="h-5 w-5" only %}
+                </span>
+                <div>
+                    <p class="text-lg font-semibold text-ink">{{ entry.tag.name }}</p>
+                    <p class="mt-1 text-sm text-ink-muted">
+                        {% blocktranslate count counter=entry.count %}{{ counter }} place{% plural %}{{ counter }} places{% endblocktranslate %}
+                    </p>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
     </div>
 </section>
 {% endif %}

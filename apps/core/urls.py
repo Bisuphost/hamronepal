@@ -10,5 +10,7 @@ urlpatterns = [
     path("terms/", views.terms_view, name="terms"),
     path("cookies/", views.cookie_policy_view, name="cookie_policy"),
     path("refunds/", views.refund_policy_view, name="refund_policy"),
+    path("about/", views.about_view, name="about"),
+    path("contact/", views.contact_view, name="contact"),
     path("dashboard/", views.dashboard_view, name="dashboard"),
 ]

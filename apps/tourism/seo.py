@@ -20,3 +20,15 @@ def build_guide_article_json_ld(guide):
         "dateModified": guide.updated_at,
         "author": {"@type": "Person", "name": guide.author.get_full_name() or guide.author.email},
     }
+
+
+def build_permit_calculator_json_ld(url):
+    return {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Trek Permit & Cost Calculator",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "Any",
+        "url": url,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+    }

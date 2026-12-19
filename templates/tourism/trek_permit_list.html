@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<div class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+        <h1 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Trek permits at a glance" %}</h1>
+        <p class="mt-2 max-w-xl text-ink-muted">
+            {% translate "Permit names and fees for Nepal's major trekking routes, each checked against its source." %}
+        </p>
+    </div>
+    <a href="{% url 'permit_calculator' %}"
+       class="inline-flex min-h-[44px] shrink-0 items-center rounded-full bg-primary-solid px-5 font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-primary-solid-hover focus-visible:focus-ring">
+        {% translate "Calculate your permit cost" %}
+    </a>
+</div>
+
+<label for="permit-filter" class="sr-only">{% translate "Filter trek permits" %}</label>
+<input type="search" id="permit-filter" name="q" autocomplete="off"
+       placeholder="{% translate 'Filter by route' %}"
+       class="mt-4 h-11 w-full max-w-sm rounded-full border border-outline bg-surface px-4 text-sm shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+       hx-get="{% url 'tourism:trek_permits_partial' %}"
+       hx-trigger="keyup changed delay:400ms, search"
+       hx-target="#trek-permit-rows"
+       hx-swap="outerHTML">
+{% include "components/home/_trek_permit_rows.html" %}
+{% endblock %}

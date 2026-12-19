@@ -8,7 +8,14 @@ from apps.tourism.models import Destination, EmergencyNumber, Festival, Itinerar
 CHECKED_ON = date(2026, 12, 13)
 NTB_VISA_SOURCE = "https://ntb.gov.np/plan-your-trip/before-you-come/tourist-visa"
 GOVUK_EMERGENCY_SOURCE = "https://www.gov.uk/foreign-travel-advice/nepal/getting-help"
-FESTIVAL_SOURCE = "https://langtang.com/?p=8229"
+FESTIVAL_CHECKED_ON = date(2026, 12, 19)
+# Nepal's government holiday gazette only covers 2083 BS (through 2027-04-13); the
+# 2084 BS notice that would confirm Nepali New Year's 2027 date isn't published yet,
+# so that one stays draft. Buddha Jayanti and Indra Jatra are lunar/lunisolar dates
+# that multiple independent holiday-calendar sites agree on, so those are published.
+FESTIVAL_SOURCE_UNCONFIRMED = "https://langtang.com/?p=8229"
+BUDDHA_JAYANTI_SOURCE = "https://www.officeholidays.com/holidays/nepal/buddha-purnima"
+INDRA_JATRA_SOURCE = "https://publicholidays.asia/?p=7043"
 
 
 class Command(BaseCommand):
@@ -69,20 +76,22 @@ class Command(BaseCommand):
         return count
 
     def _seed_festivals(self):
-        # Dates are sourced but not yet confirmed against an official calendar,
-        # so these stay draft (and unchecked) until that confirmation happens.
         count = 0
-        for name, start_date in (
-            ("Nepali New Year", date(2027, 4, 14)),
-            ("Buddha Jayanti", date(2027, 5, 20)),
-            ("Indra Jatra", date(2027, 9, 14)),
-        ):
-            _, created = Festival.objects.get_or_create(
+        festivals = (
+            # Nepali New Year 2084 BS: no official gazette published yet for that
+            # year, so this stays draft and unchecked until one is.
+            ("Nepali New Year", date(2027, 4, 14), Festival.Status.DRAFT, FESTIVAL_SOURCE_UNCONFIRMED, None),
+            ("Buddha Jayanti", date(2027, 5, 20), Festival.Status.PUBLISHED, BUDDHA_JAYANTI_SOURCE, FESTIVAL_CHECKED_ON),
+            ("Indra Jatra", date(2027, 9, 14), Festival.Status.PUBLISHED, INDRA_JATRA_SOURCE, FESTIVAL_CHECKED_ON),
+        )
+        for name, start_date, status, source_url, checked_on in festivals:
+            _, created = Festival.objects.update_or_create(
                 name=name,
                 start_date=start_date,
                 defaults={
-                    "status": Festival.Status.DRAFT,
-                    "source_url": FESTIVAL_SOURCE,
+                    "status": status,
+                    "source_url": source_url,
+                    "checked_on": checked_on,
                 },
             )
             count += int(created)

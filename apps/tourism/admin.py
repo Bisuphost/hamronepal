@@ -7,6 +7,7 @@ from .models import (
     DestinationCategory,
     DestinationHighlight,
     EmergencyNumber,
+    FeatureBand,
     Festival,
     Guide,
     InterestTag,
@@ -14,7 +15,9 @@ from .models import (
     ItineraryStop,
     RecentlyViewedDestination,
     SavedPlace,
+    SeasonNote,
     TrekPermit,
+    TrekPermitFee,
     Trip,
     TripDestination,
     VisaFee,
@@ -117,12 +120,28 @@ class ItineraryAdmin(admin.ModelAdmin):
     actions = [publish_selected]
 
 
+class TrekPermitFeeInline(admin.TabularInline):
+    model = TrekPermitFee
+    extra = 0
+    fields = ("name", "applies_to", "amount", "currency", "unit", "order", "status", "source_url", "checked_on")
+
+
 @admin.register(TrekPermit)
 class TrekPermitAdmin(admin.ModelAdmin):
     list_display = ("route", "permit_names", "fee_note", "status", "checked_on")
     list_filter = ("status",)
     search_fields = ("route", "permit_names")
     prepopulated_fields = {"slug": ("route",)}
+    filter_horizontal = ("related_destinations",)
+    inlines = [TrekPermitFeeInline]
+    actions = [publish_selected]
+
+
+@admin.register(TrekPermitFee)
+class TrekPermitFeeAdmin(admin.ModelAdmin):
+    list_display = ("name", "trek_permit", "applies_to", "amount", "currency", "unit", "status", "checked_on")
+    list_filter = ("status", "unit", "currency")
+    search_fields = ("name", "applies_to", "trek_permit__route")
     actions = [publish_selected]
 
 
@@ -157,3 +176,14 @@ class GuideAdmin(admin.ModelAdmin):
     prepopulated_fields = {"slug": ("title",)}
     filter_horizontal = ("related_guides",)
     actions = [publish_selected]
+
+
+@admin.register(SeasonNote)
+class SeasonNoteAdmin(admin.ModelAdmin):
+    list_display = ("season", "note")
+
+
+@admin.register(FeatureBand)
+class FeatureBandAdmin(admin.ModelAdmin):
+    list_display = ("headline", "is_active", "order", "updated_at")
+    list_editable = ("is_active", "order")

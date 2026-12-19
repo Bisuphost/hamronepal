@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% load i18n static date_convert_tags %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<script type="application/ld+json">{{ webapp_json_ld }}</script>
+
+{% if forced_iso3 %}
+{% blocktranslate with iso3=forced_iso3 asvar cc_title %}{{ iso3 }} to NPR{% endblocktranslate %}
+{% else %}
+{% translate "Currency Converter" as cc_title %}
+{% endif %}
+{% translate "Convert foreign currency to and from Nepali Rupees at the official Nepal Rastra Bank rate." as cc_subtitle %}
+{% include "components/tools/_header_band.html" with title=cc_title subtitle=cc_subtitle crumb_label=cc_title only %}
+
+<div class="relative z-20 -mt-6 grid gap-6 sm:-mt-10 lg:grid-cols-[1fr_1.1fr] lg:items-start">
+    <div class="rounded-2xl border border-border bg-surface p-5 shadow-lg sm:p-6">
+        <form method="get" id="currency-converter-form"
+              hx-get="{{ request.path }}"
+              hx-target="#currency-converter-result"
+              hx-swap="outerHTML"
+              hx-trigger="input changed delay:400ms from:#currency-amount, change"
+              hx-push-url="true"
+              class="space-y-4">
+            <input type="hidden" name="dir" id="currency-dir" value="{{ direction }}">
+
+            <div>
+                <label for="currency-amount" class="mb-1 block text-sm font-semibold text-ink">
+                    {% translate "Amount" %}
+                    <span id="currency-amount-unit-label">{% if direction == "to_npr" %}({{ selected_rate.iso3|default:"—" }}){% else %}(NPR){% endif %}</span>
+                </label>
+                <input type="number" id="currency-amount" name="amount" min="0" step="0.01" inputmode="decimal"
+                       value="{{ amount }}"
+                       class="h-12 w-full rounded-xl border border-outline bg-surface px-4 text-base focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+                <div class="mt-2 flex flex-wrap gap-1.5">
+                    {% for qa in quick_amounts %}
+                    <button type="button" data-currency-amount="{{ qa }}"
+                            class="inline-flex min-h-[44px] items-center rounded-full border border-border bg-canvas px-3.5 text-sm font-medium text-ink transition hover:border-primary hover:text-primary focus-visible:focus-ring">
+                        {{ qa }}
+                    </button>
+                    {% endfor %}
+                </div>
+            </div>
+
+            {% if not forced_iso3 %}
+            <div>
+                <label for="currency-select" class="mb-1 block text-sm font-semibold text-ink">{% translate "Currency" %}</label>
+                <div class="relative">
+                    <select id="currency-select" name="cur"
+                            class="h-12 w-full appearance-none rounded-xl border border-outline bg-surface px-4 pr-10 text-base focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+                        {% for rate in rates %}
+                        <option value="{{ rate.iso3 }}" {% if rate.iso3 == selected_iso3 %}selected{% endif %}>{{ rate.iso3 }} &mdash; {{ rate.name }}</option>
+                        {% endfor %}
+                    </select>
+                    {% include "components/icons/caret-left.html" with extra_class="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 -rotate-90 text-ink-muted" only %}
+                </div>
+            </div>
+            {% endif %}
+
+            <button type="button" data-currency-swap
+                    class="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-border bg-canvas px-3.5 text-sm font-semibold text-ink transition hover:border-primary hover:text-primary focus-visible:focus-ring">
+                {% include "components/icons/arrow-right.html" with extra_class="h-4 w-4 rotate-90" only %}
+                {% translate "Swap" %}
+            </button>
+
+            {% translate "Convert" as convert_label %}
+            {% include "components/ui/button.html" with type="submit" label=convert_label size="lg" extra_class="w-full" only %}
+        </form>
+    </div>
+
+    <div class="lg:sticky lg:top-24">
+        {% include "components/tools/_currency_converter_result.html" %}
+    </div>
+</div>
+
+{% if rates_table %}
+<div class="mt-10">
+    <h2 class="font-semibold text-ink">{% translate "Rates today" %}</h2>
+    <div class="mt-4 overflow-x-auto rounded-2xl border border-border">
+        <table class="w-full text-left text-sm">
+            <thead>
+                <tr class="border-b border-border bg-canvas text-ink-muted">
+                    <th scope="col" class="px-4 py-3 font-semibold">{% translate "Currency" %}</th>
+                    <th scope="col" class="px-4 py-3 font-semibold">{% translate "Buy" %}</th>
+                    <th scope="col" class="px-4 py-3 font-semibold">{% translate "Sell" %}</th>
+                    <th scope="col" class="hidden px-4 py-3 font-semibold sm:table-cell">{% translate "Date" %}</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+                {% for rate in rates_table %}
+                <tr>
+                    <td class="px-4 py-3 font-medium text-ink">{{ rate.iso3 }} <span class="text-ink-muted">&middot; {{ rate.name }}</span></td>
+                    {% if LANGUAGE_CODE == "np" %}
+                    <td class="px-4 py-3 text-ink">{{ rate.buy|nepali_numeral }}</td>
+                    <td class="px-4 py-3 text-ink">{{ rate.sell|nepali_numeral }}</td>
+                    {% else %}
+                    <td class="px-4 py-3 text-ink">{{ rate.buy }}</td>
+                    <td class="px-4 py-3 text-ink">{{ rate.sell }}</td>
+                    {% endif %}
+                    <td class="hidden px-4 py-3 text-ink-muted sm:table-cell">{{ rate.rate_date }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p class="mt-2 text-xs text-ink-muted">
+        {% blocktranslate %}Rates are NPR per unit shown (not per 1), per the Nepal Rastra Bank's published unit for each currency.{% endblocktranslate %}
+    </p>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script nonce="{{ request.csp_nonce }}" src="{% static 'js/currency_converter.js' %}" defer></script>
+{% endblock %}

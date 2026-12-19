@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+{% translate "Tools" as hub_title %}
+{% translate "Free tools for planning a trip to Nepal." as hub_subtitle %}
+{% include "components/tools/_header_band.html" with title=hub_title subtitle=hub_subtitle only %}
+
+<div class="relative z-20 -mt-6 sm:-mt-10">
+    <div class="grid gap-5 sm:grid-cols-2">
+        {% for tool in tools %}
+        <a href="{{ tool.url }}"
+           class="group flex min-h-[44px] flex-col rounded-2xl border border-border bg-surface p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-primary hover:shadow-lg focus-visible:focus-ring sm:p-6">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl {{ tool.icon_class }}">
+                {% include tool.icon_template with extra_class="h-6 w-6" only %}
+            </span>
+            <h2 class="mt-4 font-semibold text-ink">{{ tool.title }}</h2>
+            <p class="mt-1.5 text-sm text-ink-muted">{{ tool.description }}</p>
+            <ul class="mt-4 flex flex-wrap gap-1.5">
+                {% for chip in tool.chips %}
+                <li class="rounded-full border border-border bg-canvas px-2.5 py-1 text-xs font-medium text-ink-muted">{{ chip }}</li>
+                {% endfor %}
+            </ul>
+            <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                {% translate "Open tool" %}
+                {% include "components/icons/arrow-right.html" with extra_class="h-4 w-4 transition group-hover:translate-x-0.5" only %}
+            </span>
+        </a>
+        {% endfor %}
+    </div>
+
+    <div class="mt-10 sm:mt-12">
+        <h2 class="font-semibold text-ink">{% translate "More helpful pages" %}</h2>
+        <div class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {% for link in helpful_links %}
+            <a href="{{ link.url }}"
+               class="flex min-h-[44px] items-center gap-2.5 rounded-xl border border-border bg-surface px-3.5 py-3 text-sm font-medium text-ink transition hover:border-primary hover:text-primary focus-visible:focus-ring">
+                {% include link.icon_template with extra_class="h-4.5 w-4.5 shrink-0 text-ink-muted" only %}
+                <span class="text-pretty">{{ link.label }}</span>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

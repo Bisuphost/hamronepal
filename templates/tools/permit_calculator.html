@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<script type="application/ld+json">{{ webapp_json_ld }}</script>
+
+{% translate "Trek Permit & Cost Calculator" as calc_title %}
+{% translate "Estimate what trekking permits will cost for your group, with every fee checked against its source." as calc_subtitle %}
+{% include "components/tools/_header_band.html" with title=calc_title subtitle=calc_subtitle crumb_label=calc_title only %}
+
+<div class="relative z-20 -mt-6 grid gap-6 sm:-mt-10 lg:grid-cols-[1fr_1.1fr] lg:items-start">
+    <div class="rounded-2xl border border-border bg-surface p-5 shadow-lg sm:p-6">
+        <form method="get" id="permit-calculator-form"
+              hx-get="{% url 'permit_calculator' %}"
+              hx-target="#permit-calculator-results"
+              hx-swap="outerHTML"
+              hx-push-url="true"
+              class="space-y-4">
+            <div>
+                <label for="calc-region" class="mb-1 block text-sm font-semibold text-ink">{% translate "Trek region" %}</label>
+                <div class="relative">
+                    <select id="calc-region" name="region" required
+                            class="h-12 w-full appearance-none rounded-xl border border-outline bg-surface px-4 pr-10 text-base focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+                        <option value="">{% translate "Choose a region" %}</option>
+                        {% for region in regions %}
+                        <option value="{{ region.slug }}" {% if selected_region.slug == region.slug %}selected{% endif %}>{{ region.route }}</option>
+                        {% endfor %}
+                    </select>
+                    {% include "components/icons/caret-left.html" with extra_class="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 -rotate-90 text-ink-muted" only %}
+                </div>
+            </div>
+            <div>
+                <label for="calc-nat" class="mb-1 block text-sm font-semibold text-ink">{% translate "Nationality category" %}</label>
+                <div class="relative">
+                    <select id="calc-nat" name="nat" required
+                            class="h-12 w-full appearance-none rounded-xl border border-outline bg-surface px-4 pr-10 text-base focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+                        <option value="">{% translate "Choose a category" %}</option>
+                        {% for nat in nationalities %}
+                        <option value="{{ nat }}" {% if selected_nationality == nat %}selected{% endif %}>{{ nat }}</option>
+                        {% endfor %}
+                    </select>
+                    {% include "components/icons/caret-left.html" with extra_class="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 -rotate-90 text-ink-muted" only %}
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label for="calc-people" class="mb-1 block text-sm font-semibold text-ink">{% translate "Travellers" %}</label>
+                    {% translate "Decrease travellers" as dec_people_label %}
+                    {% translate "Increase travellers" as inc_people_label %}
+                    {% include "components/tools/_stepper_input.html" with input_id="calc-people" input_name="people" min=1 max=50 value=people dec_label=dec_people_label inc_label=inc_people_label only %}
+                </div>
+                <div>
+                    <label for="calc-days" class="mb-1 block text-sm font-semibold text-ink">{% translate "Days" %}</label>
+                    {% translate "Decrease days" as dec_days_label %}
+                    {% translate "Increase days" as inc_days_label %}
+                    {% include "components/tools/_stepper_input.html" with input_id="calc-days" input_name="days" min=1 max=60 value=days dec_label=dec_days_label inc_label=inc_days_label only %}
+                </div>
+            </div>
+            {% translate "Calculate" as calc_label %}
+            {% include "components/ui/button.html" with type="submit" label=calc_label size="lg" extra_class="w-full" only %}
+        </form>
+    </div>
+
+    <div class="lg:sticky lg:top-24">
+        {% include "components/tools/_permit_calculator_results.html" %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script nonce="{{ request.csp_nonce }}" src="{% static 'js/tools_stepper.js' %}" defer></script>
+{% endblock %}

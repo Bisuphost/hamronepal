@@ -1,29 +1,35 @@
 {% load i18n %}
-<section class="mt-8" aria-label="{% translate 'Quick plan' %}">
+<section class="mt-12 lg:mt-[72px]" aria-label="{% translate 'Quick plan' %}">
     <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <a href="#when-to-visit" class="flex min-h-[44px] flex-col items-center gap-2 rounded-2xl border border-border bg-surface p-4 text-center transition hover:-translate-y-0.5 hover:shadow-md focus-visible:focus-ring">
-            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white">
-                {% include "components/icons/calendar-dot.html" with extra_class="h-5 w-5" only %}
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-white">
+                {% include "components/icons/calendar-dot.html" with extra_class="h-6 w-6" only %}
             </span>
             <span class="text-sm font-semibold text-ink">{% translate "Best time" %}</span>
+            <span class="text-xs text-ink-muted">{% translate "Months to plan around" %}</span>
         </a>
         <a href="#visa" class="flex min-h-[44px] flex-col items-center gap-2 rounded-2xl border border-border bg-surface p-4 text-center transition hover:-translate-y-0.5 hover:shadow-md focus-visible:focus-ring">
-            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-white">
-                {% include "components/icons/airplane-takeoff.html" with extra_class="h-5 w-5" only %}
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-white">
+                {% include "components/icons/airplane-takeoff.html" with extra_class="h-6 w-6" only %}
             </span>
             <span class="text-sm font-semibold text-ink">{% translate "Visa" %}</span>
+            <span class="text-xs text-ink-muted">{% translate "Fees for arrival visas" %}</span>
         </a>
-        <a href="#permits" class="flex min-h-[44px] flex-col items-center gap-2 rounded-2xl border border-border bg-surface p-4 text-center transition hover:-translate-y-0.5 hover:shadow-md focus-visible:focus-ring">
-            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-success text-white">
-                {% include "components/icons/certificate.html" with extra_class="h-5 w-5" only %}
+        <a href="{% url 'permit_calculator' %}" class="flex min-h-[44px] flex-col items-center gap-2 rounded-2xl border border-border bg-surface p-4 text-center transition hover:-translate-y-0.5 hover:shadow-md focus-visible:focus-ring">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-success text-white">
+                {% include "components/icons/certificate.html" with extra_class="h-6 w-6" only %}
             </span>
             <span class="text-sm font-semibold text-ink">{% translate "Trek permits" %}</span>
+            <span class="text-xs text-ink-muted">{% translate "Calculate your permit cost" %}</span>
         </a>
-        <a href="#itineraries" class="flex min-h-[44px] flex-col items-center gap-2 rounded-2xl border border-border bg-surface p-4 text-center transition hover:-translate-y-0.5 hover:shadow-md focus-visible:focus-ring">
-            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-warning text-white">
-                {% include "components/icons/ticket.html" with extra_class="h-5 w-5" only %}
+        {% if has_published_itineraries %}
+        <a href="{% url 'tourism:itinerary_list' %}" class="flex min-h-[44px] flex-col items-center gap-2 rounded-2xl border border-border bg-surface p-4 text-center transition hover:-translate-y-0.5 hover:shadow-md focus-visible:focus-ring">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-warning text-white">
+                {% include "components/icons/ticket.html" with extra_class="h-6 w-6" only %}
             </span>
             <span class="text-sm font-semibold text-ink">{% translate "Itineraries" %}</span>
+            <span class="text-xs text-ink-muted">{% translate "Ready-made day plans" %}</span>
         </a>
+        {% endif %}
     </div>
 </section>

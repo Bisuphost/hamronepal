@@ -9,6 +9,8 @@ django-modeltranslation==0.20.3
 django-ratelimit==4.1.0
 django-redis==6.0.0
 django-tailwind==4.5.0
+nepali-datetime==1.0.8.5
+requests==2.34.2
 packaging==26.3
 pillow==12.3.0
 psycopg==3.3.4
