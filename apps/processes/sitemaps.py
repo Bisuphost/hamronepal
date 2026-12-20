@@ -2,6 +2,7 @@ from django.contrib.sitemaps import Sitemap
 from django.urls import reverse
 
 from apps.core.fenegosida_client import get_latest_rate_date
+from apps.tourism import services as tourism_services
 from apps.tourism.models import Destination, Guide, Itinerary, TrekPermitFee
 
 from .models import Process
@@ -45,6 +46,7 @@ class StaticViewSitemap(Sitemap):
             "core:home",
             "core:about",
             "core:contact",
+            "core:references",
             "core:privacy_policy",
             "core:terms",
             "core:cookie_policy",
@@ -89,6 +91,8 @@ class StaticViewSitemap(Sitemap):
             return Process.objects.filter(
                 status=Process.Status.PUBLISHED
             ).order_by("-updated_at").values_list("updated_at", flat=True).first()
+        if name == "core:references":
+            return tourism_services.get_latest_verification_date()
         return None
 
     def location(self, name):

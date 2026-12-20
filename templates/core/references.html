@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<script type="application/ld+json">{{ webpage_json_ld }}</script>
+
+<h1 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "References and sources" %}</h1>
+<p class="mt-2 max-w-2xl text-ink-muted">
+    {% translate "Every destination, fee, date and process on HamroNepal carries a source and a date it was checked. Instead of repeating that on every card, we collect all of it here." %}
+</p>
+
+<div class="mt-8 space-y-10">
+    {% if destinations %}
+    <section id="destinations" class="scroll-mt-24">
+        <h2 class="text-lg font-semibold text-ink">{% translate "Destinations" %}</h2>
+        <ul class="mt-3 divide-y divide-border rounded-2xl border border-border bg-surface">
+            {% for destination in destinations %}
+            <li class="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+                <a href="{% url 'tourism:destination_detail' slug=destination.slug %}" class="font-medium text-ink hover:text-primary hover:underline focus-visible:focus-ring">
+                    {{ destination.title }}
+                </a>
+                <span class="text-sm text-ink-muted">
+                    {% blocktranslate with date=destination.last_verified_at %}Checked {{ date }}{% endblocktranslate %}
+                    <span aria-hidden="true">&middot;</span>
+                    <a href="{{ destination.source_url }}" target="_blank" rel="noopener" class="font-medium text-primary hover:underline">{% translate "Source" %}</a>
+                </span>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+
+    {% if trek_permits %}
+    <section id="trek-permits" class="scroll-mt-24">
+        <h2 class="text-lg font-semibold text-ink">{% translate "Trek permits" %}</h2>
+        <ul class="mt-3 divide-y divide-border rounded-2xl border border-border bg-surface">
+            {% for permit in trek_permits %}
+            {% if permit.source_url and permit.checked_on %}
+            <li class="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+                <span class="font-medium text-ink">{{ permit.route }}</span>
+                <span class="text-sm text-ink-muted">
+                    {% blocktranslate with date=permit.checked_on %}Checked {{ date }}{% endblocktranslate %}
+                    <span aria-hidden="true">&middot;</span>
+                    <a href="{{ permit.source_url }}" target="_blank" rel="noopener" class="font-medium text-primary hover:underline">{% translate "Source" %}</a>
+                </span>
+            </li>
+            {% endif %}
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+
+    {% if visa_fees %}
+    <section id="visa-fees" class="scroll-mt-24">
+        <h2 class="text-lg font-semibold text-ink">{% translate "Visa fees" %}</h2>
+        <ul class="mt-3 divide-y divide-border rounded-2xl border border-border bg-surface">
+            {% for fee in visa_fees %}
+            <li class="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+                <span class="font-medium text-ink">{{ fee }}</span>
+                <span class="text-sm text-ink-muted">
+                    {% blocktranslate with date=fee.checked_on %}Checked {{ date }}{% endblocktranslate %}
+                    <span aria-hidden="true">&middot;</span>
+                    <a href="{{ fee.source_url }}" target="_blank" rel="noopener" class="font-medium text-primary hover:underline">{% translate "Source" %}</a>
+                </span>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+
+    {% if festivals %}
+    <section id="festivals" class="scroll-mt-24">
+        <h2 class="text-lg font-semibold text-ink">{% translate "Festivals" %}</h2>
+        <ul class="mt-3 divide-y divide-border rounded-2xl border border-border bg-surface">
+            {% for festival in festivals %}
+            <li class="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+                <span class="font-medium text-ink">{{ festival.name }}</span>
+                <span class="text-sm text-ink-muted">
+                    {% blocktranslate with date=festival.checked_on %}Checked {{ date }}{% endblocktranslate %}
+                    <span aria-hidden="true">&middot;</span>
+                    <a href="{{ festival.source_url }}" target="_blank" rel="noopener" class="font-medium text-primary hover:underline">{% translate "Source" %}</a>
+                </span>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+
+    {% if itineraries %}
+    <section id="itineraries" class="scroll-mt-24">
+        <h2 class="text-lg font-semibold text-ink">{% translate "Itineraries" %}</h2>
+        <ul class="mt-3 divide-y divide-border rounded-2xl border border-border bg-surface">
+            {% for itinerary in itineraries %}
+            {% if itinerary.source_url and itinerary.checked_on %}
+            <li class="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+                <a href="{% url 'tourism:itinerary_detail' slug=itinerary.slug %}" class="font-medium text-ink hover:text-primary hover:underline focus-visible:focus-ring">
+                    {{ itinerary.title }}
+                </a>
+                <span class="text-sm text-ink-muted">
+                    {% blocktranslate with date=itinerary.checked_on %}Checked {{ date }}{% endblocktranslate %}
+                    <span aria-hidden="true">&middot;</span>
+                    <a href="{{ itinerary.source_url }}" target="_blank" rel="noopener" class="font-medium text-primary hover:underline">{% translate "Source" %}</a>
+                </span>
+            </li>
+            {% endif %}
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+
+    {% if guides %}
+    <section id="guides" class="scroll-mt-24">
+        <h2 class="text-lg font-semibold text-ink">{% translate "Guides" %}</h2>
+        <ul class="mt-3 divide-y divide-border rounded-2xl border border-border bg-surface">
+            {% for guide in guides %}
+            {% if guide.source_url and guide.checked_on %}
+            <li class="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+                <a href="{% url 'tourism:guide_detail' slug=guide.slug %}" class="font-medium text-ink hover:text-primary hover:underline focus-visible:focus-ring">
+                    {{ guide.title }}
+                </a>
+                <span class="text-sm text-ink-muted">
+                    {% blocktranslate with date=guide.checked_on %}Checked {{ date }}{% endblocktranslate %}
+                    <span aria-hidden="true">&middot;</span>
+                    <a href="{{ guide.source_url }}" target="_blank" rel="noopener" class="font-medium text-primary hover:underline">{% translate "Source" %}</a>
+                </span>
+            </li>
+            {% endif %}
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+
+    {% if processes %}
+    <section id="processes" class="scroll-mt-24">
+        <h2 class="text-lg font-semibold text-ink">{% translate "Government processes" %}</h2>
+        <div class="mt-3 space-y-3">
+            {% for process in processes %}
+            <div class="rounded-2xl border border-border bg-surface p-4">
+                <a href="{% url 'processes:process_detail' slug=process.slug %}" class="font-medium text-ink hover:text-primary hover:underline focus-visible:focus-ring">
+                    {{ process.title }}
+                </a>
+                <ul class="mt-2 space-y-1 text-sm">
+                    {% for source in process.prefetched_sources %}
+                    <li class="flex flex-wrap items-center gap-1.5 text-ink-muted">
+                        <a href="{{ source.url }}" target="_blank" rel="noopener" class="font-medium text-primary hover:underline">{{ source.title }}</a>
+                        <span aria-hidden="true">&middot;</span>
+                        {% blocktranslate with date=source.last_verified_date %}verified {{ date }}{% endblocktranslate %}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+</div>
+{% endblock %}

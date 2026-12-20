@@ -10,7 +10,12 @@
 <p class="mt-1 text-xs text-ink-muted">
     {% blocktranslate with date=guide.updated_at|date:"M j, Y" %}Updated {{ date }}{% endblocktranslate %}
 </p>
-{% include "components/ui/source_receipt.html" with source_url=guide.source_url checked_on=guide.checked_on extra_class="mt-3" only %}
+{% if guide.checked_on %}
+<a href="{% url 'core:references' %}#guides" class="mt-3 inline-flex min-h-[44px] items-center focus-visible:focus-ring">
+    {% translate "Verified" as verified_label %}
+    {% include "components/ui/badge.html" with label=verified_label only %}
+</a>
+{% endif %}
 
 <div class="prose mt-6 max-w-none text-ink">
     {{ guide.body|linebreaks }}

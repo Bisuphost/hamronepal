@@ -27,7 +27,10 @@
                 {% endif %}
             </div>
             {% if line.verified %}
-            {% include "components/ui/source_receipt.html" with source_url=line.source_url checked_on=line.checked_on extra_class="mt-1.5" only %}
+            <a href="{% url 'core:references' %}#trek-permits" class="mt-1.5 inline-flex min-h-[44px] items-center focus-visible:focus-ring">
+                {% translate "Verified" as verified_label %}
+                {% include "components/ui/badge.html" with label=verified_label only %}
+            </a>
             {% endif %}
         </li>
         {% endfor %}

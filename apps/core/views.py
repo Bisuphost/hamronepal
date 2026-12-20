@@ -15,11 +15,13 @@ from apps.core import currency, date_convert, fenegosida_client, metal_rates, nr
 from apps.core.seo import (
     build_faq_json_ld,
     build_web_application_json_ld,
+    build_webpage_json_ld,
     build_website_json_ld,
     to_json_ld_script,
 )
 from apps.dashboard import services as dashboard_services
 from apps.dashboard.forms import UserDocumentForm
+from apps.processes import services as process_services
 from apps.tasks.forms import TaskForm
 from apps.tourism import services as tourism_services
 
@@ -178,6 +180,41 @@ def contact_view(request):
         request,
         "core/contact.html",
         {"meta_description": _("How to reach HamroNepal.")},
+    )
+
+
+def references_view(request):
+    processes_with_sources = [
+        process for process in process_services.published_processes_for_display() if process.prefetched_sources
+    ]
+    page_title = _("References and sources | HamroNepal")
+    meta_description = _(
+        "Every destination, fee, date and process on HamroNepal links back to where it "
+        "came from. This page lists all of them in one place."
+    )
+    return render(
+        request,
+        "core/references.html",
+        {
+            "destinations": tourism_services.published_destinations_for_display()
+            .exclude(source_url="")
+            .order_by("title"),
+            "trek_permits": tourism_services.get_published_trek_permits(),
+            "visa_fees": tourism_services.get_published_visa_fees(),
+            "festivals": tourism_services.get_published_festivals(),
+            "itineraries": tourism_services.get_published_itineraries(),
+            "guides": tourism_services.get_published_guides(),
+            "processes": processes_with_sources,
+            "page_title": page_title,
+            "meta_description": meta_description,
+            "webpage_json_ld": to_json_ld_script(
+                build_webpage_json_ld(
+                    name=page_title,
+                    description=meta_description,
+                    url=request.build_absolute_uri(request.path),
+                )
+            ),
+        },
     )
 
 

@@ -585,6 +585,10 @@ def get_upcoming_festivals(limit=3):
     ]
 
 
+def get_published_festivals():
+    return Festival.objects.filter(status=Festival.Status.PUBLISHED).order_by("start_date")
+
+
 def get_published_emergency_numbers():
     return EmergencyNumber.objects.filter(status=EmergencyNumber.Status.PUBLISHED).order_by("order", "name")
 

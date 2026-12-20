@@ -15,7 +15,12 @@
                 <p class="font-semibold text-ink">{{ festival.name }}</p>
             </div>
             {% if festival.place %}<p class="mt-1.5 text-sm text-ink-muted">{{ festival.place }}</p>{% endif %}
-            {% include "components/ui/source_receipt.html" with source_url=festival.source_url checked_on=festival.checked_on extra_class="mt-2" only %}
+            {% if festival.checked_on %}
+            <a href="{% url 'core:references' %}#festivals" class="mt-2 inline-flex min-h-[44px] items-center focus-visible:focus-ring">
+                {% translate "Verified" as verified_label %}
+                {% include "components/ui/badge.html" with label=verified_label only %}
+            </a>
+            {% endif %}
         </div>
         {% endfor %}
     </div>
@@ -30,7 +35,12 @@
                 <p class="font-semibold text-ink">{{ festival.name }}</p>
             </div>
             {% if festival.place %}<p class="mt-1.5 text-sm text-ink-muted">{{ festival.place }}</p>{% endif %}
-            {% include "components/ui/source_receipt.html" with source_url=festival.source_url checked_on=festival.checked_on extra_class="mt-2" only %}
+            {% if festival.checked_on %}
+            <a href="{% url 'core:references' %}#festivals" class="mt-2 inline-flex min-h-[44px] items-center focus-visible:focus-ring">
+                {% translate "Verified" as verified_label %}
+                {% include "components/ui/badge.html" with label=verified_label only %}
+            </a>
+            {% endif %}
         </div>
         {% endfor %}
     </div>

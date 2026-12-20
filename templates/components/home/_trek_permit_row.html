@@ -5,7 +5,12 @@
             <p class="font-semibold text-ink">{{ permit.route }}</p>
             {% if permit.permit_names %}<p class="text-sm text-ink-muted">{{ permit.permit_names }}</p>{% endif %}
         </div>
-        {% include "components/ui/source_receipt.html" with source_url=permit.source_url checked_on=permit.checked_on only %}
+        {% if permit.checked_on %}
+        <a href="{% url 'core:references' %}#trek-permits" class="inline-flex min-h-[44px] shrink-0 items-center focus-visible:focus-ring">
+            {% translate "Verified" as verified_label %}
+            {% include "components/ui/badge.html" with label=verified_label only %}
+        </a>
+        {% endif %}
     </div>
     {% if permit.fee_note %}
     <details class="group text-ink-muted">

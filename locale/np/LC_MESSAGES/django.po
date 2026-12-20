@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HamroNepal 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 15:31+0545\n"
+"POT-Creation-Date: 2026-12-20 20:18+0545\n"
 "PO-Revision-Date: 2026-09-01 21:00+0545\n"
 "Last-Translator: HamroNepal\n"
 "Language-Team: Nepali\n"
@@ -115,11 +115,11 @@ msgid ""
 msgstr ""
 "यो फाइल धेरै ठूलो छ (%(size)s)। अधिकतम अनुमति दिइएको आकार %(max_size)s हो।"
 
-#: apps/core/views.py:103
+#: apps/core/views.py:105
 msgid "Nepal Travel Guide: Plan Trips & Permits | HamroNepal"
 msgstr "नेपाल यात्रा गाइड: ट्रिप र अनुमति | हाम्रोनेपाल"
 
-#: apps/core/views.py:105
+#: apps/core/views.py:107
 msgid ""
 "Plan a trip to Nepal with real destinations, visa fees, trek permits and "
 "ready-made itineraries, every fact cited to its source and checked date."
@@ -127,141 +127,155 @@ msgstr ""
 "वास्तविक गन्तव्य, भिसा शुल्क, ट्रेक अनुमति र तयार यात्रा तालिकासहित नेपाल "
 "यात्राको योजना बनाउनुहोस्, प्रत्येक तथ्य स्रोत र जाँच मितिसहित।"
 
-#: apps/core/views.py:140
+#: apps/core/views.py:142
 msgid "How HamroNepal collects, uses, and protects your information."
 msgstr "HamroNepal ले तपाईंको जानकारी कसरी सङ्कलन, प्रयोग, र सुरक्षा गर्छ।"
 
-#: apps/core/views.py:148
+#: apps/core/views.py:150
 msgid "The terms that govern your use of HamroNepal."
 msgstr "HamroNepal प्रयोग गर्दा लागू हुने सर्तहरू।"
 
-#: apps/core/views.py:156
+#: apps/core/views.py:158
 msgid "Which cookies HamroNepal uses, and why."
 msgstr "HamroNepal ले कुन कुकीहरू प्रयोग गर्छ, र किन।"
 
-#: apps/core/views.py:164
+#: apps/core/views.py:166
 msgid "HamroNepal's refund policy."
 msgstr "HamroNepal को फिर्ता नीति।"
 
-#: apps/core/views.py:172
+#: apps/core/views.py:174
 msgid "What HamroNepal is, and how we check what we publish."
 msgstr "हाम्रो नेपाल के हो, र हामी के प्रकाशित गर्छौं भनेर कसरी जाँच्छौं।"
 
-#: apps/core/views.py:180
+#: apps/core/views.py:182
 msgid "How to reach HamroNepal."
 msgstr "हाम्रो नेपाललाई कसरी सम्पर्क गर्ने।"
 
-#: apps/core/views.py:202 templates/tools/permit_calculator.html:9
+#: apps/core/views.py:190
+#| msgid "NPR Currency Converter | HamroNepal"
+msgid "References and sources | HamroNepal"
+msgstr "सन्दर्भ र स्रोतहरू | हाम्रोनेपाल"
+
+#: apps/core/views.py:192
+msgid ""
+"Every destination, fee, date and process on HamroNepal links back to where "
+"it came from. This page lists all of them in one place."
+msgstr ""
+"हाम्रोनेपालको हरेक गन्तव्य, शुल्क, मिति र प्रक्रिया यसको स्रोतसँग जोडिएको छ।"
+" यो पृष्ठले ती सबैलाई एकै ठाउँमा सूचीबद्ध गर्छ।"
+
+#: apps/core/views.py:239 templates/tools/permit_calculator.html:9
 msgid "Trek Permit & Cost Calculator"
 msgstr "ट्रेक अनुमति र लागत क्यालकुलेटर"
 
-#: apps/core/views.py:203
+#: apps/core/views.py:240
 msgid "Estimate what trekking permits will cost for your group."
 msgstr "आफ्नो समूहको लागि ट्रेकिङ अनुमतिको लागत अनुमान गर्नुहोस्।"
 
-#: apps/core/views.py:207
+#: apps/core/views.py:244
 msgid "Permits"
 msgstr "अनुमतिहरू"
 
-#: apps/core/views.py:207 templates/processes/process_detail.html:45
+#: apps/core/views.py:244 templates/processes/process_detail.html:47
 msgid "Fees"
 msgstr "शुल्कहरू"
 
-#: apps/core/views.py:207
+#: apps/core/views.py:244
 msgid "Source + date"
 msgstr "स्रोत + मिति"
 
-#: apps/core/views.py:210 apps/core/views.py:357
+#: apps/core/views.py:247 apps/core/views.py:394
 #: templates/tools/date_converter.html:10
 msgid "Nepali Date Converter"
 msgstr "नेपाली मिति परिवर्तक"
 
-#: apps/core/views.py:211
+#: apps/core/views.py:248
 msgid "Convert any date between the Bikram Sambat and Gregorian calendars."
 msgstr ""
 "विक्रम सम्वत र ग्रेगोरियन पात्रोको बीचमा कुनै पनि मिति परिवर्तन गर्नुहोस्।"
 
-#: apps/core/views.py:215
+#: apps/core/views.py:252
 msgid "BS ⇄ AD"
 msgstr "वि.सं. ⇄ ई.सं."
 
-#: apps/core/views.py:215 templates/tools/date_converter.html:16
+#: apps/core/views.py:252 templates/tools/date_converter.html:16
 msgid "Today"
 msgstr "आज"
 
-#: apps/core/views.py:215
+#: apps/core/views.py:252
 #: templates/components/tools/_date_converter_result.html:11
 #: templates/components/wallet/secret_value.html:18
 msgid "Copy"
 msgstr "प्रतिलिपि"
 
-#: apps/core/views.py:218 templates/tools/currency_converter.html:12
+#: apps/core/views.py:255 templates/tools/currency_converter.html:12
 msgid "Currency Converter"
 msgstr "मुद्रा परिवर्तक"
 
-#: apps/core/views.py:219 apps/core/views.py:516
+#: apps/core/views.py:256 apps/core/views.py:553
 msgid ""
 "Convert foreign currency to and from Nepali Rupees at the official rate."
 msgstr ""
 "विदेशी मुद्रालाई आधिकारिक दरमा नेपाली रुपैयाँमा र नेपाली रुपैयाँबाट विदेशी "
 "मुद्रामा परिवर्तन गर्नुहोस्।"
 
-#: apps/core/views.py:223
+#: apps/core/views.py:260
 msgid "NRB rate"
 msgstr "NRB दर"
 
-#: apps/core/views.py:223
+#: apps/core/views.py:260
 msgid "22 currencies"
 msgstr "२२ मुद्राहरू"
 
-#: apps/core/views.py:223
+#: apps/core/views.py:260
 msgid "Daily"
 msgstr "दैनिक"
 
-#: apps/core/views.py:226
+#: apps/core/views.py:263
 msgid "Gold & Silver Price"
 msgstr "सुन र चाँदीको मूल्य"
 
-#: apps/core/views.py:227
+#: apps/core/views.py:264
 msgid ""
 "Today's hallmark gold and fine silver rates in Nepal, with a 7-day trend."
 msgstr "नेपालमा आजको छापावाल सुन र असली चाँदीको दर, ७ दिनको प्रवृत्तिसहित।"
 
-#: apps/core/views.py:231
+#: apps/core/views.py:268
 msgid "FENEGOSIDA rate"
 msgstr "फेनेगोसिडा दर"
 
-#: apps/core/views.py:231
+#: apps/core/views.py:268
 #: templates/components/tools/_gold_silver_price_card.html:51
 msgid "7-day trend"
 msgstr "७ दिनको प्रवृत्ति"
 
-#: apps/core/views.py:231
+#: apps/core/views.py:268
 msgid "Calculator"
 msgstr "क्यालकुलेटर"
 
-#: apps/core/views.py:244
+#: apps/core/views.py:281 templates/core/references.html:57
 msgid "Visa fees"
 msgstr "भिसा शुल्क"
 
-#: apps/core/views.py:249 templates/components/footer.html:81
+#: apps/core/views.py:286 templates/components/footer.html:81
 #: templates/components/home/nepal_map.html:98
+#: templates/core/references.html:37
 msgid "Trek permits"
 msgstr "ट्रेक अनुमतिहरू"
 
-#: apps/core/views.py:254
+#: apps/core/views.py:291
 msgid "Best time to visit"
 msgstr "घुम्न उत्तम समय"
 
-#: apps/core/views.py:259 templates/components/footer.html:88
+#: apps/core/views.py:296 templates/components/footer.html:88
 msgid "Travel documents"
 msgstr "यात्रा कागजातहरू"
 
-#: apps/core/views.py:271
+#: apps/core/views.py:308
 msgid "Tools | HamroNepal"
 msgstr "उपकरणहरू | हाम्रोनेपाल"
 
-#: apps/core/views.py:273
+#: apps/core/views.py:310
 msgid ""
 "Free tools for planning your Nepal trip: trek permit costs, BS/AD date "
 "conversion, currency rates and live gold and silver prices."
@@ -269,22 +283,22 @@ msgstr ""
 "नेपाल यात्रा योजनाका लागि निःशुल्क उपकरणहरू: ट्रेक अनुमति लागत, बि.स./ई.स. "
 "मिति परिवर्तन, मुद्रा दर र प्रत्यक्ष सुन-चाँदी मूल्य।"
 
-#: apps/core/views.py:299 apps/core/views.py:312
+#: apps/core/views.py:336 apps/core/views.py:349
 msgid "Enter a valid date."
 msgstr "मान्य मिति प्रविष्ट गर्नुहोस्।"
 
-#: apps/core/views.py:360
+#: apps/core/views.py:397
 msgid ""
 "Convert dates between the Bikram Sambat (BS) and Gregorian (AD) calendars."
 msgstr ""
 "विक्रम सम्वत (वि.सं.) र ग्रेगोरियन (ई.सं.) पात्रोको बीचमा मिति परिवर्तन "
 "गर्नुहोस्।"
 
-#: apps/core/views.py:364
+#: apps/core/views.py:401
 msgid "BS to AD Date Converter | HamroNepal"
 msgstr "वि.सं. देखि ई.सं. मिति परिवर्तक | हाम्रोनेपाल"
 
-#: apps/core/views.py:366
+#: apps/core/views.py:403
 msgid ""
 "Convert any date between the Nepali Bikram Sambat (BS) calendar and the "
 "Gregorian (AD) calendar, instantly and in both directions, free."
@@ -292,11 +306,11 @@ msgstr ""
 "नेपाली विक्रम सम्बत् (बि.स.) पात्रो र ग्रेगोरियन (ई.स.) पात्रोबीच कुनै पनि "
 "मिति तुरुन्तै र दुवै दिशामा निःशुल्क परिवर्तन गर्नुहोस्।"
 
-#: apps/core/views.py:373 templates/tools/date_converter.html:141
+#: apps/core/views.py:410 templates/tools/date_converter.html:141
 msgid "What is Bikram Sambat (BS)?"
 msgstr "विक्रम सम्वत (वि.सं.) के हो?"
 
-#: apps/core/views.py:375 templates/tools/date_converter.html:143
+#: apps/core/views.py:412 templates/tools/date_converter.html:143
 msgid ""
 "Bikram Sambat is Nepal's official calendar, used for government records, "
 "holidays and most everyday dates within Nepal."
@@ -304,11 +318,11 @@ msgstr ""
 "विक्रम सम्वत नेपालको आधिकारिक पात्रो हो, जुन सरकारी अभिलेख, बिदाहरू र "
 "नेपालभित्रका अधिकांश दैनिक मितिहरूका लागि प्रयोग हुन्छ।"
 
-#: apps/core/views.py:380 templates/tools/date_converter.html:147
+#: apps/core/views.py:417 templates/tools/date_converter.html:147
 msgid "How far ahead is BS from AD?"
 msgstr "वि.सं. ई.सं. भन्दा कति वर्ष अगाडि छ?"
 
-#: apps/core/views.py:382 templates/tools/date_converter.html:149
+#: apps/core/views.py:419 templates/tools/date_converter.html:149
 msgid ""
 "BS is currently 56 or 57 years ahead of AD. The gap changes by one year in "
 "mid-April, since the BS new year falls then rather than on January 1."
@@ -317,11 +331,11 @@ msgstr ""
 "वर्षले परिवर्तन हुन्छ, किनभने वि.सं. को नयाँ वर्ष जनवरी १ को सट्टा त्यतिबेला"
 " सुरु हुन्छ।"
 
-#: apps/core/views.py:388 templates/tools/date_converter.html:153
+#: apps/core/views.py:425 templates/tools/date_converter.html:153
 msgid "Why do Nepali month lengths vary?"
 msgstr "नेपाली महिनाहरूको लम्बाइ किन फरक हुन्छ?"
 
-#: apps/core/views.py:390 templates/tools/date_converter.html:155
+#: apps/core/views.py:427 templates/tools/date_converter.html:155
 msgid ""
 "Unlike the Gregorian calendar's fixed month lengths, each BS month's length "
 "(29 to 32 days) is set individually so the calendar stays aligned with the "
@@ -331,35 +345,35 @@ msgstr ""
 "लम्बाइ (२९ देखि ३२ दिनसम्म) छुट्टाछुट्टै तोकिन्छ ताकि पात्रो सौर्य वर्षसँग "
 "मिलिरहोस्, र यो वर्षैपिच्छे फरक हुन सक्छ।"
 
-#: apps/core/views.py:397 templates/tools/date_converter.html:159
+#: apps/core/views.py:434 templates/tools/date_converter.html:159
 msgid "Which years does this converter support?"
 msgstr "यो परिवर्तकले कुन वर्षहरू समर्थन गर्छ?"
 
-#: apps/core/views.py:398
+#: apps/core/views.py:435
 #, python-format
 msgid "BS %(min_year)s to %(max_year)s (AD %(min_date)s to %(max_date)s)."
 msgstr ""
 "बि.स. %(min_year)s देखि %(max_year)s सम्म (ई.स. %(min_date)s देखि "
 "%(max_date)s सम्म)।"
 
-#: apps/core/views.py:462
+#: apps/core/views.py:499
 msgid "That currency isn't available right now."
 msgstr "त्यो मुद्रा अहिले उपलब्ध छैन।"
 
-#: apps/core/views.py:466
+#: apps/core/views.py:503
 msgid "Enter a valid amount."
 msgstr "मान्य रकम प्रविष्ट गर्नुहोस्।"
 
-#: apps/core/views.py:468
+#: apps/core/views.py:505
 msgid "Choose a currency to convert."
 msgstr "परिवर्तन गर्न मुद्रा छान्नुहोस्।"
 
-#: apps/core/views.py:498
+#: apps/core/views.py:535
 #, python-format
 msgid "%(iso3)s to NPR currency converter | HamroNepal"
 msgstr "%(iso3)s देखि NPR मुद्रा परिवर्तक | हाम्रोनेपाल"
 
-#: apps/core/views.py:500
+#: apps/core/views.py:537
 #, python-format
 msgid ""
 "Convert %(iso3)s to Nepali Rupees (NPR) at the official Nepal Rastra Bank "
@@ -368,11 +382,11 @@ msgstr ""
 "%(iso3)s लाई नेपाली रुपैयाँ (NPR) मा नेपाल राष्ट्र बैंकको आधिकारिक विनिमय "
 "दरमा परिवर्तन गर्नुहोस्, दैनिक अद्यावधिक, निःशुल्क र दर्ता आवश्यक नपर्ने।"
 
-#: apps/core/views.py:504
+#: apps/core/views.py:541
 msgid "NPR Currency Converter | HamroNepal"
 msgstr "NPR मुद्रा परिवर्तक | हाम्रोनेपाल"
 
-#: apps/core/views.py:506
+#: apps/core/views.py:543
 msgid ""
 "Convert foreign currency to and from Nepali Rupees at the official Nepal "
 "Rastra Bank exchange rate, updated daily, covering 22 currencies."
@@ -380,31 +394,31 @@ msgstr ""
 "नेपाल राष्ट्र बैंकको आधिकारिक विनिमय दरमा विदेशी मुद्रालाई नेपाली रुपैयाँमा "
 "र फर्केर परिवर्तन गर्नुहोस्, दैनिक अद्यावधिक, २२ मुद्रासहित।"
 
-#: apps/core/views.py:514
+#: apps/core/views.py:551
 msgid "NPR Currency Converter"
 msgstr "NPR मुद्रा परिवर्तक"
 
-#: apps/core/views.py:568
+#: apps/core/views.py:605
 msgid "Choose gold or silver."
 msgstr "सुन वा चाँदी छान्नुहोस्।"
 
-#: apps/core/views.py:570
+#: apps/core/views.py:607
 msgid "Choose a weight unit."
 msgstr "तौलको एकाइ छान्नुहोस्।"
 
-#: apps/core/views.py:572
+#: apps/core/views.py:609
 msgid "That rate isn't available right now."
 msgstr "त्यो दर अहिले उपलब्ध छैन।"
 
-#: apps/core/views.py:577 apps/core/views.py:587
+#: apps/core/views.py:614 apps/core/views.py:624
 msgid "Enter a valid weight."
 msgstr "मान्य तौल प्रविष्ट गर्नुहोस्।"
 
-#: apps/core/views.py:618 templates/tools/gold_silver_price.html:9
+#: apps/core/views.py:655 templates/tools/gold_silver_price.html:9
 msgid "Gold & Silver Price in Nepal"
 msgstr "नेपालमा सुन र चाँदीको मूल्य"
 
-#: apps/core/views.py:621
+#: apps/core/views.py:658
 msgid ""
 "Today's FENEGOSIDA gold and silver rates in Nepal, with a 7-day trend and a "
 "price calculator."
@@ -412,11 +426,11 @@ msgstr ""
 "नेपालमा फेनेगोसिडाको आजको सुन र चाँदी दर, ७ दिनको प्रवृत्ति र मूल्य "
 "क्यालकुलेटरसहित।"
 
-#: apps/core/views.py:625
+#: apps/core/views.py:662
 msgid "Gold Price in Nepal Today | Sun Chandi Dar | HamroNepal"
 msgstr "नेपालमा आजको सुनको मूल्य | सुन चाँदी दर | हाम्रोनेपाल"
 
-#: apps/core/views.py:627
+#: apps/core/views.py:664
 msgid ""
 "Today's FENEGOSIDA hallmark gold and fine silver rates in Nepal, per tola "
 "and per 10 grams, with a 7-day trend and a weight calculator."
@@ -590,11 +604,11 @@ msgstr "स्थानीय सरकार"
 msgid "All"
 msgstr "सबै"
 
-#: apps/processes/models.py:12 templates/processes/process_detail.html:136
+#: apps/processes/models.py:12 templates/processes/process_detail.html:122
 msgid "Individual"
 msgstr "व्यक्तिगत"
 
-#: apps/processes/models.py:13 templates/processes/process_detail.html:139
+#: apps/processes/models.py:13 templates/processes/process_detail.html:125
 msgid "Business"
 msgstr "व्यवसाय"
 
@@ -734,7 +748,7 @@ msgid "Fast-paced"
 msgstr "छिटो गतिको"
 
 #: apps/tourism/models.py:265
-#: templates/components/tools/_permit_calculator_results.html:50
+#: templates/components/tools/_permit_calculator_results.html:53
 msgid "Per person"
 msgstr "प्रति व्यक्ति"
 
@@ -863,7 +877,7 @@ msgstr ""
 " प्रमाणित यात्रा गन्तव्यहरू, प्रत्येकमा जाँचिएको स्रोत र मितिसहित।"
 
 #: apps/tourism/views.py:84 templates/components/navbar.html:20
-#: templates/components/navbar.html:116
+#: templates/components/navbar.html:123 templates/core/references.html:17
 #: templates/tourism/destination_list.html:9
 msgid "Destinations"
 msgstr "गन्तव्यहरू"
@@ -894,7 +908,8 @@ msgstr ""
 
 #: apps/tourism/views.py:244 templates/components/footer.html:79
 #: templates/components/home/nepal_map.html:106
-#: templates/components/navbar.html:24 templates/components/navbar.html:121
+#: templates/components/navbar.html:24 templates/components/navbar.html:128
+#: templates/core/references.html:93
 msgid "Itineraries"
 msgstr "यात्रा तालिकाहरू"
 
@@ -915,7 +930,7 @@ msgstr ""
 "अनुमति, लागत र त्यहाँ के आशा गर्ने भन्ने कुरा समेटेर।"
 
 #: apps/tourism/views.py:296 templates/components/footer.html:86
-#: templates/tourism/guide_list.html:7
+#: templates/core/references.html:115 templates/tourism/guide_list.html:7
 msgid "Guides"
 msgstr "गाइडहरू"
 
@@ -1062,12 +1077,12 @@ msgstr "तयार पारिएको कागजात"
 msgid "Status: %(status)s"
 msgstr "स्थिति: %(status)s"
 
-#: apps/wallet/services.py:211 templates/processes/process_detail.html:59
+#: apps/wallet/services.py:211 templates/processes/process_detail.html:61
 #: templates/processes/track_progress.html:41
 msgid "Steps"
 msgstr "चरणहरू"
 
-#: apps/wallet/services.py:218 templates/processes/process_detail.html:78
+#: apps/wallet/services.py:218 templates/processes/process_detail.html:80
 #: templates/processes/track_progress.html:50
 msgid "Documents & requirements"
 msgstr "कागजातहरू र आवश्यकताहरू"
@@ -1094,7 +1109,7 @@ msgid "This file's contents don't match its extension."
 msgstr "यो फाइलको सामग्री यसको एक्सटेन्सनसँग मेल खाँदैन।"
 
 #: apps/wallet/views.py:49 templates/components/dashboard/sidebar.html:44
-#: templates/components/navbar.html:56 templates/components/navbar.html:147
+#: templates/components/navbar.html:56 templates/components/navbar.html:154
 #: templates/core/dashboard.html:33 templates/wallet/home.html:9
 #: templates/wallet/item_detail.html:9 templates/wallet/item_form.html:10
 #: templates/wallet/quick_access.html:18
@@ -1102,7 +1117,7 @@ msgid "Wallet"
 msgstr "वालेट"
 
 #: apps/wallet/views.py:61 templates/components/navbar.html:41
-#: templates/components/navbar.html:139 templates/core/dashboard.html:45
+#: templates/components/navbar.html:146 templates/core/dashboard.html:45
 #: templates/wallet/home.html:16 templates/wallet/quick_access.html:12
 msgid "Quick Access"
 msgstr "छिटो पहुँच"
@@ -1183,8 +1198,8 @@ msgstr ""
 
 #: templates/accounts/login.html:4 templates/accounts/login.html:14
 #: templates/accounts/login.html:28 templates/components/navbar.html:67
-#: templates/components/navbar.html:167
-#: templates/processes/process_detail.html:149
+#: templates/components/navbar.html:174
+#: templates/processes/process_detail.html:135
 msgid "Log in"
 msgstr "लग इन गर्नुहोस्"
 
@@ -1260,7 +1275,7 @@ msgid "Manage your profile, preferences, and account."
 msgstr "आफ्नो प्रोफाइल, प्राथमिकता, र खाता व्यवस्थापन गर्नुहोस्।"
 
 #: templates/accounts/profile.html:15 templates/components/navbar.html:61
-#: templates/components/navbar.html:161
+#: templates/components/navbar.html:168
 msgid "Log out"
 msgstr "लग आउट गर्नुहोस्"
 
@@ -1315,7 +1330,7 @@ msgid "Save changes"
 msgstr "परिवर्तनहरू सुरक्षित गर्नुहोस्"
 
 #: templates/accounts/register.html:4 templates/accounts/register.html:51
-#: templates/components/navbar.html:70 templates/components/navbar.html:171
+#: templates/components/navbar.html:70 templates/components/navbar.html:178
 msgid "Register"
 msgstr "दर्ता गर्नुहोस्"
 
@@ -1461,7 +1476,7 @@ msgid "My Dashboard"
 msgstr "मेरो ड्यासबोर्ड"
 
 #: templates/components/dashboard/sidebar.html:15
-#: templates/components/navbar.html:109
+#: templates/components/navbar.html:116
 msgid "Close menu"
 msgstr "मेनु बन्द गर्नुहोस्"
 
@@ -1494,7 +1509,7 @@ msgid "Documents"
 msgstr "कागजातहरू"
 
 #: templates/components/dashboard/sidebar.html:47
-#: templates/components/navbar.html:57 templates/components/navbar.html:151
+#: templates/components/navbar.html:57 templates/components/navbar.html:158
 msgid "License status"
 msgstr "इजाजतपत्रको स्थिति"
 
@@ -1504,7 +1519,7 @@ msgid "Deadlines"
 msgstr "म्यादहरू"
 
 #: templates/components/dashboard/sidebar.html:53
-#: templates/components/navbar.html:31 templates/components/navbar.html:130
+#: templates/components/navbar.html:31 templates/components/navbar.html:137
 #: templates/components/tools/_header_band.html:11
 #: templates/components/tools/_header_band.html:15 templates/tools/hub.html:7
 msgid "Tools"
@@ -1595,33 +1610,38 @@ msgid "Contact"
 msgstr "सम्पर्क"
 
 #: templates/components/footer.html:105
+#| msgid "Preferences"
+msgid "References"
+msgstr "सन्दर्भहरू"
+
+#: templates/components/footer.html:106
 #: templates/core/legal/privacy_policy.html:4
 #: templates/core/legal/privacy_policy.html:5
 msgid "Privacy Policy"
 msgstr "गोपनीयता नीति"
 
-#: templates/components/footer.html:106 templates/core/legal/terms.html:4
+#: templates/components/footer.html:107 templates/core/legal/terms.html:4
 #: templates/core/legal/terms.html:5
 msgid "Terms and Conditions"
 msgstr "सर्त र नियमहरू"
 
-#: templates/components/footer.html:107
+#: templates/components/footer.html:108
 #: templates/core/legal/cookie_policy.html:4
 #: templates/core/legal/cookie_policy.html:5
 msgid "Cookie Policy"
 msgstr "कुकी नीति"
 
-#: templates/components/footer.html:108
+#: templates/components/footer.html:109
 #: templates/core/legal/refund_policy.html:4
 #: templates/core/legal/refund_policy.html:5
 msgid "Refund Policy"
 msgstr "फिर्ता नीति"
 
-#: templates/components/footer.html:114
+#: templates/components/footer.html:115
 msgid "HamroNepal. Not an official government service."
 msgstr "हाम्रोनेपाल। यो आधिकारिक सरकारी सेवा होइन।"
 
-#: templates/components/footer.html:116
+#: templates/components/footer.html:117
 msgid ""
 "HamroNepal is an independent guide and is not affiliated with the Government"
 " of Nepal. Always confirm fees, rules and dates with the official source "
@@ -1648,7 +1668,20 @@ msgstr "प्रदेश अनुसार नेपालको नक्स
 msgid "Open"
 msgstr "खोल्नुहोस्"
 
-#: templates/components/home/_trek_permit_row.html:14
+#: templates/components/home/_trek_permit_row.html:10
+#: templates/components/home/festivals.html:20
+#: templates/components/home/festivals.html:40
+#: templates/components/home/visa.html:38
+#: templates/components/process_card.html:9
+#: templates/components/tools/_permit_calculator_results.html:31
+#: templates/processes/process_detail.html:18
+#: templates/tourism/destination_detail.html:111
+#: templates/tourism/guide_detail.html:15
+#: templates/tourism/itinerary_detail.html:15
+msgid "Verified"
+msgstr "प्रमाणित"
+
+#: templates/components/home/_trek_permit_row.html:19
 #: templates/wallet/item_detail.html:93 templates/wallet/item_form.html:43
 msgid "Details"
 msgstr "विवरण"
@@ -1763,7 +1796,7 @@ msgstr[1] "%(counter)s दिन"
 
 #: templates/components/home/itineraries.html:31
 #: templates/components/home/itineraries.html:35
-#: templates/tourism/itinerary_detail.html:35
+#: templates/tourism/itinerary_detail.html:40
 msgid "Use this route"
 msgstr "यो मार्ग प्रयोग गर्नुहोस्"
 
@@ -1859,27 +1892,27 @@ msgstr "आगमनमा भिसा शुल्क।"
 msgid "Full visa & permit guide"
 msgstr "पूर्ण भिसा र अनुमति गाइड"
 
-#: templates/components/home/visa.html:40
+#: templates/components/home/visa.html:45
 msgid "What to bring"
 msgstr "के ल्याउने"
 
-#: templates/components/home/visa.html:44
+#: templates/components/home/visa.html:49
 msgid "Valid passport"
 msgstr "मान्य राहदानी"
 
-#: templates/components/home/visa.html:48
+#: templates/components/home/visa.html:53
 msgid "Passport-sized photo"
 msgstr "पासपोर्ट साइजको फोटो"
 
-#: templates/components/home/visa.html:52
+#: templates/components/home/visa.html:57
 msgid "Visa fee in cash (USD)"
 msgstr "नगद (USD) मा भिसा शुल्क"
 
-#: templates/components/home/visa.html:61
+#: templates/components/home/visa.html:66
 msgid "Checked against official sources:"
 msgstr "आधिकारिक स्रोतहरू अनुसार जाँचिएको:"
 
-#: templates/components/home/visa.html:69
+#: templates/components/home/visa.html:74
 msgid "Background reference only (not an official source):"
 msgstr "पृष्ठभूमि सन्दर्भ मात्र (आधिकारिक स्रोत होइन):"
 
@@ -1903,24 +1936,24 @@ msgstr "कहाँ जाने"
 msgid "See all destinations"
 msgstr "सबै गन्तव्यहरू हेर्नुहोस्"
 
-#: templates/components/navbar.html:28 templates/components/navbar.html:126
+#: templates/components/navbar.html:28 templates/components/navbar.html:133
 msgid "Trekking & permits"
 msgstr "ट्रेकिङ र अनुमति"
 
-#: templates/components/navbar.html:34 templates/components/navbar.html:134
+#: templates/components/navbar.html:34 templates/components/navbar.html:141
 msgid "Plan a trip"
 msgstr "यात्रा योजना बनाउनुहोस्"
 
-#: templates/components/navbar.html:55 templates/components/navbar.html:143
+#: templates/components/navbar.html:55 templates/components/navbar.html:150
 #: templates/core/dashboard.html:4
 msgid "Dashboard"
 msgstr "ड्यासबोर्ड"
 
-#: templates/components/navbar.html:58 templates/components/navbar.html:155
+#: templates/components/navbar.html:58 templates/components/navbar.html:162
 msgid "Profile"
 msgstr "प्रोफाइल"
 
-#: templates/components/navbar.html:80 templates/components/navbar.html:180
+#: templates/components/navbar.html:80 templates/components/navbar.html:187
 msgid "Language"
 msgstr "भाषा"
 
@@ -1928,17 +1961,13 @@ msgstr "भाषा"
 msgid "Menu"
 msgstr "मेनु"
 
-#: templates/components/process_card.html:9
-msgid "Verified"
-msgstr "प्रमाणित"
-
 #: templates/components/process_card.html:37
 #, python-format
 msgid "%(min)s-%(max)s days"
 msgstr "%(min)s-%(max)s दिन"
 
 #: templates/components/process_card.html:47
-#: templates/processes/process_detail.html:46
+#: templates/processes/process_detail.html:48
 #, python-format
 msgid "%(counter)s step"
 msgid_plural "%(counter)s steps"
@@ -1946,7 +1975,7 @@ msgstr[0] "%(counter)s चरण"
 msgstr[1] "%(counter)s चरण"
 
 #: templates/components/process_card.html:50
-#: templates/processes/process_detail.html:47
+#: templates/processes/process_detail.html:49
 #, python-format
 msgid "%(counter)s document"
 msgid_plural "%(counter)s documents"
@@ -1955,7 +1984,6 @@ msgstr[1] "%(counter)s कागजात"
 
 #: templates/components/process_card.html:60
 #: templates/components/process_card.html:68
-#: templates/tourism/destination_detail.html:111
 #, python-format
 msgid "Last verified %(date)s"
 msgstr "पछिल्लो पटक प्रमाणित %(date)s"
@@ -2002,7 +2030,7 @@ msgstr "बिक्री"
 #: templates/components/tools/_currency_converter_result.html:62
 #: templates/components/tools/_date_converter_result.html:46
 #: templates/components/tools/_gold_silver_calculator_result.html:30
-#: templates/components/tools/_permit_calculator_results.html:62
+#: templates/components/tools/_permit_calculator_results.html:65
 msgid "Example"
 msgstr "उदाहरण"
 
@@ -2147,44 +2175,44 @@ msgstr "ब्रेडक्रम्ब"
 msgid "Fee not verified yet"
 msgstr "शुल्क अझै प्रमाणित छैन"
 
-#: templates/components/tools/_permit_calculator_results.html:38
+#: templates/components/tools/_permit_calculator_results.html:41
 msgid "Lines marked Fee not verified yet are excluded from the totals below."
 msgstr "शुल्क अझै प्रमाणित छैन भनिएका लाइनहरू तलको जम्मामा समावेश गरिएको छैन।"
 
-#: templates/components/tools/_permit_calculator_results.html:46
+#: templates/components/tools/_permit_calculator_results.html:49
 msgid "Group total"
 msgstr "समूह जम्मा"
 
-#: templates/components/tools/_permit_calculator_results.html:55
+#: templates/components/tools/_permit_calculator_results.html:58
 msgid "No verified fees to total yet for this combination."
 msgstr "यो संयोजनको लागि अहिलेसम्म कुनै प्रमाणित शुल्क छैन।"
 
-#: templates/components/tools/_permit_calculator_results.html:66
+#: templates/components/tools/_permit_calculator_results.html:69
 msgid "Conservation area permit"
 msgstr "संरक्षण क्षेत्र अनुमति"
 
-#: templates/components/tools/_permit_calculator_results.html:70
+#: templates/components/tools/_permit_calculator_results.html:73
 msgid "TIMS card"
 msgstr "TIMS कार्ड"
 
-#: templates/components/tools/_permit_calculator_results.html:76
+#: templates/components/tools/_permit_calculator_results.html:79
 msgid ""
 "Choose a nationality category, number of travellers and days to see costs."
 msgstr "लागत हेर्न राष्ट्रियता वर्ग, यात्रुको सङ्ख्या र दिनहरू छान्नुहोस्।"
 
-#: templates/components/tools/_permit_calculator_results.html:78
+#: templates/components/tools/_permit_calculator_results.html:81
 msgid "Choose a trek region to get started."
 msgstr "सुरु गर्न एउटा ट्रेक क्षेत्र छान्नुहोस्।"
 
-#: templates/components/tools/_permit_calculator_results.html:84
+#: templates/components/tools/_permit_calculator_results.html:87
 msgid "Choose region"
 msgstr "क्षेत्र छान्नुहोस्"
 
-#: templates/components/tools/_permit_calculator_results.html:88
+#: templates/components/tools/_permit_calculator_results.html:91
 msgid "Choose nationality"
 msgstr "राष्ट्रियता छान्नुहोस्"
 
-#: templates/components/tools/_permit_calculator_results.html:92
+#: templates/components/tools/_permit_calculator_results.html:95
 msgid "See your total"
 msgstr "आफ्नो जम्मा हेर्नुहोस्"
 
@@ -2213,7 +2241,7 @@ msgid "Add to trip"
 msgstr "यात्रामा थप्नुहोस्"
 
 #: templates/components/tourism/trip_stop_item.html:12
-#: templates/tourism/itinerary_detail.html:20
+#: templates/tourism/itinerary_detail.html:25
 #, python-format
 msgid "Day %(day)s"
 msgstr "दिन %(day)s"
@@ -2226,16 +2254,6 @@ msgstr "यात्राबाट हटाउनुहोस्"
 msgid "No stops yet. Add a destination below to start your itinerary."
 msgstr ""
 "अहिलेसम्म कुनै पडाव छैन। आफ्नो यात्रा तालिका सुरु गर्न तल गन्तव्य थप्नुहोस्।"
-
-#: templates/components/ui/source_receipt.html:5
-#, python-format
-msgid "Checked %(date)s"
-msgstr "%(date)s मा जाँचिएको"
-
-#: templates/components/ui/source_receipt.html:8
-#: templates/tourism/destination_detail.html:114
-msgid "Source"
-msgstr "स्रोत"
 
 #: templates/components/wallet/expiry_badge.html:7
 #, python-format
@@ -2425,7 +2443,6 @@ msgid "View all"
 msgstr "सबै हेर्नुहोस्"
 
 #: templates/core/dashboard.html:135
-#| msgid "Quick Access"
 msgid "Quick actions"
 msgstr "छिटो कार्यहरू"
 
@@ -2544,8 +2561,8 @@ msgid "Purpose"
 msgstr "उद्देश्य"
 
 #: templates/core/legal/cookie_policy.html:21
-#: templates/processes/process_detail.html:34
-#: templates/processes/process_detail.html:37
+#: templates/processes/process_detail.html:36
+#: templates/processes/process_detail.html:39
 msgid "Duration"
 msgstr "अवधि"
 
@@ -3164,6 +3181,48 @@ msgstr "यी सर्तहरू नेपालको कानूनद्
 msgid "Questions about these terms can be sent to"
 msgstr "यी सर्तहरूका बारेमा प्रश्नहरू यहाँ पठाउन सकिन्छ"
 
+#: templates/core/references.html:9
+#| msgid "Reference number"
+msgid "References and sources"
+msgstr "सन्दर्भ र स्रोतहरू"
+
+#: templates/core/references.html:11
+msgid ""
+"Every destination, fee, date and process on HamroNepal carries a source and "
+"a date it was checked. Instead of repeating that on every card, we collect "
+"all of it here."
+msgstr ""
+"हाम्रोनेपालको हरेक गन्तव्य, शुल्क, मिति र प्रक्रियासँग एउटा स्रोत र जाँचिएको"
+" मिति हुन्छ। हरेक कार्डमा त्यो दोहोर्याउनुको सट्टा, हामीले यी सबै यहाँ संकलन"
+" गरेका छौं।"
+
+#: templates/core/references.html:25 templates/core/references.html:44
+#: templates/core/references.html:63 templates/core/references.html:81
+#: templates/core/references.html:102 templates/core/references.html:124
+#, python-format
+msgid "Checked %(date)s"
+msgstr "%(date)s मा जाँचिएको"
+
+#: templates/core/references.html:27 templates/core/references.html:46
+#: templates/core/references.html:65 templates/core/references.html:83
+#: templates/core/references.html:104 templates/core/references.html:126
+msgid "Source"
+msgstr "स्रोत"
+
+#: templates/core/references.html:75
+msgid "Festivals"
+msgstr "चाडपर्वहरू"
+
+#: templates/core/references.html:137
+#| msgid "Government fees"
+msgid "Government processes"
+msgstr "सरकारी प्रक्रियाहरू"
+
+#: templates/core/references.html:149
+#, python-format
+msgid "verified %(date)s"
+msgstr "%(date)s मा प्रमाणित"
+
 #: templates/dashboard/_base.html:13
 msgid "Open menu"
 msgstr "मेनु खोल्नुहोस्"
@@ -3396,7 +3455,7 @@ msgid "Toggle complete"
 msgstr "पूरा भएको टगल गर्नुहोस्"
 
 #: templates/processes/partials/_requirement_item.html:21
-#: templates/processes/process_detail.html:83
+#: templates/processes/process_detail.html:85
 msgid "optional"
 msgstr "वैकल्पिक"
 
@@ -3410,60 +3469,46 @@ msgid "No processes published yet."
 msgstr "हालसम्म कुनै प्रक्रिया प्रकाशित छैन।"
 
 #: templates/processes/partials/_step_item.html:26
-#: templates/processes/process_detail.html:67
+#: templates/processes/process_detail.html:69
 msgid "Fee"
 msgstr "शुल्क"
 
-#: templates/processes/process_detail.html:17
-#, python-format
-msgid "Verified %(date)s"
-msgstr "%(date)s मा प्रमाणित"
-
-#: templates/processes/process_detail.html:31
+#: templates/processes/process_detail.html:33
 msgid "Authority"
 msgstr "निकाय"
 
-#: templates/processes/process_detail.html:39
 #: templates/processes/process_detail.html:41
+#: templates/processes/process_detail.html:43
 msgid "days"
 msgstr "दिन"
 
-#: templates/processes/process_detail.html:52
+#: templates/processes/process_detail.html:54
 msgid "Eligibility"
 msgstr "योग्यता"
 
-#: templates/processes/process_detail.html:93
+#: templates/processes/process_detail.html:95
 #: templates/tools/date_converter.html:138
 msgid "Frequently asked questions"
 msgstr "बारम्बार सोधिने प्रश्नहरू"
 
-#: templates/processes/process_detail.html:107
-msgid "Official sources"
-msgstr "आधिकारिक स्रोतहरू"
-
-#: templates/processes/process_detail.html:113
-#, python-format
-msgid "verified %(date)s"
-msgstr "%(date)s मा प्रमाणित"
-
-#: templates/processes/process_detail.html:124
+#: templates/processes/process_detail.html:110
 #, python-format
 msgid "You're tracking this process. Status: %(status)s"
 msgstr "तपाईं यो प्रक्रिया ट्र्याक गरिरहनुभएको छ। स्थिति: %(status)s"
 
-#: templates/processes/process_detail.html:127
+#: templates/processes/process_detail.html:113
 msgid "Continue tracking"
 msgstr "ट्र्याकिङ जारी राख्नुहोस्"
 
-#: templates/processes/process_detail.html:133
+#: templates/processes/process_detail.html:119
 msgid "Are you applying as an individual or a business?"
 msgstr "के तपाईं व्यक्तिगत रूपमा वा व्यवसायको रूपमा आवेदन गर्दै हुनुहुन्छ?"
 
-#: templates/processes/process_detail.html:143
+#: templates/processes/process_detail.html:129
 msgid "Start tracking"
 msgstr "ट्र्याकिङ सुरु गर्नुहोस्"
 
-#: templates/processes/process_detail.html:151
+#: templates/processes/process_detail.html:137
 msgid "to save this process and track your progress."
 msgstr "यो प्रक्रिया सुरक्षित गर्न र आफ्नो प्रगति ट्र्याक गर्न।"
 
@@ -3850,19 +3895,19 @@ msgstr "यात्रा आवश्यकताहरू"
 msgid "What you may need to arrange before you go."
 msgstr "जानुअघि तपाईंले मिलाउनुपर्ने कुराहरू।"
 
-#: templates/tourism/destination_detail.html:123
+#: templates/tourism/destination_detail.html:119
 msgid "Add to a trip"
 msgstr "यात्रामा थप्नुहोस्"
 
-#: templates/tourism/destination_detail.html:136
+#: templates/tourism/destination_detail.html:132
 msgid "You don't have a trip yet."
 msgstr "तपाईंसँग अहिलेसम्म कुनै यात्रा छैन।"
 
-#: templates/tourism/destination_detail.html:137
+#: templates/tourism/destination_detail.html:133
 msgid "Start one"
 msgstr "एउटा सुरु गर्नुहोस्"
 
-#: templates/tourism/destination_detail.html:143
+#: templates/tourism/destination_detail.html:139
 msgid "Related destinations"
 msgstr "सम्बन्धित गन्तव्यहरू"
 
@@ -3870,7 +3915,7 @@ msgstr "सम्बन्धित गन्तव्यहरू"
 msgid "No destinations found."
 msgstr "कुनै गन्तव्य फेला परेन।"
 
-#: templates/tourism/guide_detail.html:21
+#: templates/tourism/guide_detail.html:26
 msgid "Related guides"
 msgstr "सम्बन्धित गाइडहरू"
 
@@ -3878,12 +3923,12 @@ msgstr "सम्बन्धित गाइडहरू"
 msgid "No guides published yet."
 msgstr "हालसम्म कुनै गाइड प्रकाशित छैन।"
 
-#: templates/tourism/itinerary_detail.html:22
+#: templates/tourism/itinerary_detail.html:27
 #, python-format
 msgid "Days %(start)s-%(end)s"
 msgstr "दिन %(start)s-%(end)s"
 
-#: templates/tourism/itinerary_detail.html:39
+#: templates/tourism/itinerary_detail.html:44
 msgid "Log in to use this route"
 msgstr "यो मार्ग प्रयोग गर्न लग इन गर्नुहोस्"
 
@@ -4175,3 +4220,10 @@ msgstr "आफ्नो पहिलो वस्तु थप्नुहोस
 #: templates/wallet/quick_access.html:60
 msgid "Recently added"
 msgstr "भर्खरै थपिएका"
+
+#, python-format
+#~ msgid "Verified %(date)s"
+#~ msgstr "%(date)s मा प्रमाणित"
+
+#~ msgid "Official sources"
+#~ msgstr "आधिकारिक स्रोतहरू"

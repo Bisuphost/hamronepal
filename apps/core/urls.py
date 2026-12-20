@@ -12,5 +12,6 @@ urlpatterns = [
     path("refunds/", views.refund_policy_view, name="refund_policy"),
     path("about/", views.about_view, name="about"),
     path("contact/", views.contact_view, name="contact"),
+    path("references/", views.references_view, name="references"),
     path("dashboard/", views.dashboard_view, name="dashboard"),
 ]

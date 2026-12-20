@@ -10,7 +10,12 @@
     &middot; {{ itinerary.get_pace_display }}
 </p>
 {% if itinerary.summary %}<p class="mt-3 max-w-xl text-ink-muted">{{ itinerary.summary }}</p>{% endif %}
-{% include "components/ui/source_receipt.html" with source_url=itinerary.source_url checked_on=itinerary.checked_on extra_class="mt-3" only %}
+{% if itinerary.checked_on %}
+<a href="{% url 'core:references' %}#itineraries" class="mt-3 inline-flex min-h-[44px] items-center focus-visible:focus-ring">
+    {% translate "Verified" as verified_label %}
+    {% include "components/ui/badge.html" with label=verified_label only %}
+</a>
+{% endif %}
 
 <ol class="mt-6 space-y-3">
     {% for stop in stops %}

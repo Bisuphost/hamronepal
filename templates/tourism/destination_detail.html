@@ -105,15 +105,11 @@
     </div>
     {% endif %}
 
-    {% if destination.source_url %}
-    <div class="mt-8 text-sm text-ink-muted">
-        {% if destination.last_verified_at %}
-        {% blocktranslate with date=destination.last_verified_at %}Last verified {{ date }}{% endblocktranslate %}
-        &middot;
-        {% endif %}
-        {% translate "Source" as source_label %}
-        <a href="{{ destination.source_url }}" target="_blank" rel="noopener" class="text-primary hover:underline">
-            {{ destination.source_note|default:source_label }}
+    {% if destination.source_url and destination.last_verified_at %}
+    <div class="mt-8">
+        <a href="{% url 'core:references' %}#destinations" class="inline-flex min-h-[44px] items-center focus-visible:focus-ring">
+            {% translate "Verified" as verified_label %}
+            {% include "components/ui/badge.html" with label=verified_label only %}
         </a>
     </div>
     {% endif %}

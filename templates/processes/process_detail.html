@@ -14,8 +14,10 @@
         <span class="text-xs font-medium uppercase tracking-wide text-primary">{{ process.category.name }}</span>
         <div class="flex items-center gap-2">
             {% if process.last_verified_at %}
-            {% blocktranslate with date=process.last_verified_at asvar verified_label %}Verified {{ date }}{% endblocktranslate %}
-            {% include "components/ui/badge.html" with label=verified_label only %}
+            <a href="{% url 'core:references' %}#processes" class="inline-flex min-h-[44px] items-center focus-visible:focus-ring">
+                {% translate "Verified" as verified_label %}
+                {% include "components/ui/badge.html" with label=verified_label only %}
+            </a>
             {% endif %}
             {% if request.user.is_authenticated %}
                 {% include "components/dashboard/save_button.html" with process=process is_saved=is_saved only %}
@@ -99,22 +101,6 @@
             </div>
             {% endfor %}
         </div>
-    </div>
-    {% endif %}
-
-    {% if sources %}
-    <div class="mt-6">
-        <h2 class="text-lg font-semibold text-ink">{% translate "Official sources" %}</h2>
-        <ul class="mt-2 space-y-1 text-sm">
-            {% for source in sources %}
-            <li>
-                <a href="{{ source.url }}" target="_blank" rel="noopener" class="text-primary hover:underline">{{ source.title }}</a>
-                <span class="text-xs text-ink-muted">
-                    ({% blocktranslate with date=source.last_verified_date %}verified {{ date }}{% endblocktranslate %})
-                </span>
-            </li>
-            {% endfor %}
-        </ul>
     </div>
     {% endif %}
 
