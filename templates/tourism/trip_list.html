@@ -22,7 +22,7 @@
         {% include "components/ui/form_field.html" with field=trip_form.end_date %}
     </div>
     {% translate "Create trip" as create_trip_label %}
-    {% include "components/ui/button.html" with type="submit" label=create_trip_label %}
+    {% button type="submit" label=create_trip_label %}
 </form>
 
 {% if trips %}

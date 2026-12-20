@@ -15,7 +15,7 @@
            class="w-full rounded-full border border-outline bg-surface px-4 py-2.5 text-sm shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
     {% if category_slug %}<input type="hidden" name="category" value="{{ category_slug }}">{% endif %}
     {% translate "Search" as search_label %}
-    {% include "components/ui/button.html" with type="submit" label=search_label size="sm" tone="outline" only %}
+    {% button type="submit" label=search_label size="sm" tone="outline" %}
 </form>
 
 <div class="mt-4 flex flex-wrap gap-2">

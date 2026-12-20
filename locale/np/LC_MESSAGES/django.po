@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HamroNepal 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 14:53+0545\n"
+"POT-Creation-Date: 2026-12-20 15:31+0545\n"
 "PO-Revision-Date: 2026-09-01 21:00+0545\n"
 "Last-Translator: HamroNepal\n"
 "Language-Team: Nepali\n"
@@ -516,8 +516,8 @@ msgstr "म्याद नाघेको"
 #: templates/components/dashboard/deadline_item.html:23
 #: templates/components/dashboard/deadline_item.html:33
 #: templates/components/dashboard/sidebar.html:71
-#: templates/core/dashboard.html:23 templates/core/dashboard.html:285
-#: templates/core/dashboard.html:298
+#: templates/core/dashboard.html:23 templates/core/dashboard.html:294
+#: templates/core/dashboard.html:307
 msgid "Completed"
 msgstr "सम्पन्न"
 
@@ -662,7 +662,7 @@ msgstr ""
 "हाम्रोनेपालमा नेपालका सबै सरकारी प्रक्रियाहरू, पासपोर्टदेखि कम्पनी "
 "दर्तासम्म, वास्तविक चरण, शुल्क, कागजात र हरेकको आधिकारिक स्रोतसहित।"
 
-#: apps/processes/views.py:109 templates/core/dashboard.html:141
+#: apps/processes/views.py:109 templates/core/dashboard.html:148
 #: templates/processes/process_list.html:8
 msgid "Browse processes"
 msgstr "प्रक्रियाहरू ब्राउज गर्नुहोस्"
@@ -1103,7 +1103,7 @@ msgstr "वालेट"
 
 #: apps/wallet/views.py:61 templates/components/navbar.html:41
 #: templates/components/navbar.html:139 templates/core/dashboard.html:45
-#: templates/wallet/home.html:18 templates/wallet/quick_access.html:12
+#: templates/wallet/home.html:16 templates/wallet/quick_access.html:12
 msgid "Quick Access"
 msgstr "छिटो पहुँच"
 
@@ -1369,7 +1369,7 @@ msgid "Dismiss"
 msgstr "हटाउनुहोस्"
 
 #: templates/components/dashboard/deadline_item.html:23
-#: templates/core/dashboard.html:294
+#: templates/core/dashboard.html:303
 #, python-format
 msgid "Completed %(date)s"
 msgstr "%(date)s मा सम्पन्न"
@@ -1479,17 +1479,17 @@ msgid "My life"
 msgstr "मेरो जीवन"
 
 #: templates/components/dashboard/sidebar.html:38
-#: templates/core/dashboard.html:188
+#: templates/core/dashboard.html:197
 msgid "Actions"
 msgstr "कार्यहरू"
 
 #: templates/components/dashboard/sidebar.html:40
-#: templates/core/dashboard.html:216
+#: templates/core/dashboard.html:225
 msgid "Journeys"
 msgstr "यात्राहरू"
 
 #: templates/components/dashboard/sidebar.html:42
-#: templates/core/dashboard.html:232
+#: templates/core/dashboard.html:241
 msgid "Documents"
 msgstr "कागजातहरू"
 
@@ -1522,7 +1522,7 @@ msgid "Notifications"
 msgstr "सूचनाहरू"
 
 #: templates/components/dashboard/sidebar.html:69
-#: templates/core/dashboard.html:268 templates/tourism/_subnav.html:8
+#: templates/core/dashboard.html:277 templates/tourism/_subnav.html:8
 msgid "Saved"
 msgstr "सुरक्षित गरिएका"
 
@@ -1709,7 +1709,7 @@ msgstr "कुनै पनि महिना"
 #: templates/components/home/hero.html:39
 #: templates/components/search_box.html:12
 #: templates/processes/search_results.html:5
-#: templates/tourism/destination_list.html:17 templates/wallet/home.html:49
+#: templates/tourism/destination_list.html:17 templates/wallet/home.html:45
 msgid "Search"
 msgstr "खोज"
 
@@ -1762,7 +1762,7 @@ msgstr[0] "%(counter)s दिन"
 msgstr[1] "%(counter)s दिन"
 
 #: templates/components/home/itineraries.html:31
-#: templates/components/home/itineraries.html:37
+#: templates/components/home/itineraries.html:35
 #: templates/tourism/itinerary_detail.html:35
 msgid "Use this route"
 msgstr "यो मार्ग प्रयोग गर्नुहोस्"
@@ -2420,85 +2420,90 @@ msgstr "मिति परिवर्तक"
 msgid "Upcoming deadlines"
 msgstr "आगामी म्यादहरू"
 
-#: templates/core/dashboard.html:123 templates/core/dashboard.html:150
+#: templates/core/dashboard.html:123 templates/core/dashboard.html:159
 msgid "View all"
 msgstr "सबै हेर्नुहोस्"
 
-#: templates/core/dashboard.html:136
+#: templates/core/dashboard.html:135
+#| msgid "Quick Access"
+msgid "Quick actions"
+msgstr "छिटो कार्यहरू"
+
+#: templates/core/dashboard.html:138
 msgid "Search a process"
 msgstr "प्रक्रिया खोज्नुहोस्"
 
-#: templates/core/dashboard.html:138
+#: templates/core/dashboard.html:145
 msgid "Add a task"
 msgstr "कार्य थप्नुहोस्"
 
-#: templates/core/dashboard.html:148
+#: templates/core/dashboard.html:157
 msgid "Recent notifications"
 msgstr "हालैका सूचनाहरू"
 
-#: templates/core/dashboard.html:163
+#: templates/core/dashboard.html:172
 msgid "Recommended next"
 msgstr "अर्को सिफारिस"
 
-#: templates/core/dashboard.html:174
+#: templates/core/dashboard.html:183
 msgid "Recently viewed"
 msgstr "भर्खरै हेरिएका"
 
-#: templates/core/dashboard.html:193
+#: templates/core/dashboard.html:202
 msgid "Task title"
 msgstr "कार्यको शीर्षक"
 
-#: templates/core/dashboard.html:197
+#: templates/core/dashboard.html:206
 msgid "Due date"
 msgstr "म्याद मिति"
 
-#: templates/core/dashboard.html:200
+#: templates/core/dashboard.html:209
 msgid "Add task"
 msgstr "कार्य थप्नुहोस्"
 
-#: templates/core/dashboard.html:211
+#: templates/core/dashboard.html:220
 msgid "Nothing needs your attention right now."
 msgstr "अहिले तपाईंको ध्यान चाहिने केही छैन।"
 
-#: templates/core/dashboard.html:225
+#: templates/core/dashboard.html:234
 msgid "You're not tracking any processes yet."
 msgstr "तपाईंले अहिलेसम्म कुनै प्रक्रिया ट्र्याक गरिरहनुभएको छैन।"
 
-#: templates/core/dashboard.html:226
+#: templates/core/dashboard.html:235
 msgid "Find one to get started."
 msgstr "सुरु गर्न एउटा खोज्नुहोस्।"
 
-#: templates/core/dashboard.html:237
+#: templates/core/dashboard.html:246
 msgid "Document title"
 msgstr "कागजातको शीर्षक"
 
-#: templates/core/dashboard.html:241
+#: templates/core/dashboard.html:250
 msgid "Document type"
 msgstr "कागजातको प्रकार"
 
-#: templates/core/dashboard.html:245
+#: templates/core/dashboard.html:254
 msgid "Document image"
 msgstr "कागजातको तस्बिर"
 
-#: templates/core/dashboard.html:249
+#: templates/core/dashboard.html:258
 msgid "Expiry date"
 msgstr "म्याद सकिने मिति"
 
-#: templates/core/dashboard.html:252
+#: templates/core/dashboard.html:261
 msgid "Add document"
 msgstr "कागजात थप्नुहोस्"
 
-#: templates/core/dashboard.html:263
+#: templates/core/dashboard.html:272
 msgid "No documents tracked yet. Add one above to get expiry reminders."
 msgstr ""
 "हालसम्म कुनै कागजात ट्र्याक गरिएको छैन। म्याद सम्झना पाउन माथि एउटा "
 "थप्नुहोस्।"
 
-#: templates/core/dashboard.html:279
+#: templates/core/dashboard.html:288
 msgid "Save a process from its page to find it here later."
 msgstr "यहाँ पछि फेला पार्न कुनै प्रक्रिया यसको पृष्ठबाट सुरक्षित गर्नुहोस्।"
 
-#: templates/core/dashboard.html:304 templates/dashboard/deadlines.html:27
+#: templates/core/dashboard.html:313 templates/dashboard/deadlines.html:27
 msgid "Nothing completed yet."
 msgstr "हालसम्म केही सम्पन्न भएको छैन।"
 
@@ -3878,7 +3883,7 @@ msgstr "हालसम्म कुनै गाइड प्रकाशित
 msgid "Days %(start)s-%(end)s"
 msgstr "दिन %(start)s-%(end)s"
 
-#: templates/tourism/itinerary_detail.html:41
+#: templates/tourism/itinerary_detail.html:39
 msgid "Log in to use this route"
 msgstr "यो मार्ग प्रयोग गर्न लग इन गर्नुहोस्"
 
@@ -3949,49 +3954,49 @@ msgstr ""
 "तपाईंका परिचयपत्र, टिकट, सदस्यता, र सन्दर्भ नम्बर एकै निजी ठाउँमा। सबैभन्दा "
 "धेरै चाहिने कुरा पिन गर्नुहोस्, त्यो एक ट्यापमै भेटिन्छ।"
 
-#: templates/wallet/home.html:23
+#: templates/wallet/home.html:19
 msgid "Add item"
 msgstr "वस्तु थप्नुहोस्"
 
-#: templates/wallet/home.html:30
+#: templates/wallet/home.html:26
 #, python-format
 msgid "%(counter)s item"
 msgid_plural "%(counter)s items"
 msgstr[0] "%(counter)s वस्तु"
 msgstr[1] "%(counter)s वस्तु"
 
-#: templates/wallet/home.html:34
+#: templates/wallet/home.html:30
 #, python-format
 msgid "%(counter)s expiring soon"
 msgid_plural "%(counter)s expiring soon"
 msgstr[0] "%(counter)s को म्याद चाँडै सकिँदै"
 msgstr[1] "%(counter)s को म्याद चाँडै सकिँदै"
 
-#: templates/wallet/home.html:41
+#: templates/wallet/home.html:37
 msgid "Search your wallet"
 msgstr "आफ्नो वालेटमा खोज्नुहोस्"
 
-#: templates/wallet/home.html:46
+#: templates/wallet/home.html:42
 msgid "Search by title or issuer"
 msgstr "शीर्षक वा जारी गर्ने निकायबाट खोज्नुहोस्"
 
-#: templates/wallet/home.html:53
+#: templates/wallet/home.html:49
 msgid "Filter by type"
 msgstr "प्रकार अनुसार छान्नुहोस्"
 
-#: templates/wallet/home.html:76
+#: templates/wallet/home.html:72
 msgid "Nothing matches that."
 msgstr "त्यससँग मिल्ने केही भेटिएन।"
 
-#: templates/wallet/home.html:77
+#: templates/wallet/home.html:73
 msgid "Clear filters"
 msgstr "फिल्टर हटाउनुहोस्"
 
-#: templates/wallet/home.html:86
+#: templates/wallet/home.html:82
 msgid "Nothing in your wallet yet"
 msgstr "तपाईंको वालेटमा अहिलेसम्म केही छैन"
 
-#: templates/wallet/home.html:88
+#: templates/wallet/home.html:84
 msgid ""
 "Start with the things you're always digging for. Everything you add stays "
 "private to you, and sensitive details are encrypted."
@@ -3999,35 +4004,35 @@ msgstr ""
 "बारम्बार खोज्नुपर्ने कुराहरूबाट सुरु गर्नुहोस्। तपाईंले थप्ने सबै कुरा "
 "तपाईंका लागि मात्र निजी रहन्छ, र संवेदनशील विवरण एन्क्रिप्ट गरिन्छ।"
 
-#: templates/wallet/home.html:95
+#: templates/wallet/home.html:91
 msgid "A copy of your ID"
 msgstr "तपाईंको परिचयपत्रको प्रति"
 
-#: templates/wallet/home.html:95
+#: templates/wallet/home.html:91
 msgid "Citizenship, passport, or voter card"
 msgstr "नागरिकता, राहदानी, वा मतदाता परिचयपत्र"
 
-#: templates/wallet/home.html:101
+#: templates/wallet/home.html:97
 msgid "A license"
 msgstr "इजाजतपत्र"
 
-#: templates/wallet/home.html:101
+#: templates/wallet/home.html:97
 msgid "Driving license, with an expiry reminder"
 msgstr "सवारी चालक अनुमतिपत्र, म्याद सकिने सम्झनासहित"
 
-#: templates/wallet/home.html:107
+#: templates/wallet/home.html:103
 msgid "A ticket or QR code"
 msgstr "टिकट वा QR कोड"
 
-#: templates/wallet/home.html:107
+#: templates/wallet/home.html:103
 msgid "Paste its content and we'll draw the code"
 msgstr "यसको सामग्री टाँस्नुहोस्, हामी कोड कोरिदिन्छौं"
 
-#: templates/wallet/home.html:113
+#: templates/wallet/home.html:109
 msgid "An insurance policy"
 msgstr "बिमा पोलिसी"
 
-#: templates/wallet/home.html:113
+#: templates/wallet/home.html:109
 msgid "Policy number and renewal date"
 msgstr "पोलिसी नम्बर र नवीकरण मिति"
 
@@ -4163,10 +4168,10 @@ msgstr ""
 "पिन गरिएका वालेट वस्तुहरू यहाँ रहन्छन्, ताकि तपाईं टिकट, परिचयपत्र, वा "
 "सन्दर्भ नम्बर सेकेन्डमै निकाल्न सक्नुहुन्छ।"
 
-#: templates/wallet/quick_access.html:54
+#: templates/wallet/quick_access.html:52
 msgid "Add your first item"
 msgstr "आफ्नो पहिलो वस्तु थप्नुहोस्"
 
-#: templates/wallet/quick_access.html:62
+#: templates/wallet/quick_access.html:60
 msgid "Recently added"
 msgstr "भर्खरै थपिएका"

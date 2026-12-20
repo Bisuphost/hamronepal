@@ -631,3 +631,19 @@ def gold_silver_price_view(request):
         }
     )
     return render(request, "tools/gold_silver_price.html", context)
+
+
+def style_guide_view(request):
+    """DEBUG-only reference showing every button role x state, for visual review.
+    Not wired into prod URLconf, see config/urls.py."""
+    tones = [
+        ("primary", "Primary"),
+        ("tonal-blue", "Tonal — blue"),
+        ("tonal-green", "Tonal — green"),
+        ("tonal-gold", "Tonal — gold"),
+        ("tonal-red", "Tonal — red"),
+        ("outline", "Outline"),
+        ("link", "Link"),
+    ]
+    states = ["default", "hover", "focus", "disabled", "loading"]
+    return render(request, "dev/style_guide.html", {"tones": tones, "states": states})

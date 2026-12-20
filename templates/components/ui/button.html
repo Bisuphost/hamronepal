@@ -1,25 +1,31 @@
-{% if tone == 'outline' %}
-    {% if href %}
-    <a href="{{ href }}"
-       class="inline-block rounded-full border-2 border-border bg-surface font-semibold text-ink shadow-sm transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary
-           {% if size == 'sm' %}px-3.5 py-1.5 text-sm{% elif size == 'lg' %}px-6 py-3 text-base{% else %}px-4 py-2 text-base{% endif %}
-           {{ extra_class }}">{{ label }}</a>
-    {% else %}
-    <button type="{{ type|default:'submit' }}"
-            class="rounded-full border-2 border-border bg-surface font-semibold text-ink shadow-sm transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary
-                {% if size == 'sm' %}px-3.5 py-1.5 text-sm{% elif size == 'lg' %}px-6 py-3 text-base{% else %}px-4 py-2 text-base{% endif %}
-                {{ extra_class }}">{{ label }}</button>
+{% if href %}
+<a href="{{ href }}"
+   {% if disabled or loading %}aria-disabled="true" tabindex="-1"{% endif %}
+   {% if loading %}aria-busy="true"{% endif %}
+   class="{{ classes }}">
+    {% if loading %}
+        {% include "components/icons/spinner.html" with extra_class="h-5 w-5 shrink-0 animate-spin" only %}
+    {% elif leading_icon %}
+        {% with icon_tpl="components/icons/"|add:leading_icon|add:".html" %}{% include icon_tpl with extra_class="h-5 w-5 shrink-0" only %}{% endwith %}
     {% endif %}
+    <span>{{ label }}</span>
+    {% if trailing_icon and not loading %}
+        {% with icon_tpl="components/icons/"|add:trailing_icon|add:".html" %}{% include icon_tpl with extra_class="h-5 w-5 shrink-0" only %}{% endwith %}
+    {% endif %}
+</a>
 {% else %}
-    {% if href %}
-    <a href="{{ href }}"
-       class="inline-block rounded-full bg-gradient-to-r from-primary-solid to-primary-solid-hover font-semibold text-white shadow-md shadow-primary/20 transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary
-           {% if size == 'sm' %}px-3.5 py-1.5 text-sm{% elif size == 'lg' %}px-6 py-3 text-base{% else %}px-4 py-2 text-base{% endif %}
-           {{ extra_class }}">{{ label }}</a>
-    {% else %}
-    <button type="{{ type|default:'submit' }}"
-            class="rounded-full bg-gradient-to-r from-primary-solid to-primary-solid-hover font-semibold text-white shadow-md shadow-primary/20 transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary
-                {% if size == 'sm' %}px-3.5 py-1.5 text-sm{% elif size == 'lg' %}px-6 py-3 text-base{% else %}px-4 py-2 text-base{% endif %}
-                {{ extra_class }}">{{ label }}</button>
+<button type="{{ type }}"
+        {% if disabled or loading %}disabled{% endif %}
+        {% if loading %}aria-busy="true"{% endif %}
+        class="{{ classes }}">
+    {% if loading %}
+        {% include "components/icons/spinner.html" with extra_class="h-5 w-5 shrink-0 animate-spin" only %}
+    {% elif leading_icon %}
+        {% with icon_tpl="components/icons/"|add:leading_icon|add:".html" %}{% include icon_tpl with extra_class="h-5 w-5 shrink-0" only %}{% endwith %}
     {% endif %}
+    <span>{{ label }}</span>
+    {% if trailing_icon and not loading %}
+        {% with icon_tpl="components/icons/"|add:trailing_icon|add:".html" %}{% include icon_tpl with extra_class="h-5 w-5 shrink-0" only %}{% endwith %}
+    {% endif %}
+</button>
 {% endif %}

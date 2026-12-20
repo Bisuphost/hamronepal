@@ -23,7 +23,7 @@
     <form method="get" action="{% url 'licenses:check' %}" class="mt-8 flex gap-2">
         {{ form.number }}
         {% translate "Check status" as check_label %}
-        {% include "components/ui/button.html" with type="submit" label=check_label size="lg" extra_class="shrink-0 cursor-pointer" only %}
+        {% button type="submit" label=check_label size="lg" extra_class="shrink-0 cursor-pointer" %}
     </form>
     {% if form.errors %}
     <p class="mt-2 text-sm text-danger">{{ form.number.errors.0 }}</p>
@@ -148,7 +148,7 @@
                                     {% csrf_token %}
                                     {{ watch_form.number }}
                                     {% translate "Notify me via email" as notify_label %}
-                                    {% include "components/ui/button.html" with type="submit" label=notify_label extra_class="cursor-pointer" only %}
+                                    {% button type="submit" label=notify_label extra_class="cursor-pointer" %}
                                 </form>
                                 <p class="mt-2 text-xs text-ink-muted">
                                     {% translate "Zero spam. We'll only email you once, the moment your license card is printed." %}

@@ -10,6 +10,6 @@
                hx-target="#search-results"
                hx-push-url="false">
         {% translate "Search" as search_label %}
-        {% include "components/ui/button.html" with type="submit" label=search_label size="lg" extra_class="shrink-0" only %}
+        {% button type="submit" label=search_label size="lg" extra_class="shrink-0" %}
     </div>
 </form>

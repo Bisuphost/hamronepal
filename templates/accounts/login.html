@@ -26,7 +26,7 @@
             {% include "components/ui/form_field.html" with field=form.username only %}
             {% include "components/ui/form_field.html" with field=form.password only %}
             {% translate "Log in" as login_label %}
-            {% include "components/ui/button.html" with type="submit" label=login_label extra_class="w-full" only %}
+            {% button type="submit" label=login_label extra_class="w-full" %}
         </form>
 
         <div class="mt-5 space-y-1.5 text-center text-sm text-ink-muted">

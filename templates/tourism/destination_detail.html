@@ -125,7 +125,7 @@
             {% for trip in user_trips %}
             <form method="post" action="{% url 'tourism:trip_add_destination' pk=trip.id destination_slug=destination.slug %}">
                 {% csrf_token %}
-                {% include "components/ui/button.html" with type="submit" label=trip.title tone="outline" size="sm" %}
+                {% button type="submit" label=trip.title tone="tonal-blue" icon="plus" size="sm" %}
             </form>
             {% endfor %}
         </div>

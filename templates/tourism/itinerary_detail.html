@@ -33,12 +33,12 @@
 <form method="post" action="{% url 'tourism:itinerary_use' slug=itinerary.slug %}" class="mt-6">
     {% csrf_token %}
     {% translate "Use this route" as use_label %}
-    {% include "components/ui/button.html" with type="submit" label=use_label only %}
+    {% button type="submit" label=use_label %}
 </form>
 {% else %}
-<a href="{% url 'accounts:login' %}?next={% url 'tourism:itinerary_detail' slug=itinerary.slug %}"
-   class="mt-6 inline-block rounded-full border-2 border-border bg-surface px-4 py-2 font-semibold text-ink shadow-sm hover:border-primary focus-visible:focus-ring">
-    {% translate "Log in to use this route" %}
-</a>
+{% translate "Log in to use this route" as login_to_use_label %}
+{% url 'tourism:itinerary_detail' slug=itinerary.slug as itinerary_detail_url %}
+{% url 'accounts:login' as login_url %}
+{% button href=login_url|add:"?next="|add:itinerary_detail_url label=login_to_use_label tone="outline" extra_class="mt-6" %}
 {% endif %}
 {% endblock %}

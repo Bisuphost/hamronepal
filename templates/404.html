@@ -11,6 +11,6 @@
     </p>
     {% url 'core:home' as home_url %}
     {% translate "Go to homepage" as go_home_label %}
-    {% include "components/ui/button.html" with href=home_url label=go_home_label extra_class="mt-6" only %}
+    {% button href=home_url label=go_home_label extra_class="mt-6" %}
 </div>
 {% endblock %}

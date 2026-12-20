@@ -15,7 +15,7 @@
     <form method="post" action="{% url 'dashboard:mark_all_read' %}">
         {% csrf_token %}
         {% translate "Mark all read" as mark_all_label %}
-        {% include "components/ui/button.html" with type="submit" label=mark_all_label tone="outline" size="sm" only %}
+        {% button type="submit" label=mark_all_label tone="tonal-blue" icon="check-circle" size="sm" %}
     </form>
     {% endif %}
 </div>

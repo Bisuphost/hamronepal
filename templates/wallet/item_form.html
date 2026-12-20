@@ -66,7 +66,7 @@
             <p class="mt-1 text-sm text-ink-muted">{% translate "A photo, scan, or PDF. Stored privately, up to 10MB." %}</p>
             <div class="mt-4 flex flex-wrap items-center gap-3">
                 <label for="{{ form.file.id_for_label }}"
-                       class="inline-flex cursor-pointer items-center gap-2 rounded-full border-2 border-border bg-surface px-4 py-2 text-sm font-semibold text-ink shadow-sm transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary">
+                       class="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-border bg-surface px-4 py-2 text-[15px] font-semibold text-ink transition hover:border-primary hover:bg-primary/5 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary">
                     {% include "components/icons/plus.html" with extra_class="h-4 w-4" only %}
                     {% if is_edit and item.file %}{% translate "Replace file" %}{% else %}{% translate "Choose file" %}{% endif %}
                 </label>
@@ -115,7 +115,7 @@
             <a href="{% if is_edit %}{% url 'wallet:item_detail' pk=item.id %}{% else %}{% url 'wallet:home' %}{% endif %}"
                class="rounded-sm text-sm font-medium text-ink-muted hover:text-ink focus-visible:focus-ring">{% translate "Cancel" %}</a>
             {% translate "Save" as save_label %}
-            {% include "components/ui/button.html" with type="submit" label=save_label only %}
+            {% button type="submit" label=save_label %}
         </div>
     </form>
 </div>

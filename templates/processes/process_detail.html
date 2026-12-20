@@ -125,7 +125,7 @@
             </p>
             {% url 'processes:track_progress' slug=process.slug as track_url %}
             {% translate "Continue tracking" as continue_label %}
-            {% include "components/ui/button.html" with href=track_url label=continue_label extra_class="mt-3" only %}
+            {% button href=track_url label=continue_label extra_class="mt-3" %}
         {% elif request.user.is_authenticated %}
             <form method="post" action="{% url 'processes:start_tracking' slug=process.slug %}">
                 {% csrf_token %}
@@ -141,7 +141,7 @@
                 </div>
                 {% endif %}
                 {% translate "Start tracking" as start_label %}
-                {% include "components/ui/button.html" with type="submit" label=start_label extra_class="mt-3" only %}
+                {% button type="submit" label=start_label extra_class="mt-3" %}
             </form>
         {% else %}
             <p class="text-sm text-ink-muted">

@@ -48,11 +48,9 @@
             {% endfor %}
         </ul>
         {% else %}
-        <a href="{% url 'wallet:item_create' %}"
-           class="mt-5 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary-solid to-primary-solid-hover px-4 py-2 text-sm font-semibold text-white shadow-md shadow-primary/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-            {% include "components/icons/plus.html" with extra_class="h-4 w-4" only %}
-            {% translate "Add your first item" %}
-        </a>
+        {% url 'wallet:item_create' as wallet_item_create_url %}
+        {% translate "Add your first item" as add_first_item_label %}
+        {% button href=wallet_item_create_url label=add_first_item_label tone="primary" icon="plus" extra_class="mt-5" %}
         {% endif %}
     </div>
     {% endif %}

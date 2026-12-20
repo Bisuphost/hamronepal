@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Button style guide (dev only){% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+    <h1 class="text-2xl font-bold text-ink">Button role system</h1>
+    <p class="mt-2 max-w-2xl text-sm text-ink-muted">
+        Not wired into production (gated behind <code>settings.DEBUG</code>, see <code>config/urls.py</code>).
+        Hover and focus are real CSS states — mouse over or Tab through the "Default" column to see them;
+        they are not re-rendered as separate rows here.
+    </p>
+
+    <table class="mt-8 w-full border-separate border-spacing-y-4 text-left">
+        <thead>
+            <tr class="text-xs font-semibold uppercase tracking-wide text-ink-muted">
+                <th class="pr-4">Role</th>
+                <th class="pr-4">Default</th>
+                <th class="pr-4">Disabled</th>
+                <th>Loading</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for tone, tone_label in tones %}
+            <tr class="align-middle">
+                <td class="pr-4 text-sm font-semibold text-ink">{{ tone_label }}</td>
+                <td class="pr-4">
+                    {% button label="Continue" tone=tone icon="arrow-right" icon_position="trailing" show_auto_icon=False %}
+                </td>
+                <td class="pr-4">
+                    {% button label="Continue" tone=tone disabled=True %}
+                </td>
+                <td>
+                    {% button label="Continue" tone=tone loading=True %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2 class="mt-12 text-lg font-semibold text-ink">Search launcher</h2>
+    <div class="mt-3 max-w-md">
+        <a href="#" class="flex min-h-12 w-full items-center gap-2 rounded-xl border border-border bg-surface px-4 text-[15px] text-ink-muted transition hover:border-primary hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            {% include "components/icons/magnifying-glass.html" with extra_class="h-5 w-5 shrink-0" only %}
+            <span>Search a process</span>
+        </a>
+    </div>
+</div>
+{% endblock %}

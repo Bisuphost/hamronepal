@@ -25,7 +25,7 @@
                 {% endfor %}
             </select>
             {% translate "Update status" as update_status_label %}
-            {% include "components/ui/button.html" with type="submit" label=update_status_label size="sm" only %}
+            {% button type="submit" label=update_status_label size="sm" %}
         </form>
     </div>
 

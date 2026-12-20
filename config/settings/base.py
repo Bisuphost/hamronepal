@@ -87,6 +87,9 @@ TEMPLATES = [
                 "apps.core.context_processors.seo",
                 "apps.tourism.context_processors.footer_links",
             ],
+            "builtins": [
+                "apps.core.templatetags.ui",
+            ],
         },
     },
 ]

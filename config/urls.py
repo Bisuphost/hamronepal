@@ -17,6 +17,7 @@ from apps.core.views import (
     date_converter_view,
     gold_silver_price_view,
     robots_txt_view,
+    style_guide_view,
     tools_hub_view,
 )
 from apps.processes.sitemaps import ProcessSitemap, StaticViewSitemap
@@ -53,6 +54,7 @@ if settings.DEBUG:
 
     urlpatterns += [
         path("__debug__/", include(debug_toolbar.urls)),
+        path("__dev__/style-guide/", style_guide_view, name="style_guide"),
     ]
 
 urlpatterns += [

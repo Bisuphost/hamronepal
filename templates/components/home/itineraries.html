@@ -29,13 +29,13 @@
                 <form method="post" action="{% url 'tourism:itinerary_use' slug=itinerary.slug %}" class="mt-4">
                     {% csrf_token %}
                     {% translate "Use this route" as use_label %}
-                    {% include "components/ui/button.html" with type="submit" label=use_label tone="outline" size="sm" only %}
+                    {% button type="submit" label=use_label tone="outline" size="sm" %}
                 </form>
                 {% else %}
-                <a href="{% url 'accounts:login' %}?next={% url 'tourism:itinerary_detail' slug=itinerary.slug %}"
-                   class="mt-4 inline-block rounded-full border-2 border-border px-3.5 py-1.5 text-sm font-semibold text-ink hover:border-primary focus-visible:focus-ring">
-                    {% translate "Use this route" %}
-                </a>
+                {% translate "Use this route" as use_label_guest %}
+                {% url 'tourism:itinerary_detail' slug=itinerary.slug as itinerary_detail_url %}
+                {% url 'accounts:login' as login_url %}
+                {% button href=login_url|add:"?next="|add:itinerary_detail_url label=use_label_guest tone="outline" size="sm" extra_class="mt-4" %}
                 {% endif %}
             </div>
             {% endfor %}

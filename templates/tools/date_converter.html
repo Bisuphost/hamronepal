@@ -97,7 +97,7 @@
                 </div>
             </div>
             {% translate "Convert" as convert_label %}
-            {% include "components/ui/button.html" with type="submit" label=convert_label size="lg" extra_class="w-full" only %}
+            {% button type="submit" label=convert_label size="lg" extra_class="w-full" %}
         </form>
         <p class="mt-3 text-xs text-ink-muted">
             {% blocktranslate with min_year=min_bs_year max_year=max_bs_year %}Supported range: BS {{ min_year }}–{{ max_year }}{% endblocktranslate %}
@@ -121,7 +121,7 @@
                        class="h-12 w-full rounded-xl border border-outline bg-surface px-4 text-base focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
             </div>
             {% translate "Convert" as convert_label %}
-            {% include "components/ui/button.html" with type="submit" label=convert_label size="lg" extra_class="w-full" only %}
+            {% button type="submit" label=convert_label size="lg" extra_class="w-full" %}
         </form>
         <p class="mt-3 text-xs text-ink-muted">
             {% blocktranslate with min_date=min_ad_date max_date=max_ad_date %}Supported range: AD {{ min_date }} to {{ max_date }}{% endblocktranslate %}

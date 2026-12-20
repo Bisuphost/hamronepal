@@ -17,7 +17,7 @@
     <form method="post" action="{% url 'tourism:trip_delete' pk=trip.pk %}" data-confirm="{{ delete_trip_confirm }}">
         {% csrf_token %}
         {% translate "Delete trip" as delete_trip_label %}
-        {% include "components/ui/button.html" with type="submit" label=delete_trip_label tone="outline" size="sm" %}
+        {% button type="submit" label=delete_trip_label tone="outline" size="sm" %}
     </form>
 </div>
 
