@@ -9,7 +9,7 @@
         </a>
 
         <div class="flex items-center gap-2 sm:gap-4">
-        <a href="{% url 'tourism:destination_list' %}"
+        <a href="{% url 'tourism:destination_list' %}#tourism-list-q"
            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-ink-muted transition hover:bg-primary/5 hover:text-ink focus-visible:focus-ring sm:hidden">
             {% include "components/icons/magnifying-glass.html" with extra_class="h-5 w-5" only %}
             <span class="sr-only">{% translate "Search destinations" %}</span>

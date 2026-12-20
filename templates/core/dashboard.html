@@ -134,19 +134,19 @@
     <div class="mt-8">
         <h2 class="text-sm font-semibold uppercase tracking-wide text-ink-muted">{% translate "Quick actions" %}</h2>
         <div class="mt-3 space-y-2">
-            {% url 'core:home' as home_url %}
+            {% url 'processes:search' as process_search_url %}
             {% translate "Search a process" as search_action_label %}
-            <a href="{{ home_url }}#q"
+            <a href="{{ process_search_url }}#q"
                class="flex min-h-12 w-full items-center gap-2 rounded-xl border border-border bg-surface px-4 text-[15px] text-ink-muted transition hover:border-primary hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                 {% include "components/icons/magnifying-glass.html" with extra_class="h-5 w-5 shrink-0" only %}
                 <span>{{ search_action_label }}</span>
             </a>
-            <div class="grid grid-cols-2 gap-2 max-[359px]:grid-cols-1">
+            <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {% translate "Add a task" as task_action_label %}
-                {% button href="#actions" label=task_action_label tone="primary" icon="plus" size="lg" full_width=True %}
+                {% button href="#actions" label=task_action_label tone="primary" icon="plus" size="md" full_width=True %}
                 {% url 'processes:process_list' as browse_url %}
                 {% translate "Browse processes" as browse_action_label %}
-                {% button href=browse_url label=browse_action_label tone="outline" icon="list" size="lg" full_width=True %}
+                {% button href=browse_url label=browse_action_label tone="outline" icon="list" size="md" full_width=True show_auto_icon=False %}
             </div>
         </div>
     </div>

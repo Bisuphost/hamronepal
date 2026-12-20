@@ -65,6 +65,32 @@
                 }
             });
         });
+
+        // Focus the element the URL hash points to, when it's an input the
+        // visitor is meant to type into right away (e.g. a "search" link
+        // from another page). The browser's own hash-scroll can land after
+        // DOMContentLoaded (it re-runs the naive "align target top with
+        // viewport top" scroll once the page finishes loading), which
+        // would undo an adjustment made any earlier and ignores the sticky
+        // header anyway — so wait for the "load" event, then nudge the
+        // scroll position up by the header's real rendered height.
+        window.addEventListener("load", () => {
+            var hashTarget = document.getElementById(window.location.hash.slice(1));
+            var isTypeable = hashTarget && (
+                (hashTarget.tagName === "INPUT" && ["text", "search"].includes(hashTarget.type))
+                || hashTarget.hasAttribute("tabindex")
+            );
+            if (!isTypeable) {
+                return;
+            }
+            requestAnimationFrame(() => {
+                var stickyHeader = document.querySelector("header.sticky");
+                var headerOffset = stickyHeader ? stickyHeader.getBoundingClientRect().height : 0;
+                var targetTop = hashTarget.getBoundingClientRect().top;
+                window.scrollTo({ top: window.scrollY + targetTop - headerOffset - 12 });
+                hashTarget.focus({ preventScroll: true });
+            });
+        });
     </script>
     {% block extra_js %}{% endblock %}
 </body>
