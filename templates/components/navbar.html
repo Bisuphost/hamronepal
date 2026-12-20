@@ -94,7 +94,14 @@
         </button>
         </div>
     </nav>
+</header>
 
+{% comment %}
+The backdrop and drawer below are fixed-position and must stay outside
+<header>: header's backdrop-blur-sm (a CSS filter) creates a containing
+block for fixed descendants, which would confine them to header's own
+(short) box instead of the full viewport.
+{% endcomment %}
     <div id="navbar-drawer-backdrop" hidden class="fixed inset-0 z-40 bg-ink/20 backdrop-blur-sm sm:hidden"></div>
 
     <aside id="navbar-drawer" data-open="false"
@@ -244,4 +251,3 @@
             });
         });
     </script>
-</header>
