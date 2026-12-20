@@ -1,9 +1,10 @@
 {% load i18n %}
 {% if emergency_numbers %}
-<section id="stay-safe" class="relative left-1/2 w-screen -translate-x-1/2 scroll-mt-24 border-t border-border bg-primary-subtle py-12 lg:py-[72px]">
+<section id="stay-safe" class="hn-band hn-section-pad scroll-mt-24 {% if band_tint.stay_safe %}hn-tint{% else %}bg-surface{% endif %}">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <span class="hn-accent-bar bg-accent" aria-hidden="true"></span>
         <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Stay safe" %}</h2>
-        <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {% for number in emergency_numbers %}
             <a href="tel:{{ number.number }}" class="flex min-h-[56px] flex-col items-center justify-center gap-2 rounded-2xl border border-border bg-surface p-4 text-center transition hover:-translate-y-0.5 hover:shadow-md focus-visible:focus-ring">
                 <span class="text-sm font-semibold text-ink">{{ number.name }}</span>

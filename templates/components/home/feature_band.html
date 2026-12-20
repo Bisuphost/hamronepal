@@ -1,6 +1,6 @@
 {% load i18n images %}
 {% if feature_band %}
-<section class="relative left-1/2 mt-12 w-screen -translate-x-1/2 overflow-hidden lg:mt-[72px]">
+<section class="hn-band my-10 overflow-hidden lg:my-[72px]">
     <div class="relative aspect-[21/9] w-full sm:aspect-[3/1]">
         {% responsive_image feature_band.image alt=feature_band.image_alt|default:feature_band.headline sizes="100vw" css_class="absolute inset-0 h-full w-full object-cover" %}
         <div class="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/30 to-transparent"></div>

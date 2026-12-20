@@ -1,6 +1,8 @@
 {% load i18n static %}
+<section id="map" class="hn-band hn-section-pad hn-tint scroll-mt-24">
+<div class="mx-auto max-w-7xl px-4 sm:px-6">
 {% if map_pins %}
-<section id="map" class="mt-16 scroll-mt-24">
+    <span class="hn-accent-bar bg-brand-500" aria-hidden="true"></span>
     <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Where destinations are" %}</h2>
     <p class="mt-1 max-w-xl text-sm text-ink-muted">
         {% translate "Tap a pin to open that destination. Provinces respond to hover or keyboard focus." %}
@@ -70,6 +72,42 @@
         </li>
         {% endfor %}
     </ul>
-</section>
-<script src="{% static 'js/nepal_map.js' %}" defer></script>
 {% endif %}
+
+    <div class="{% if map_pins %}mt-6{% endif %}">
+        <div class="grid {% if has_published_itineraries %}grid-cols-4{% else %}grid-cols-3{% endif %} gap-2 sm:grid-cols-4 sm:gap-3">
+            <a href="#when-to-visit" class="flex min-h-[44px] flex-col items-center gap-2 rounded-2xl border border-border bg-surface p-3 text-center transition hover:-translate-y-0.5 hover:shadow-md focus-visible:focus-ring sm:p-4">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-white">
+                    {% include "components/icons/calendar-dot.html" with extra_class="h-6 w-6" only %}
+                </span>
+                <span class="text-sm font-semibold text-ink">{% translate "Best time" %}</span>
+                <span class="hidden text-xs text-ink-muted min-[420px]:block">{% translate "Months to plan around" %}</span>
+            </a>
+            <a href="#visa" class="flex min-h-[44px] flex-col items-center gap-2 rounded-2xl border border-border bg-surface p-3 text-center transition hover:-translate-y-0.5 hover:shadow-md focus-visible:focus-ring sm:p-4">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-white">
+                    {% include "components/icons/airplane-takeoff.html" with extra_class="h-6 w-6" only %}
+                </span>
+                <span class="text-sm font-semibold text-ink">{% translate "Visa" %}</span>
+                <span class="hidden text-xs text-ink-muted min-[420px]:block">{% translate "Fees for arrival visas" %}</span>
+            </a>
+            <a href="{% url 'permit_calculator' %}" class="flex min-h-[44px] flex-col items-center gap-2 rounded-2xl border border-border bg-surface p-3 text-center transition hover:-translate-y-0.5 hover:shadow-md focus-visible:focus-ring sm:p-4">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-success text-white">
+                    {% include "components/icons/certificate.html" with extra_class="h-6 w-6" only %}
+                </span>
+                <span class="text-sm font-semibold text-ink">{% translate "Trek permits" %}</span>
+                <span class="hidden text-xs text-ink-muted min-[420px]:block">{% translate "Calculate your permit cost" %}</span>
+            </a>
+            {% if has_published_itineraries %}
+            <a href="{% url 'tourism:itinerary_list' %}" class="flex min-h-[44px] flex-col items-center gap-2 rounded-2xl border border-border bg-surface p-3 text-center transition hover:-translate-y-0.5 hover:shadow-md focus-visible:focus-ring sm:p-4">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-warning text-white">
+                    {% include "components/icons/ticket.html" with extra_class="h-6 w-6" only %}
+                </span>
+                <span class="text-sm font-semibold text-ink">{% translate "Itineraries" %}</span>
+                <span class="hidden text-xs text-ink-muted min-[420px]:block">{% translate "Ready-made day plans" %}</span>
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+</section>
+{% if map_pins %}<script src="{% static 'js/nepal_map.js' %}" defer></script>{% endif %}

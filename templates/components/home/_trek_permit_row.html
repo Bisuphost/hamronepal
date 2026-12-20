@@ -1,0 +1,19 @@
+{% load i18n %}
+<div class="flex flex-col gap-2 px-4 py-3">
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+        <div>
+            <p class="font-semibold text-ink">{{ permit.route }}</p>
+            {% if permit.permit_names %}<p class="text-sm text-ink-muted">{{ permit.permit_names }}</p>{% endif %}
+        </div>
+        {% include "components/ui/source_receipt.html" with source_url=permit.source_url checked_on=permit.checked_on only %}
+    </div>
+    {% if permit.fee_note %}
+    <details class="group text-ink-muted">
+        <summary class="flex min-h-[44px] w-fit cursor-pointer list-none items-center gap-1.5 text-sm font-medium text-ink-muted hover:text-ink focus-visible:focus-ring sm:min-h-0">
+            {% include "components/icons/caret-left.html" with extra_class="h-3 w-3 shrink-0 -rotate-90 transition-transform duration-200 group-open:rotate-90" only %}
+            {% translate "Details" %}
+        </summary>
+        <p class="mt-1 pl-5 text-[13px]">{{ permit.fee_note }}</p>
+    </details>
+    {% endif %}
+</div>

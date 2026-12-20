@@ -1,18 +1,40 @@
 {% load i18n %}
 {% if festivals %}
-<section id="festivals" class="mt-12 scroll-mt-24 lg:mt-[72px]">
+<section id="festivals" class="hn-band hn-section-pad scroll-mt-24 {% if band_tint.festivals %}hn-tint{% else %}bg-surface{% endif %}">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <span class="hn-accent-bar bg-brand-500" aria-hidden="true"></span>
     <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Upcoming festivals" %}</h2>
-    <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+    {% if festivals|length >= 4 %}
+    <div class="-mx-4 mt-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 [scroll-padding-left:16px] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 sm:[scroll-padding-left:0]">
         {% for festival in festivals %}
-        <div class="rounded-2xl border border-border bg-warning/5 p-5">
-            <span class="inline-flex items-center rounded-full bg-warning px-2.5 py-1 text-[13px] font-semibold text-white">
-                {{ festival.start_date|date:"M j, Y" }}
-            </span>
-            <p class="mt-2 text-lg font-semibold text-ink">{{ festival.name }}</p>
-            {% if festival.place %}<p class="mt-1 text-sm text-ink-muted">{{ festival.place }}</p>{% endif %}
-            {% include "components/ui/source_receipt.html" with source_url=festival.source_url checked_on=festival.checked_on extra_class="mt-3" only %}
+        <div class="w-[78%] shrink-0 snap-start rounded-2xl border border-border bg-surface p-4 last:mr-4 sm:w-auto sm:last:mr-0">
+            <div class="flex items-center gap-2.5">
+                <span class="inline-flex shrink-0 items-center rounded-full bg-warning px-2.5 py-1 text-[13px] font-semibold text-white">
+                    {{ festival.start_date|date:"M j, Y" }}
+                </span>
+                <p class="font-semibold text-ink">{{ festival.name }}</p>
+            </div>
+            {% if festival.place %}<p class="mt-1.5 text-sm text-ink-muted">{{ festival.place }}</p>{% endif %}
+            {% include "components/ui/source_receipt.html" with source_url=festival.source_url checked_on=festival.checked_on extra_class="mt-2" only %}
         </div>
         {% endfor %}
+    </div>
+    {% else %}
+    <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+        {% for festival in festivals %}
+        <div class="rounded-2xl border border-border bg-surface p-4">
+            <div class="flex items-center gap-2.5">
+                <span class="inline-flex shrink-0 items-center rounded-full bg-warning px-2.5 py-1 text-[13px] font-semibold text-white">
+                    {{ festival.start_date|date:"M j, Y" }}
+                </span>
+                <p class="font-semibold text-ink">{{ festival.name }}</p>
+            </div>
+            {% if festival.place %}<p class="mt-1.5 text-sm text-ink-muted">{{ festival.place }}</p>{% endif %}
+            {% include "components/ui/source_receipt.html" with source_url=festival.source_url checked_on=festival.checked_on extra_class="mt-2" only %}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
     </div>
 </section>
 {% endif %}

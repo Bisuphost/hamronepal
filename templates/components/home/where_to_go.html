@@ -1,18 +1,23 @@
 {% load i18n %}
 {% if featured_destinations %}
-<section id="where-to-go" class="mt-12 scroll-mt-24 lg:mt-[72px]">
+<section id="where-to-go" class="hn-band hn-section-pad scroll-mt-24 {% if band_tint.where_to_go %}hn-tint{% else %}bg-surface{% endif %}">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
     <div class="flex items-end justify-between gap-4">
-        <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Where to go" %}</h2>
+        <div>
+            <span class="hn-accent-bar bg-accent" aria-hidden="true"></span>
+            <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Where to go" %}</h2>
+        </div>
         <a href="{% url 'tourism:destination_list' %}" class="inline-flex min-h-[44px] shrink-0 items-center text-sm font-semibold text-primary hover:underline focus-visible:focus-ring">
             {% translate "See all destinations" %}
         </a>
     </div>
-    <div class="-mx-4 mt-5 flex snap-x gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
+    <div class="-mx-4 mt-4 flex snap-x gap-4 overflow-x-auto px-4 pb-2 [scroll-padding-left:16px] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 sm:[scroll-padding-left:0] lg:grid-cols-3">
         {% for destination in featured_destinations %}
-        <div class="w-[260px] shrink-0 snap-start sm:w-auto">
+        <div class="w-[78%] shrink-0 snap-start last:pr-4 sm:w-auto sm:last:pr-0">
             {% include "components/tourism/destination_card.html" with destination=destination %}
         </div>
         {% endfor %}
+    </div>
     </div>
 </section>
 {% endif %}

@@ -6,9 +6,16 @@
 {% block content %}
 <script type="application/ld+json">{{ website_json_ld }}</script>
 
+{% comment %}
+Surface order below the hero (feature_band is a full-bleed photo and is
+exempt from the alternation): map+tiles tint, where_to_go white,
+by_interest tint, when_to_visit/plan_by_time/itineraries/permits/visa/
+festivals/stay_safe alternate from there via the interest_tags check so the
+pattern holds whether or not by_interest renders. The "plan your own trip"
+CTA now lives inside the shared footer, not as a section here.
+{% endcomment %}
 {% include "components/home/hero.html" %}
 {% include "components/home/nepal_map.html" %}
-{% include "components/home/quick_plan_bar.html" %}
 {% include "components/home/where_to_go.html" %}
 {% include "components/home/by_interest.html" %}
 {% include "components/home/when_to_visit.html" %}
@@ -19,5 +26,4 @@
 {% include "components/home/festivals.html" %}
 {% include "components/home/feature_band.html" %}
 {% include "components/home/stay_safe.html" %}
-{% include "components/home/plan_your_trip.html" %}
 {% endblock %}

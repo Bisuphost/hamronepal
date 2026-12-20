@@ -1,9 +1,11 @@
 {% load i18n tourism_tags %}
 {% if month_strip %}
-<section id="when-to-visit" class="mt-12 scroll-mt-24 lg:mt-[72px]">
+<section id="when-to-visit" class="hn-band hn-section-pad scroll-mt-24 {% if band_tint.when_to_visit %}hn-tint{% else %}bg-surface{% endif %}">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <span class="hn-accent-bar bg-warning" aria-hidden="true"></span>
     <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "When to visit" %}</h2>
-    <p class="mt-1 text-sm text-ink-muted">{% translate "Tap a month to see destinations for that season." %}</p>
-    <div class="mt-5 grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-12">
+    <p class="mt-2 text-sm text-ink-muted">{% translate "Tap a month to see destinations for that season." %}</p>
+    <div class="mt-4 grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-12">
         {% for cell in month_strip %}
         <a href="{% url 'tourism:destination_list' %}?month={{ cell.month }}"
            hx-get="{% url 'tourism:month_destinations_partial' %}?month={{ cell.month }}"
@@ -34,5 +36,6 @@
         {% endif %}
     {% endfor %}
     {% include "components/home/_month_destinations.html" %}
+    </div>
 </section>
 {% endif %}

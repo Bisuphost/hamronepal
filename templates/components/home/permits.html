@@ -1,6 +1,8 @@
 {% load i18n %}
 {% if trek_permits %}
-<section id="permits" class="mt-12 scroll-mt-24 lg:mt-[72px]">
+<section id="permits" class="hn-band hn-section-pad scroll-mt-24 {% if band_tint.permits %}hn-tint{% else %}bg-surface{% endif %}">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <span class="hn-accent-bar bg-success" aria-hidden="true"></span>
     <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Trek permits at a glance" %}</h2>
     <label for="permit-filter" class="sr-only">{% translate "Filter trek permits" %}</label>
     <input type="search" id="permit-filter" name="q" autocomplete="off"
@@ -11,5 +13,6 @@
            hx-target="#trek-permit-rows"
            hx-swap="outerHTML">
     {% include "components/home/_trek_permit_rows.html" %}
+    </div>
 </section>
 {% endif %}

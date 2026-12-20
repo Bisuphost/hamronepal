@@ -1,14 +1,17 @@
 {% load i18n %}
 {% if itineraries %}
-<section id="itineraries" class="relative left-1/2 w-screen -translate-x-1/2 scroll-mt-24 border-t border-border bg-success/5 py-12 lg:py-[72px]">
+<section id="itineraries" class="hn-band hn-section-pad scroll-mt-24 {% if band_tint.itineraries %}hn-tint{% else %}bg-surface{% endif %}">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
         <div class="flex items-end justify-between gap-4">
-            <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Ready-made itineraries" %}</h2>
-            <a href="{% url 'tourism:itinerary_list' %}" class="shrink-0 text-sm font-semibold text-primary hover:underline focus-visible:focus-ring">
+            <div>
+                <span class="hn-accent-bar bg-accent" aria-hidden="true"></span>
+                <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Ready-made itineraries" %}</h2>
+            </div>
+            <a href="{% url 'tourism:itinerary_list' %}" class="inline-flex min-h-[44px] shrink-0 items-center text-sm font-semibold text-primary hover:underline focus-visible:focus-ring">
                 {% translate "See all itineraries" %}
             </a>
         </div>
-        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {% for itinerary in itineraries %}
             <div class="flex flex-col justify-between rounded-2xl border border-border bg-surface p-5">
                 <div>

@@ -63,7 +63,8 @@
     --color-primary: #1b3e6f;
     --color-primary-solid: #1b3e6f;
     --color-primary-solid-hover: #153056;
-    --color-primary-subtle: #f4f7fa;
+    --color-primary-subtle: #eef3f8;
+    --color-footer: #0e2340;
     --color-accent: #c8102e;
 
     --color-success: #1f7a4d;
@@ -94,6 +95,12 @@
 
 :root {
     color-scheme: light;
+    --section-y: 2.5rem;
+    --gutter: 1rem;
+
+    @media (width >= 64rem) {
+        --section-y: 72px;
+    }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -119,6 +126,34 @@
 @utility nav-active {
     background-color: color-mix(in oklab, var(--color-primary) 10%, transparent);
     color: var(--color-primary);
+}
+
+/* Shared home/section-page rhythm: every content band uses the same three
+   utilities (full-bleed escape, consistent vertical padding, surface color)
+   so spacing and alternation stay consistent without repeating raw values. */
+@utility hn-band {
+    position: relative;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+}
+
+@utility hn-section-pad {
+    padding-block: var(--section-y);
+}
+
+@utility hn-tint {
+    background-color: var(--color-primary-subtle);
+}
+
+/* A short accent bar above a section heading, colored from the flag
+   palette and rotated per section (see home.html for the order). */
+@utility hn-accent-bar {
+    display: block;
+    width: 2rem;
+    height: 3px;
+    border-radius: 9999px;
+    margin-bottom: 0.625rem;
 }
 
 @utility bg-ledger {

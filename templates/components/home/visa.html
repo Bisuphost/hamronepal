@@ -1,17 +1,18 @@
 {% load i18n %}
 {% if visa_fees %}
-<section id="visa" class="relative left-1/2 w-screen -translate-x-1/2 scroll-mt-24 border-t border-border bg-brand-50 py-12 lg:py-[72px]">
+<section id="visa" class="hn-band hn-section-pad scroll-mt-24 {% if band_tint.visa %}hn-tint{% else %}bg-surface{% endif %}">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
         <div class="flex items-end justify-between gap-4">
             <div>
+                <span class="hn-accent-bar bg-warning" aria-hidden="true"></span>
                 <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Before you fly" %}</h2>
-                <p class="mt-1 text-sm text-ink-muted">{% translate "Visa on arrival fees." %}</p>
+                <p class="mt-2 text-sm text-ink-muted">{% translate "Visa on arrival fees." %}</p>
             </div>
             <a href="{% url 'tourism:trek_permit_list' %}" class="inline-flex min-h-[44px] shrink-0 items-center text-sm font-semibold text-primary hover:underline focus-visible:focus-ring">
                 {% translate "Full visa & permit guide" %}
             </a>
         </div>
-        <div class="mt-5 grid gap-6 lg:grid-cols-[2fr_1fr] lg:items-stretch">
+        <div class="mt-4 grid gap-6 lg:grid-cols-[2fr_1fr] lg:items-stretch">
             <div class="flex h-full flex-col">
                 <table class="w-full overflow-hidden rounded-2xl border border-border bg-surface text-center">
                     <thead>
@@ -54,9 +55,9 @@
             </div>
         </div>
         {% if trust_sources.official or trust_sources.reference %}
-        <div class="mt-8 border-t border-border/60 pt-6 text-left">
+        <div class="mt-5 text-left text-xs text-ink-muted">
             {% if trust_sources.official %}
-            <p class="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-ink-muted">
+            <p class="flex flex-wrap items-center gap-x-1.5 gap-y-1">
                 <span class="font-medium text-ink">{% translate "Checked against official sources:" %}</span>
                 {% for source in trust_sources.official %}
                     <a href="{{ source.url }}" target="_blank" rel="noopener" class="text-primary hover:underline">{{ source.name }}</a>{% if not forloop.last %}<span aria-hidden="true">&middot;</span>{% endif %}
@@ -64,7 +65,7 @@
             </p>
             {% endif %}
             {% if trust_sources.reference %}
-            <p class="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[13px] text-ink-muted">
+            <p class="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-1">
                 <span>{% translate "Background reference only (not an official source):" %}</span>
                 {% for source in trust_sources.reference %}
                     <a href="{{ source.url }}" target="_blank" rel="noopener" class="text-ink-muted underline hover:text-ink">{{ source.name }}</a>{% if not forloop.last %}<span aria-hidden="true">&middot;</span>{% endif %}

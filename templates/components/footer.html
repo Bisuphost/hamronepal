@@ -1,35 +1,49 @@
 {% load i18n static %}
-<footer class="border-t border-border bg-surface">
-    <div class="flex h-1.5" aria-hidden="true">
-        <span class="flex-1 bg-brand-500"></span>
-        <span class="flex-1 bg-border"></span>
-        <span class="flex-1 bg-accent"></span>
+<footer class="bg-footer text-white">
+    <div class="flex h-1 w-full" aria-hidden="true">
+        <span class="flex-1 bg-brand-400"></span>
+        <span class="flex-1 bg-white"></span>
+        <span class="flex-1 bg-accent-400"></span>
         <span class="flex-1 bg-success"></span>
         <span class="flex-1 bg-warning"></span>
     </div>
-    <div class="mx-auto max-w-7xl px-4 py-10 text-sm sm:px-6">
-        <div class="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
+    <div class="mx-auto max-w-7xl px-4 pb-8 pt-12 text-sm sm:px-6 sm:pt-16">
+        <div data-testid="plan-your-trip-card"
+             class="mx-auto max-w-5xl rounded-[20px] border border-white/[0.08] bg-primary-solid px-6 py-8 text-center sm:px-10 sm:py-12 lg:flex lg:items-center lg:justify-between lg:gap-8 lg:text-left">
+            <div>
+                <h2 class="text-2xl font-bold text-balance text-white sm:text-3xl">{% translate "Plan your own trip" %}</h2>
+                <p class="mx-auto mt-2 max-w-md text-white/80 lg:mx-0">
+                    {% translate "Save destinations, build a day-by-day route, and keep it all in one place." %}
+                </p>
+            </div>
+            <a href="{% url 'tourism:trip_list' %}"
+               class="mt-6 inline-flex min-h-[44px] items-center rounded-full bg-white px-6 py-3 font-semibold text-primary-solid shadow-md transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:mt-0 lg:shrink-0">
+                {% translate "Start planning" %}
+            </a>
+        </div>
+
+        <div class="mt-12 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 {% if show_footer_interest_column %}lg:grid-cols-5{% else %}lg:grid-cols-4{% endif %}">
             <div class="col-span-2 sm:col-span-3 lg:col-span-1">
-                <a href="{% url 'core:home' %}" class="flex items-center gap-2 font-semibold text-ink focus-visible:focus-ring">
+                <a href="{% url 'core:home' %}" class="flex items-center gap-2 font-semibold text-white focus-visible:focus-ring">
                     <img src="{% static 'img/logo-mark.png' %}" alt="" width="18" height="24" class="h-6 w-auto shrink-0">
-                    <span><span class="text-accent">हाम्रो</span> <span class="text-primary">नेपाल</span></span>
+                    <span><span class="text-accent-400">हाम्रो</span> <span class="text-white">नेपाल</span></span>
                 </a>
-                <p class="mt-2 max-w-xs text-ink-muted">{% translate "A practical guide to travel in Nepal, with every fact checked against its source." %}</p>
-                <a href="mailto:contact@hamronepal.com" class="mt-2 inline-flex min-h-[44px] items-center text-ink-muted hover:text-primary hover:underline focus-visible:focus-ring">
+                <p class="mt-2 max-w-xs text-white/70">{% translate "A practical guide to travel in Nepal, with every fact checked against its source." %}</p>
+                <a href="mailto:contact@hamronepal.com" class="mt-2 inline-flex min-h-[44px] items-center text-white/80 hover:text-white hover:underline focus-visible:focus-ring">
                     contact@hamronepal.com
                 </a>
             </div>
 
             <div>
-                <h2 class="flex items-center gap-2 font-semibold text-ink">
-                    <span class="h-2 w-2 rounded-full bg-brand-500" aria-hidden="true"></span>
+                <h2 class="flex items-center gap-2 font-semibold text-white">
+                    <span class="h-2 w-2 rounded-full bg-brand-400" aria-hidden="true"></span>
                     {% translate "By province" %}
                 </h2>
-                <ul class="mt-1 text-ink-muted">
+                <ul class="mt-1 text-white/70">
                     {% for province in footer_provinces %}
                         <li>
                             <a href="{% url 'tourism:destination_list' %}?province={{ province.province__code }}"
-                               class="flex min-h-[44px] items-center hover:text-primary hover:underline focus-visible:focus-ring">
+                               class="flex min-h-[44px] items-center hover:text-white hover:underline focus-visible:focus-ring">
                                 {{ province.province__name }}
                             </a>
                         </li>
@@ -39,14 +53,14 @@
 
             {% if show_footer_interest_column %}
             <div>
-                <h2 class="flex items-center gap-2 font-semibold text-ink">
-                    <span class="h-2 w-2 rounded-full bg-accent" aria-hidden="true"></span>
+                <h2 class="flex items-center gap-2 font-semibold text-white">
+                    <span class="h-2 w-2 rounded-full bg-accent-400" aria-hidden="true"></span>
                     {% translate "By interest" %}
                 </h2>
-                <ul class="mt-1 text-ink-muted">
+                <ul class="mt-1 text-white/70">
                     {% for entry in footer_interest_tags %}
                         <li>
-                            <a href="{{ entry.url }}" class="flex min-h-[44px] items-center hover:text-primary hover:underline focus-visible:focus-ring">
+                            <a href="{{ entry.url }}" class="flex min-h-[44px] items-center hover:text-white hover:underline focus-visible:focus-ring">
                                 {{ entry.tag.name }}
                             </a>
                         </li>
@@ -56,49 +70,48 @@
             {% endif %}
 
             <div>
-                <h2 class="flex items-center gap-2 font-semibold text-ink">
+                <h2 class="flex items-center gap-2 font-semibold text-white">
                     <span class="h-2 w-2 rounded-full bg-success" aria-hidden="true"></span>
                     {% translate "Plan" %}
                 </h2>
-                <ul class="mt-1 text-ink-muted">
+                <ul class="mt-1 text-white/70">
                     {% if has_published_itineraries %}
-                    <li><a href="{% url 'tourism:itinerary_list' %}" class="flex min-h-[44px] items-center hover:text-primary hover:underline focus-visible:focus-ring">{% translate "Itineraries" %}</a></li>
+                    <li><a href="{% url 'tourism:itinerary_list' %}" class="flex min-h-[44px] items-center hover:text-white hover:underline focus-visible:focus-ring">{% translate "Itineraries" %}</a></li>
                     {% endif %}
-                    <li><a href="{% url 'tourism:trek_permit_list' %}" class="flex min-h-[44px] items-center hover:text-primary hover:underline focus-visible:focus-ring">{% translate "Trek permits" %}</a></li>
-                    <li><a href="{% url 'date_converter' %}" class="flex min-h-[44px] items-center hover:text-primary hover:underline focus-visible:focus-ring">{% translate "Nepali date converter" %}</a></li>
-                    <li><a href="{% url 'currency_converter' %}" class="flex min-h-[44px] items-center hover:text-primary hover:underline focus-visible:focus-ring">{% translate "Currency converter" %}</a></li>
-                    <li><a href="{% url 'gold_silver_price' %}" class="flex min-h-[44px] items-center hover:text-primary hover:underline focus-visible:focus-ring">{% translate "Gold & silver price" %}</a></li>
+                    <li><a href="{% url 'tourism:trek_permit_list' %}" class="flex min-h-[44px] items-center hover:text-white hover:underline focus-visible:focus-ring">{% translate "Trek permits" %}</a></li>
+                    <li><a href="{% url 'date_converter' %}" class="flex min-h-[44px] items-center hover:text-white hover:underline focus-visible:focus-ring">{% translate "Nepali date converter" %}</a></li>
+                    <li><a href="{% url 'currency_converter' %}" class="flex min-h-[44px] items-center hover:text-white hover:underline focus-visible:focus-ring">{% translate "Currency converter" %}</a></li>
+                    <li><a href="{% url 'gold_silver_price' %}" class="flex min-h-[44px] items-center hover:text-white hover:underline focus-visible:focus-ring">{% translate "Gold & silver price" %}</a></li>
                     {% if has_published_guides %}
-                    <li><a href="{% url 'tourism:guide_list' %}" class="flex min-h-[44px] items-center hover:text-primary hover:underline focus-visible:focus-ring">{% translate "Guides" %}</a></li>
+                    <li><a href="{% url 'tourism:guide_list' %}" class="flex min-h-[44px] items-center hover:text-white hover:underline focus-visible:focus-ring">{% translate "Guides" %}</a></li>
                     {% endif %}
-                    <li><a href="{% url 'processes:process_list' %}" class="flex min-h-[44px] items-center hover:text-primary hover:underline focus-visible:focus-ring">{% translate "Travel documents" %}</a></li>
+                    <li><a href="{% url 'processes:process_list' %}" class="flex min-h-[44px] items-center hover:text-white hover:underline focus-visible:focus-ring">{% translate "Travel documents" %}</a></li>
                     {% if not show_footer_interest_column %}
                         {% for entry in footer_interest_tags %}
-                        <li><a href="{{ entry.url }}" class="flex min-h-[44px] items-center hover:text-primary hover:underline focus-visible:focus-ring">{{ entry.tag.name }}</a></li>
+                        <li><a href="{{ entry.url }}" class="flex min-h-[44px] items-center hover:text-white hover:underline focus-visible:focus-ring">{{ entry.tag.name }}</a></li>
                         {% endfor %}
                     {% endif %}
                 </ul>
             </div>
 
-            <div>
-                <h2 class="flex items-center gap-2 font-semibold text-ink">
+            <div class="col-span-2 sm:col-span-3 lg:col-span-1">
+                <h2 class="flex items-center gap-2 font-semibold text-white">
                     <span class="h-2 w-2 rounded-full bg-warning" aria-hidden="true"></span>
                     {% translate "Legal" %}
                 </h2>
-                <ul class="mt-1 text-ink-muted">
-                    <li><a href="{% url 'core:about' %}" class="flex min-h-[44px] items-center hover:text-primary hover:underline focus-visible:focus-ring">{% translate "About" %}</a></li>
-                    <li><a href="{% url 'core:contact' %}" class="flex min-h-[44px] items-center hover:text-primary hover:underline focus-visible:focus-ring">{% translate "Contact" %}</a></li>
-                    <li><a href="{% url 'core:privacy_policy' %}" class="flex min-h-[44px] items-center hover:text-primary hover:underline focus-visible:focus-ring">{% translate "Privacy Policy" %}</a></li>
-                    <li><a href="{% url 'core:terms' %}" class="flex min-h-[44px] items-center hover:text-primary hover:underline focus-visible:focus-ring">{% translate "Terms and Conditions" %}</a></li>
-                    <li><a href="{% url 'core:cookie_policy' %}" class="flex min-h-[44px] items-center hover:text-primary hover:underline focus-visible:focus-ring">{% translate "Cookie Policy" %}</a></li>
-                    <li><a href="{% url 'core:refund_policy' %}" class="flex min-h-[44px] items-center hover:text-primary hover:underline focus-visible:focus-ring">{% translate "Refund Policy" %}</a></li>
-                    <li><a href="mailto:contact@hamronepal.com" class="flex min-h-[44px] items-center hover:text-primary hover:underline focus-visible:focus-ring">contact@hamronepal.com</a></li>
-                </ul>
+                <nav aria-label="{% translate 'Legal' %}" class="-mx-2.5 mt-1 flex flex-wrap">
+                    <a href="{% url 'core:about' %}" class="flex min-h-[44px] items-center px-2.5 text-[14px] text-white/70 hover:text-white hover:underline focus-visible:focus-ring">{% translate "About" %}</a>
+                    <a href="{% url 'core:contact' %}" class="flex min-h-[44px] items-center px-2.5 text-[14px] text-white/70 hover:text-white hover:underline focus-visible:focus-ring">{% translate "Contact" %}</a>
+                    <a href="{% url 'core:privacy_policy' %}" class="flex min-h-[44px] items-center px-2.5 text-[14px] text-white/70 hover:text-white hover:underline focus-visible:focus-ring">{% translate "Privacy Policy" %}</a>
+                    <a href="{% url 'core:terms' %}" class="flex min-h-[44px] items-center px-2.5 text-[14px] text-white/70 hover:text-white hover:underline focus-visible:focus-ring">{% translate "Terms and Conditions" %}</a>
+                    <a href="{% url 'core:cookie_policy' %}" class="flex min-h-[44px] items-center px-2.5 text-[14px] text-white/70 hover:text-white hover:underline focus-visible:focus-ring">{% translate "Cookie Policy" %}</a>
+                    <a href="{% url 'core:refund_policy' %}" class="flex min-h-[44px] items-center px-2.5 text-[14px] text-white/70 hover:text-white hover:underline focus-visible:focus-ring">{% translate "Refund Policy" %}</a>
+                </nav>
             </div>
         </div>
 
-        <div class="mt-8 border-t border-border/60 pt-6 text-ink-muted">
-            <p>&copy; {% now "Y" %} {% translate "HamroNepal. Not an official government service." %}</p>
+        <div class="mt-6 border-t border-white/15 pt-6 text-white/60 [padding-bottom:env(safe-area-inset-bottom)]">
+            <p class="text-[13px]">&copy; {% now "Y" %} {% translate "HamroNepal. Not an official government service." %}</p>
             <p class="mt-2 text-xs">
                 {% translate "HamroNepal is an independent guide and is not affiliated with the Government of Nepal. Always confirm fees, rules and dates with the official source linked on each page." %}
             </p>

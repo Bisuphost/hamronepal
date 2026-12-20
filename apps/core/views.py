@@ -24,29 +24,73 @@ from apps.tasks.forms import TaskForm
 from apps.tourism import services as tourism_services
 
 
+def _home_band_tint(**sections):
+    """Decides, for each conditionally-rendered home section, whether its band
+    should be tinted. The map band above is always tinted and where_to_go
+    (when it renders) is always the first white band, so the chain below just
+    keeps flipping across whichever sections actually have content -
+    skipping an empty one doesn't flip the chain, so two visible bands never
+    end up sharing a background no matter which optional sections are empty.
+    """
+    band_tint = {}
+    is_tint = False
+    for name, will_render in sections.items():
+        if will_render:
+            band_tint[name] = is_tint
+            is_tint = not is_tint
+        else:
+            band_tint[name] = False
+    return band_tint
+
+
 def home_view(request):
     website_json_ld = build_website_json_ld(
         request.build_absolute_uri(reverse("core:home")),
         request.build_absolute_uri(reverse("tourism:destination_list")),
     )
+    featured_destinations = tourism_services.get_featured_destinations(limit=8)
+    interest_tags = tourism_services.get_interest_tags_with_published_places()
+    month_strip = tourism_services.get_month_strip()
+    itinerary_duration_cards = tourism_services.get_itinerary_duration_cards()
+    itineraries = tourism_services.get_published_itineraries()
+    trek_permits = tourism_services.get_published_trek_permits()
+    visa_fees = tourism_services.get_published_visa_fees()
+    festivals = tourism_services.get_upcoming_festivals()
+    emergency_numbers = tourism_services.get_published_emergency_numbers()
+
+    # feature_band is a full-bleed photo and sits outside this white/tint
+    # rhythm, so it isn't part of the chain below.
+    band_tint = _home_band_tint(
+        where_to_go=bool(featured_destinations),
+        by_interest=len(interest_tags) >= 3,
+        when_to_visit=bool(month_strip),
+        plan_by_time=bool(itinerary_duration_cards),
+        itineraries=bool(itineraries),
+        permits=bool(trek_permits),
+        visa=bool(visa_fees),
+        festivals=bool(festivals),
+        stay_safe=bool(emergency_numbers),
+    )
+
     return render(
         request,
         "core/home.html",
         {
             "website_json_ld": to_json_ld_script(website_json_ld),
-            "featured_destinations": tourism_services.get_featured_destinations(limit=8),
+            "featured_destinations": featured_destinations,
             "current_month": timezone.localdate().month,
             "latest_verification_date": tourism_services.get_latest_verification_date(),
-            "interest_tags": tourism_services.get_interest_tags_with_published_places(),
-            "month_strip": tourism_services.get_month_strip(),
+            "interest_tags": interest_tags,
+            "month_strip": month_strip,
             "month_result": tourism_services.get_destinations_for_month(),
             "season_legend": tourism_services.get_season_legend(),
-            "itineraries": tourism_services.get_published_itineraries(),
-            "itinerary_duration_cards": tourism_services.get_itinerary_duration_cards(),
-            "trek_permits": tourism_services.get_published_trek_permits(),
-            "visa_fees": tourism_services.get_published_visa_fees(),
-            "festivals": tourism_services.get_upcoming_festivals(),
-            "emergency_numbers": tourism_services.get_published_emergency_numbers(),
+            "itineraries": itineraries,
+            "itinerary_duration_cards": itinerary_duration_cards,
+            "trek_permits": trek_permits,
+            "visa_fees": visa_fees,
+            "festivals": festivals,
+            "emergency_numbers": emergency_numbers,
+            "band_tint": band_tint,
             "saved_destination_ids": tourism_services.get_saved_destination_ids(request.user),
             "map_pins": tourism_services.get_destination_map_pins(),
             "nepal_map_path": tourism_services.get_nepal_map_border_path(),

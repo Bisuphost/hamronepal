@@ -1,7 +1,8 @@
 {% load i18n %}
 {% if interest_tags|length >= 3 %}
-<section id="by-interest" class="relative left-1/2 w-screen -translate-x-1/2 scroll-mt-24 border-t border-border bg-ink/[0.025] py-12 lg:py-[72px]">
+<section id="by-interest" class="hn-band hn-section-pad scroll-mt-24 {% if band_tint.by_interest %}hn-tint{% else %}bg-surface{% endif %}">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <span class="hn-accent-bar bg-success" aria-hidden="true"></span>
         <h2 class="text-2xl font-bold text-balance text-ink sm:text-3xl">{% translate "Explore by interest" %}</h2>
         <div class="-mx-4 mt-5 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6">
             {% for entry in interest_tags %}
